@@ -110,7 +110,7 @@ Every client instance of every product gives Mgmt the same things, through the s
 | Global feature | What the instance gives Mgmt |
 |---|---|
 | f-001 | The first Owner account created at New client; the latest team member sign-in in the heartbeat; adapted in `mb-5-mgmt-f-001-a` |
-| f-002 | The management token and event push token; every Vault access as an event |
+| f-002 | Each client's platform credentials, created and replaced by Mgmt; every Vault event of a client instance; Mgmt's own Vault, adapted in `mb-5-mgmt-f-002-a` |
 | f-003 | Registration with the client reference number; the onboarding record for Mgmt's amendment log |
 | f-004 | Mgmt's address and the settings Mgmt sets for every instance |
 | f-007 | Every support ticket and piece of feedback from the Help button |
