@@ -1,6 +1,6 @@
 ---
 title: "AGENTS"
-updated: "2026-12-16"
+updated: "2026-12-17"
 doc-id: "mb-93a59662"
 ---
 # AGENTS.md — mb-5-mgmt project library
@@ -27,7 +27,7 @@ The project library of `mb-5-mgmt`, the Mybizz management app (`spec-five-app-ar
 7. **Read freely, write with approval.** The agent writes only with David's approval.
 8. **Nothing secret is committed.** This repository is public. No key, password, token, client data or Paddle account detail is ever written here.
 9. **Every document goes in its folder.** The folders and what belongs in each are those of the project template's library (`C:\dev\project-template\dev-(SLUG)\(slug)-project-library\README.md`).
-10. **A global feature is built from its one design.** Mgmt's adaptation of a global feature is written here: its scope in `docs-local\`, its specification in `specifications-local\`. An `adr-local` records only a real architectural decision (`projects-learnings.md`, L13).
+10. **A global feature is built from its one design.** Mgmt's own features, and its adaptations of shared features, each have one folder in `features\` ([[[default:docs-standard-global/docstd-feature-organisation]]](C:/dev/project-library-global/docs-standard-global/docstd-feature-organisation.md); `projects-learnings.md`, L13): `mb-5-mgmt-f-nnn\` for a Mgmt feature, `mb-5-mgmt-f-nnn-a\` for an adaptation, holding only what Mgmt adds. An `adr-local` records only a decision about Mgmt as a whole.
 11. **One home for every fact.** Product and build facts of Mgmt live only in this library. Business documents live only in `data-mybizz-mgt\business\`. A document that needs a fact from the other side links to its source document as `[[source-id:page-name]]` and never restates it.
 12. **The design system records choices, never values.** Every colour, font, size, spacing, shape and motion value lives in `m3-custom-theme`.
 
@@ -41,8 +41,9 @@ The project library of `mb-5-mgmt`, the Mybizz management app (`spec-five-app-ar
 | What | Where |
 |---|---|
 | Planned work, one file per task | `planned-work\` |
-| Mgmt's scope and working documents | `docs-local\` |
-| Mgmt's specifications | `specifications-local\` |
-| Mgmt's decisions | `adr-local\adr-{kebab-case-name}.md` |
+| Mgmt's features and adaptations, one folder each | `features\` |
+| Mgmt's concept and documents about Mgmt as a whole | `docs-local\` |
+| Specifications about Mgmt as a whole | `specifications-local\` |
+| Decisions about Mgmt as a whole | `adr-local\adr-{kebab-case-name}.md` |
 | Everything a PDLF step produces | `pdlf-outputs\{step}\`, named `mb-5-mgmt-{step}-{run}-{name}` |
 | Reports from skills outside PDLF | `reports-local\{family}\{skill}-{topic}-{yyyy-mm-dd}.md` |

@@ -1,0 +1,13 @@
+---
+title: "mb-5-mgmt-f-006-a-scope"
+updated: "2026-12-17"
+doc-id: "mb-97831dc4"
+---
+# mb-5-mgmt-f-006-a — Scope
+
+Mgmt's adaptation of [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md) f-006, whose design is in `project-library-global/shared-features/shared-f-006/`.
+
+## Rules
+
+1. Every page of Mgmt has the tooltips on/off button, a tooltip on every actionable component and the help menu (f-006).
+2. Mgmt is in English only. Its users are Mybizz's own developer and support person, so Mgmt has no other screen language and no translated help (decision 22).
