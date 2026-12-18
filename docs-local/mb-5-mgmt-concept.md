@@ -1,6 +1,6 @@
 ---
 title: "mb-5-mgmt-concept"
-updated: "2026-12-17"
+updated: "2026-12-18"
 doc-id: "mb-63d17505"
 ---
 # Mybizz Management App (Mgmt) — Concept
@@ -119,7 +119,6 @@ Every client instance of every product gives Mgmt the same things, through the s
 | f-011 | The provisioning runner on every application server |
 | f-012 | The management endpoints, the event push and the heartbeat |
 | f-013 | The Plan and billing page fed by Mgmt; the suspended state |
-| f-015 | The sample data of the client's trade, loaded at New client |
 | f-018 | The SES tenant Mgmt sets up; bounce and complaint rates |
 | f-022 | Every AI and voice call on Mybizz's keys, through Mgmt's gateway |
 
