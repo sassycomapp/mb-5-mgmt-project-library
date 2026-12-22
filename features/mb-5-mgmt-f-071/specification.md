@@ -65,7 +65,7 @@ Rule numbers are those of `scope.md`. The platform, the container and its settin
 
 1. Before anything, an exit checks again that the manifest's files are in the bucket; a missing file returns the job to `export`.
 2. In order: the DNS records Mgmt wrote; the runner's `remove instance` (container, settings file, domain approval, database, database user); an Enterprise client's test copy and server (f-074); the SES tenant, identity, receipt rule, SNS topics and AWS keys, and the client's S3 prefix; the bucket token; Mybizz's membership of the client's Cloudflare account; the management token in the Vault.
-3. It then deletes the client's `release_instances` (f-072), `client_resources`, `client_settings_backups` and earlier `client_jobs` rows, clears the current job's manifest and token hash, and sets `state` `exited` and `exited_at` (f-070 sets `delete_after`).
+3. It then deletes the client's `release_instances` (f-072), `client_resources`, `client_settings_backups`, `client_health`, `client_events`, `health_alerts` (f-073) and earlier `client_jobs` rows, clears the current job's manifest and token hash, and sets `state` `exited` and `exited_at` (f-070 sets `delete_after`).
 4. It emails every Owner that the exit is complete and what the client must still do: change the Stripe keys and remove the webhook endpoint in Stripe; cancel in Stripe any recurring charge to its customers, which otherwise continues; keep the decrypted Vault file safe; and point the domain's website and email records elsewhere.
 
 ### 1.7 Platform credentials (f-071.4)

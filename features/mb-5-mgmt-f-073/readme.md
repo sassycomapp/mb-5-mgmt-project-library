@@ -1,0 +1,12 @@
+---
+title: "mb-5-mgmt-f-073-readme"
+updated: "2026-12-22"
+doc-id: "mb-281b581c"
+---
+# mb-5-mgmt-f-073 — Health monitoring and the status endpoint
+
+The feature's number, parts and products are in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md).
+
+- `scope.md`, `specification.md`, `schema.md`, `tests.md`
+- The channels: [[[default:shared-features/shared-f-012/decisions/adr-mybizz-management-visibility]]](C:/dev/project-library-global/shared-features/shared-f-012/decisions/adr-mybizz-management-visibility.md)
+- Observability: [[[default:adr-global/adr-observability-architecture]]](C:/dev/project-library-global/adr-global/adr-observability-architecture.md)

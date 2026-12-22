@@ -1,6 +1,6 @@
 ---
 title: "mb-5-mgmt-f-073-scope"
-updated: "2026-12-17"
+updated: "2026-12-22"
 doc-id: "mb-d20583ee"
 ---
 # mb-5-mgmt-f-073 — Scope
@@ -9,8 +9,47 @@ The feature's name and number are in [[[default:project-suite-scope/mybizz-featu
 
 ## Purpose
 
-Mgmt receives every instance's heartbeat and events, runs the scheduled checks of every client instance (heartbeat age, nightly copy, restore drill, domain and certificate, the client's Cloudflare storage), warns of a client that may leave, and publishes a status endpoint that UptimeRobot checks every 5 minutes.
+Mgmt receives every instance's heartbeat and events, checks each client's instance, copies, domain and storage, raises an alert when something is wrong or a client may leave, shows the state of every client on one screen, and publishes a status endpoint that UptimeRobot checks every 5 minutes.
+
+## Parts
+
+- .1 Events and heartbeats received
+- .2 Scheduled checks and server reports
+- .3 Alerts and the Health screen
+- .4 The status endpoint
+
+## Rules
+
+### f-073.1 Events and heartbeats
+
+1. An instance is known only by the SHA-256 hash of its event push token; a wrong token and the token of an exited client are refused.
+2. Every accepted event is answered 200, including one whose handler refuses it, so that one event never blocks the instance's outbox. An event sent twice is applied once.
+3. Each feature registers the events it handles; an event with no handler is stored and nothing else. Stored events are kept 90 days.
+4. A heartbeat updates the client's registry record (f-070) and its latest health figures; no history of heartbeats is kept.
+
+### f-073.2 Checks
+
+5. Every 5 minutes Mgmt collects each application server's report (each container's memory and data transfer, and the server's disk) and passes it to the features that act on it (f-074, f-075).
+6. Every day Mgmt checks, for each active or suspended client, the night's copy, the domain and certificate, and the client's Cloudflare storage.
+7. Every month one client's latest nightly copy is restored by a scratch instance on the client's own server, into a scratch database in Mybizz's database service, and compared with its manifest. The scratch instance holds no sending, payment or provider credential, writes nothing to the bucket, and is removed with its database when the drill ends. No client's data goes to another instance or application server.
+
+### f-073.3 Alerts
+
+8. Each thing wrong is one open alert per client and check: it messages once when it opens, and closes itself when the condition clears.
+9. An alert that needs action is sent to the developer at once; a warning goes into the daily summary (f-080).
+10. A client is at risk when no team member has signed in for 14 days, when a product with bookings has had none for 30 days, or when a support ticket has been unanswered for 3 days (f-078). The first two apply to an active client onboarded more than 30 days ago.
+11. The client itself is emailed only about what only the client can put right: its domain's registration, its certificate and resolution, and its Cloudflare storage.
+12. The Owner and Staff of Mgmt see health and alerts, and mark an alert handled.
+
+### f-073.4 The status endpoint
+
+13. The status endpoint answers fault when Mgmt cannot read its database, when its own checks have stopped running, or when an active client's heartbeat is more than 30 minutes old and its heartbeat alert has not been marked handled. It names no client and gives no figure.
+
+## Limits
+
+- Resizing, servers and the database service are f-074's; fair-use limits, data transfer, database size, email reputation and AI spend are f-075's; tickets are f-078's; the audit record and the messages to the developer are f-080's; company deadlines are f-081's.
+- No customer's personal data reaches Mgmt (f-012 rule 7).
 
 ## Depends on
 
-f-008, f-009, f-012, f-070, f-080
+- f-008 the copies, `backup_status` and the drill restore; f-012 events and heartbeats; f-014 the demo apps' events; f-018 email; f-070 the registry; f-071 the client's resources; f-080 the audit record and messages.
