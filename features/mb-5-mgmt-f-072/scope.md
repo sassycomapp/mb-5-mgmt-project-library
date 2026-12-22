@@ -1,6 +1,6 @@
 ---
 title: "mb-5-mgmt-f-072-scope"
-updated: "2026-12-17"
+updated: "2026-12-22"
 doc-id: "mb-3ebeee58"
 ---
 # mb-5-mgmt-f-072 — Scope
@@ -9,8 +9,48 @@ The feature's name and number are in [[[default:project-suite-scope/mybizz-featu
 
 ## Purpose
 
-Mgmt's Release action moves every client instance of one product to a new release image, in stages: the test client instance, 10% of clients, then all clients, with a health check and automatic rollback at each stage, and only for an image whose signature verifies. Mgmt counts down the days on each high or critical finding of an image scan.
+Mgmt's Release action moves every client instance of one product to a new release image, in stages and with automatic rollback, tells the clients what changed, and counts down the days on each serious finding of an image scan.
+
+## Parts
+
+- .1 The release record and its checks
+- .2 The staged release
+- .3 Rollback and catching up
+- .4 Image findings
+
+## Rules
+
+### f-072.1 The release record and its checks
+
+1. The image build workflow of each product reports every built image, and every weekly scan, to Mgmt with that product's own report token.
+2. A release starts only for a reported image with release notes in the five languages, no high or critical finding whose fix is more than 14 days old, no end-of-life software, and the developer's confirmation that the whole test suite passed on it.
+3. Only the Mgmt Owner starts or rolls back a release, with a fresh second factor. A product has one release under way at a time.
+
+### f-072.2 The staged release
+
+4. The release goes first to the product's test client instance and each Enterprise test copy. It goes to clients only after the developer confirms the smoke test passed: 10% of clients, then all the others.
+5. No instance is moved without a fresh copy of its data in its bucket (f-008).
+6. A stage passes when every instance moved in it runs the new image by its digest, has sent a heartbeat within 30 minutes and shows no rise in errors.
+7. A failed stage moves every instance of the release back to its previous image, stops the release and messages the developer.
+8. When every stage has passed, the release is the product's current release, and every Owner is emailed the release notes.
+
+### f-072.3 Rollback and catching up
+
+9. The developer can roll a completed release back to the release before it.
+10. A rolled-back image is never released again; a fix is a new release.
+11. Once a product has a completed release, a running instance that is not on the current release, and not in a release under way, is moved to it within a day.
+12. No release, rollback or catch-up moves the instance of a client that is exiting.
+
+### f-072.4 Image findings
+
+13. A high or critical finding (vendor-rated high or critical, CVSS 7 or above, or unrated) is due 14 days after the vendor's fix. The developer is messaged 7 and 10 days after the fix, and every day once it is overdue.
+
+## Limits
+
+- Mgmt does not build, sign, scan or store images: the workflow in `{slug}-deploy` does, and the provisioning runner verifies the signature of every image it starts.
+- Heartbeats and the status endpoint are f-073's; servers and Enterprise test copies are f-074's.
+- Release notes go by email; in-app notices are f-077's.
 
 ## Depends on
 
-f-011, f-012, f-073
+- f-008 the copy before a release; f-011 the platform; f-012 the management channel; Mgmt's f-070, f-071, f-073, f-074, f-080.

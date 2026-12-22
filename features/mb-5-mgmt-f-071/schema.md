@@ -35,6 +35,7 @@ One row per client: what was created, so that it can be changed and removed.
 | `server_id` | link → the server row (f-074) | |
 | `database_name`, `database_user` | string | |
 | `container_name` | string | |
+| `image_digest` | string | The release image the container runs; written at New client and by f-072 |
 | `cloudflare_account_id`, `bucket_name`, `r2_token_id` | string | |
 | `ses_identity`, `ses_config_set`, `receipt_rule`, `aws_access_key_id` | string | Identifiers only, no secret |
 | `sns_topic_arns` | simpleObject | |
