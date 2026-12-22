@@ -20,4 +20,4 @@ Groups: LG languages, IN integration, SC security, BR business rules, DM data.
 | f-073-AT-09 | An active client onboarded 40 days ago with no team sign-in for 15 days | The daily check, then the Owner signs in | An at-risk warning in the daily summary, then closed | 10 | BR |
 | f-073-AT-10 | The same task fails three times in a day | The three events arrive | One warning, then one action message | 9 | BR |
 | f-073-AT-11 | An open heartbeat alert | Staff marks it handled and the silence continues; later the client recovers and falls silent again | No further message and the status endpoint returns 200; after the new silence, a new message and 503 | 8, 12, 13 | BR |
-| f-073-AT-12 | A server report with a container at 85% memory | The 5-minute collection | f-074's handler receives it | 5 | IN |
+| f-073-AT-12 | A server report with a container at 85% memory | The report arrives | f-074's handler receives it | 5 | IN |

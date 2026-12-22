@@ -1,0 +1,59 @@
+---
+title: "mb-5-mgmt-f-074-schema"
+updated: "2026-12-22"
+doc-id: "mb-6196bbb4"
+---
+# mb-5-mgmt-f-074 — Schema
+
+The tables this feature owns, in Mgmt's own database. Every table follows the rules and column types of [[[default:docs-platform/authoritative-schema]]](C:/dev/project-library-global/docs-platform/authoritative-schema.md).
+
+## `servers`
+
+| Column | Type | Notes |
+|---|---|---|
+| `product` | string | The Hetzner project |
+| `name`, `ip_address`, `location` | string | |
+| `hetzner_id` | string | |
+| `kind` | string | `shared` / `enterprise` |
+| `state` | string | `building` / `ready` / `failed` / `removed` |
+| `join_token_hash` | string | Until joined |
+| `token_hash` | string | SHA-256 |
+| `token_set_at`, `last_call_at`, `created_at` | datetime | |
+| `public_key` | string | The server's `age` public key |
+
+## `runner_jobs`
+
+Kept 90 days.
+
+| Column | Type | Notes |
+|---|---|---|
+| `server_id` | link → servers | |
+| `client_id` | link → clients | Empty for a server job |
+| `function` | string | |
+| `args` | simpleObject | No secret |
+| `secret_args` | string | Encrypted; cleared when the job ends |
+| `state` | string | `waiting` / `taken` / `done` / `failed` |
+| `result` | simpleObject | No secret |
+| `created_at`, `taken_at`, `ended_at` | datetime | |
+
+## `client_moves`
+
+| Column | Type | Notes |
+|---|---|---|
+| `client_id` | link → clients | |
+| `kind` | string | `resize` / `enterprise` / `shared` |
+| `move_at` | datetime | Empty until the Owner sets it |
+| `state` | string | `requested` / `running` / `done` / `failed` |
+| `error` | string | |
+| `created_at` | datetime | |
+
+## `platform_keys`
+
+| Column | Type | Notes |
+|---|---|---|
+| `name` | string | The Vault name of the key |
+| `set_at`, `due_at` | datetime | |
+
+## Vault entries
+
+`client_{reference}_oauth_state_key`, in Mgmt's Vault, one per client.

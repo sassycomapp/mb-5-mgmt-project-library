@@ -1,6 +1,6 @@
 ---
 title: "mb-5-mgmt-concept"
-updated: "2026-12-18"
+updated: "2026-12-22"
 doc-id: "mb-63d17505"
 ---
 # Mybizz Management App (Mgmt) — Concept
@@ -147,7 +147,7 @@ Each product has its own release image and its own Hetzner project, so Mgmt hold
 ## 9. Architectural Parameters
 
 - Mgmt runs on Mybizz's Anvil Business account, as Apps 1, 2 and 3 do ([[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md)).
-- Mgmt reaches client instances through f-012's endpoints and the provisioning runners through Anvil Uplink ([[[default:shared-features/shared-f-012/decisions/adr-mybizz-management-visibility]]](C:/dev/project-library-global/shared-features/shared-f-012/decisions/adr-mybizz-management-visibility.md)).
+- Mgmt reaches client instances through f-012's endpoints and each provisioning runner calls Mgmt for its work ([[[default:shared-features/shared-f-012/decisions/adr-mybizz-management-visibility]]](C:/dev/project-library-global/shared-features/shared-f-012/decisions/adr-mybizz-management-visibility.md)).
 - Mgmt's design follows `m3-custom-theme`, as every Mybizz application does.
 
 ---

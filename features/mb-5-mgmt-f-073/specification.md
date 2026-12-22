@@ -23,7 +23,7 @@ Rule numbers are those of `scope.md`. The instance's side of both channels is [[
 | Check | When | How | Alert |
 |---|---|---|---|
 | Heartbeat | Every minute | An `active` client whose last heartbeat is more than 30 minutes old, and that has been `active` for more than 30 minutes | Action |
-| Server report | Every 5 minutes | The runner's `report server health` for each server; handlers registered with `register_server_report_handler` receive it | Action when a server has not answered three times running, or its disk is over 80% |
+| Server report | On arrival, every 5 minutes | Each runner's report (f-074); handlers registered with `register_server_report_handler` receive it | Action when a server has sent none for 15 minutes, or its disk is over 80% |
 | Release | With each heartbeat | The release tag differs from the product's current release (f-072) for more than 24 hours | Warning |
 | Nightly copy | Daily | `backup_status` (f-008) on each running instance: the latest copy is dated no earlier than the business's yesterday, lists every table, and holds at least half the rows of the last check | Action |
 | Domain and certificate | Daily | The client's domain resolves and answers over HTTPS with a valid certificate; the registration expiry is read through RDAP and shown as unknown where the registry offers none. A Mybizz-FDA address has no registration check | Action for not resolving or an invalid certificate; warning for an expiry within 30 days, with an email to the client's Owners |
@@ -90,7 +90,7 @@ Server-only: `register_event_handler(kind, fn)` (f-070 and every Mgmt feature th
 ## 4. Integrations
 
 - Each instance: the event push and heartbeat (f-012); `backup_status` through the management endpoint (f-008).
-- Each server's provisioning runner: `report server health` and `run restore drill`.
+- Each server's provisioning runner: its server report and `run restore drill` (f-074).
 - Cloudflare API, in the client's account; public DNS, HTTPS and RDAP.
 - UptimeRobot: calls the status endpoint every 5 minutes and emails the developer.
 

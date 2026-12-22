@@ -56,7 +56,6 @@ Kept 90 days.
 | `server_id` | link → the server row (f-074) | One row per server |
 | `report` | simpleObject | The latest server report |
 | `reported_at` | datetime | |
-| `failures` | number | Reports missed in a row |
 
 ## Settings
 

@@ -29,7 +29,7 @@ Mgmt receives every instance's heartbeat and events, checks each client's instan
 
 ### f-073.2 Checks
 
-5. Every 5 minutes Mgmt collects each application server's report (each container's memory and data transfer, and the server's disk) and passes it to the features that act on it (f-074, f-075).
+5. Every 5 minutes each application server sends Mgmt its report (each container's memory and data transfer, and the server's disk), which Mgmt passes to the features that act on it (f-074, f-075).
 6. Every day Mgmt checks, for each active or suspended client, the night's copy, the domain and certificate, and the client's Cloudflare storage.
 7. Every month one client's latest nightly copy is restored by a scratch instance on the client's own server, into a scratch database in Mybizz's database service, and compared with its manifest. The scratch instance holds no sending, payment or provider credential, writes nothing to the bucket, and is removed with its database when the drill ends. No client's data goes to another instance or application server.
 
