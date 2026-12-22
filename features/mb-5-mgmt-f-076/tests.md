@@ -1,0 +1,28 @@
+---
+title: "mb-5-mgmt-f-076-tests"
+updated: "2026-12-22"
+doc-id: "mb-b1eebabf"
+---
+# mb-5-mgmt-f-076 — Tests
+
+Groups: LG languages, IN integration, SC security, BR business rules, DM data. Paddle's sandbox or a simulated Paddle. The client-facing tests are [[[default:shared-features/shared-f-013/tests]]](C:/dev/project-library-global/shared-features/shared-f-013/tests.md).
+
+| Test | Starting state | Action | Passes when | Rule | Group |
+|---|---|---|---|---|---|
+| f-076-AT-01 | A signed, a wrongly signed and an hour-old notification | Send each | Only the first is stored and acted on | 1 | SC |
+| f-076-AT-02 | One notification | Send it twice, then an older one | It acts once; the older one changes no state | 2 | DM |
+| f-076-AT-03 | An action that fails | Wait an hour | It is retried and the developer messaged once | 3 | IN |
+| f-076-AT-04 | A cancellation whose notification is lost | The daily comparison runs | The exit starts | 4, 9 | IN |
+| f-076-AT-05 | A completed checkout, the payment notification first | Both arrive | One client is created and provisioned, with `paid_until` set | 5 | DM |
+| f-076-AT-06 | A failed renewal | Advance to days 7, 31 and 37; repeat, paying on day 33 | Each step happens once; the payment restores at once | 6, 7 | BR |
+| f-076-AT-07 | An approved chargeback | Advance to day 7; pay through the portal link; repeat with a reversal | Suspended; the payment or reversal restores the client; with a renewal also unpaid, or a second chargeback open, it stays suspended | 8 | BR |
+| f-076-AT-08 | An annual client | Change to monthly, withdraw, change again; advance to renewal | Paddle bills the monthly price on the renewal date only | 10, 11 | BR |
+| f-076-AT-09 | An instance token of client A | Request `portal_link` | Only A's portal opens; no address is stored | 12 | SC |
+| f-076-AT-10 | An annual client with 7 confirmed referrals | The renewal completes | One discount of 5 months; 5 used, 2 confirmed | 13, 14 | BR |
+| f-076-AT-11 | An annual client with 3 credits | Move to Enterprise | The discount is removed and the credits are void | 15 | BR |
+| f-076-AT-12 | A client on each plan | A summary is written | Each amount equals Paddle's formatted string | 16 | IN |
+| f-076-AT-13 | Staff signed in | Call each Billing function and open a client page | Refused; no billing field is returned | — | SC |
+| f-076-AT-14 | A client in each of the five languages is suspended for non-payment | Open its pages | Each shows the f-013 text in its language | 6 | LG |
+| f-076-AT-15 | A failed renewal whose `subscription.updated` arrives before `transaction.payment_failed`, then a late `transaction.completed` | Deliver each; repeat with the failure notification lost | The day count starts either way; the payment restores | 2, 4, 6 | DM |
+| f-076-AT-16 | A referred client's first annual payment is charged back, then reversed | Deliver both | The referral is `pending`, then `confirmed` | 13 | BR |
+| f-076-AT-17 | An exited client | A chargeback arrives and the hourly task runs | It is recorded; nothing is suspended or cancelled | 6, 8 | BR |

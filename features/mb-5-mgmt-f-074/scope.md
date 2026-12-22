@@ -44,7 +44,7 @@ Mgmt runs Mybizz's application servers: it gives each server its work, places an
 
 ### f-074.4 Platform keys
 
-13. Each Hetzner and Ubicloud key is replaced every year; the developer is told 14 days before it is due.
+13. Each Hetzner, Ubicloud and Paddle API key is replaced every year; the developer is told 14 days before it is due.
 
 ### f-074.5 The relay
 
