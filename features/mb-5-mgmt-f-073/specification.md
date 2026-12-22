@@ -63,7 +63,7 @@ Rule numbers are those of `scope.md`. The instance's side of both channels is [[
 
 ### 1.7 The status endpoint (f-073.4)
 
-`GET /_/api/status` returns 200 `{"ok": true}`, or 503 `{"ok": false}` when the database cannot be read, when `health_checks_last_run` is more than 10 minutes old, or when the heartbeat condition of 1.2 holds for any client whose open heartbeat alert is not marked handled; a handled client counts again once that alert has closed and a new one opens. It needs no token, is rate limited per address (f-009) and changes nothing.
+`GET /_/api/status` returns 200 `{"ok": true}`, or 503 `{"ok": false}` when the database cannot be read, when `health_checks_last_run` is more than 10 minutes old, when an immediate message has been unsent for 30 minutes (f-080), or when the heartbeat condition of 1.2 holds for any client whose open heartbeat alert is not marked handled; a handled client counts again once that alert has closed and a new one opens. It needs no token, is rate limited per address (f-009) and changes nothing.
 
 ## 2. Server functions
 

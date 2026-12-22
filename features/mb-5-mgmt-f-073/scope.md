@@ -43,7 +43,7 @@ Mgmt receives every instance's heartbeat and events, checks each client's instan
 
 ### f-073.4 The status endpoint
 
-13. The status endpoint answers fault when Mgmt cannot read its database, when its own checks have stopped running, or when an active client's heartbeat is more than 30 minutes old and its heartbeat alert has not been marked handled. It names no client and gives no figure.
+13. The status endpoint answers fault when Mgmt cannot read its database, when its own checks have stopped running, when an immediate message has been unsent for 30 minutes (f-080), or when an active client's heartbeat is more than 30 minutes old and its heartbeat alert has not been marked handled. It names no client and gives no figure.
 
 ## Limits
 
