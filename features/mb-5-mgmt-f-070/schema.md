@@ -24,9 +24,9 @@ One row per client of every product: the client registry.
 | `domain` | string | f-070, f-071 | Empty for `mb-1-fda` |
 | `base_url` | string | f-071 | The instance's address for the management endpoint |
 | `event_token_hash` | string | f-071 | SHA-256 of the instance's event push token; unique |
-| `state` | string | f-071 | `provisioning` / `active` / `suspended` / `exiting` / `exited` |
-| `suspend_reason` | string | f-071, f-075, f-076 | `payment` / `abuse` / `fair_use`; empty unless `suspended` |
-| `public_open` | bool | f-071, f-075, f-076 | While suspended: whether the public website stays open |
+| `state` | string | f-070, f-071 | `provisioning` / `active` / `suspended` / `exiting` / `exited` |
+| `suspend_reason` | string | f-071 | `payment` / `abuse` / `fair_use` / `exit`; empty unless `suspended` |
+| `public_open` | bool | f-071 | While suspended: whether the public website stays open |
 | `plan` | string | f-076 | `monthly` / `annual` / `enterprise_monthly` / `enterprise_annual` |
 | `price_currency` | string | f-076 | ISO 4217 of the Paddle price |
 | `assisted_setup` | bool | f-070 | |

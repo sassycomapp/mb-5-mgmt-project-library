@@ -1,0 +1,123 @@
+---
+title: "mb-5-mgmt-f-071-specification"
+updated: "2026-12-22"
+doc-id: "mb-cc89ed2c"
+---
+# mb-5-mgmt-f-071 — Specification
+
+Rule numbers are those of `scope.md`. The platform, the container and its settings are in [[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md); the checklist of an activation is [[[default:specifications-global/spec-client-activation-runbook]]](C:/dev/project-library-global/specifications-global/spec-client-activation-runbook.md).
+
+## 1. Behaviour
+
+### 1.1 Client jobs
+
+1. New client, exit, withdrawal and credential replacement each run as one `client_jobs` row worked by a background task, `run_client_job`, which records the step it is on.
+2. A step checks whether its work already exists before doing it, so a repeat creates nothing twice. A failed step is tried three times; the job then becomes `failed`, keeps the error and messages the developer (f-080). `retry_job` continues from that step.
+3. One client has at most one job that is not `done`; an exit ends a waiting or failed job of another kind.
+
+### 1.2 New client (f-071.1)
+
+`start_new_client(client)` runs after `create_client` (f-070). Steps:
+
+| Step | Does |
+|---|---|
+| `server` | Chooses the product's server with a free place; with 2 places or fewer left, f-074 adds a server first |
+| `database` | Through the runner, creates the database and database user with their three limits ([[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) section 4) |
+| `storage` | Accepts the client's Cloudflare invitation; creates the bucket, its lock rules, its one CORS rule (f-008 specification 1.1) and a token for that bucket only; writes a test object |
+| `email` | Creates the client's SES tenant and configuration set, domain identity, receipt rule, SNS topics, S3 prefix and scoped AWS keys (f-018 specification 1.1) |
+| `secrets` | Creates `encryption_key`, the two container keys, `mgmt_bearer_token` and `event_push_token`; saves the management token in Mgmt's Vault and the event token's SHA-256 hash in the registry |
+| `container` | Through the runner, writes the settings file and creates the container from the current release image; stores the runner's encrypted copy of the settings file |
+| `dns` | Approves the domain on the runner; writes the website record, proxied, with the firewall, DDoS protection and bot blocking on, and the sending records (DKIM, MAIL FROM, SPF, DMARC where none exists). Mybizz-FDA: writes `{instance_name}.fda.mybizz.live` in Mybizz's own zone |
+| `start` | Starts the container and waits for `health` to answer through the management endpoint |
+| `settings` | Writes `mgmt_endpoint` and `r2_bucket` (f-004) and creates the wizard steps (`create_wizard_steps`) |
+| `domain_ready` | Waits until SES reports the domain verified, checking every 5 minutes; after 24 hours the developer is messaged and the job stays `waiting`. Skipped for Mybizz-FDA |
+| `owner` | Calls `create_owner_account`, which sends the welcome email with the set-password link (f-001) |
+| `finish` | Sets `base_url`, `domain`, `container_size`, `onboarded_at` and `state` `active` through `amend_client` |
+
+### 1.3 Suspension (f-071.2)
+
+1. `suspend_client(client, reason, public, note)` refuses `outranked` when the client is suspended for a higher reason. It calls the instance's `suspend` (f-012), then sets `state`, `suspend_reason` and `public_open`; the note is kept in the amendment. An exiting client's `state` stays `exiting`.
+2. `unsuspend_client(client, reason)` does nothing unless the current reason is `reason`; it calls `unsuspend` and sets `state` `active`.
+3. `suspend_for_abuse(reference, note)` (Mgmt Owner, fresh second factor) suspends with `abuse` and `public` closed, and emails the client's Owners the reason. When the instance does not answer, the runner's `suspend instance` stops the container and the developer is messaged.
+4. `lift_suspension(reference)` (Mgmt Owner, fresh second factor) lifts an `abuse` suspension, resuming a stopped container first; f-076 then applies the payment day count at once.
+5. A `payment` or `fair_use` call that the instance does not answer is retried every hour; after a day the developer is messaged.
+
+### 1.4 Exit (f-071.3)
+
+`start_exit(client, cause)`, `cause` `cancelled` or `unpaid`, is called by f-076. It first checks for the Owner account: a client with none yet is withdrawn by Mgmt itself (1.5), with no second factor. Otherwise it sets `state` `exiting`.
+
+| Step | Does |
+|---|---|
+| `close` | A stopped container is first resumed by the runner's `resume instance` with `management_only` on, which keeps the public closed: only the management endpoint answers. Then `suspend_client` with reason `exit` and `public` closed, retried until the instance answers |
+| `export` | Calls `exit_export` (f-008), which returns a checked manifest; a failure is retried daily and the developer is messaged. The exit goes no further without it |
+| `disconnect` | Calls `exit_disconnect` (f-012), which runs the WhatsApp and SMS disconnects (f-046, f-047); a provider's failure is recorded and does not stop the exit |
+| `notify` | Emails every Owner where the export is, a link to confirm it, and the removal date, 14 days ahead |
+| `wait` | Reminds on days 7 and 12; ends when `confirm_exit` is called or the date is reached |
+| `remove` | 1.6 |
+
+`confirm_exit(token)`: the link opens a page with a Confirm button; the button records `confirmed_at`.
+
+### 1.5 Withdrawal (f-071.1)
+
+`withdraw_client(reference, note)` (Mgmt Owner, fresh second factor) is refused `not_provisioning` for any other state. It ends the New client job, removes what that job created, including the bucket, records the reason in the amendment log, and ends by setting `state` `exited` and `exited_at` through `amend_client`, so f-070 sets `delete_after` and the instance's token is refused. `start_exit` runs the same steps, without the second factor, for a client whose subscription ends before its Owner account exists. A refund is made in Paddle (f-076).
+
+### 1.6 Removal
+
+1. Before anything, an exit checks again that the manifest's files are in the bucket; a missing file returns the job to `export`.
+2. In order: the DNS records Mgmt wrote; the runner's `remove instance` (container, settings file, domain approval, database, database user); an Enterprise client's test copy and server (f-074); the SES tenant, identity, receipt rule, SNS topics and AWS keys, and the client's S3 prefix; the bucket token; Mybizz's membership of the client's Cloudflare account; the management token in the Vault.
+3. It then deletes the client's `client_resources`, `client_settings_backups` and earlier `client_jobs` rows, clears the current job's manifest and token hash, and sets `state` `exited` and `exited_at` (f-070 sets `delete_after`).
+4. It emails every Owner that the exit is complete and what the client must still do: change the Stripe keys and remove the webhook endpoint in Stripe; cancel in Stripe any recurring charge to its customers, which otherwise continues; keep the decrypted Vault file safe; and point the domain's website and email records elsewhere.
+
+### 1.7 Platform credentials (f-071.4)
+
+The task `replace_due_credentials`, daily at 02:00 UTC, starts a job for each client whose `credentials_replaced_at` is over 364 days old: new management and event tokens, AWS keys, SMTP password and bucket token; the runner's `update settings` writes them and restarts the container; after a passed health check Mgmt stores the new token and hash, then revokes the old keys. A failed health check restores the old settings.
+
+### 1.8 Instance requests (f-071.4)
+
+1. Mgmt serves `POST /_/api/instance/{action}` (f-012 specification 1.3). It hashes the bearer token, finds the client by `event_token_hash`, and answers 401 when none is found or the client has exited, 404 for an action not registered, and otherwise 200 or 409.
+2. Each Mgmt feature registers its actions with `register_instance_action(name, fn)`; `fn` receives the client and the request's data.
+3. `domain_records` (`mode` `forwarding` or `mailboxes`) writes the sending records, and for `mailboxes` the MX record to Amazon SES, leaving an existing DMARC record. It refuses `no_domain` for Mybizz-FDA and `zone_unavailable` when Mybizz cannot reach the zone.
+
+## 2. Server functions
+
+| Function | Roles | Inputs | Result | Errors |
+|---|---|---|---|---|
+| `get_jobs` | Owner, Staff | Reference | The client's jobs and steps | `not_found` |
+| `retry_job` | Owner | Job | — | `not_allowed`, `not_failed` |
+| `withdraw_client` | Owner (fresh second factor) | Reference, reason | — | `not_allowed`, `not_provisioning` |
+| `suspend_for_abuse` | Owner (fresh second factor) | Reference, reason | — | `not_allowed`, `outranked` |
+| `lift_suspension` | Owner (fresh second factor) | Reference | — | `not_allowed`, `not_suspended_for_abuse` |
+| `confirm_exit` | Anyone with the link | Token | — | `link_invalid`, `already_confirmed` |
+
+Server-only: `start_new_client` (f-076), `start_exit` (f-076), `suspend_client` and `unsuspend_client` (f-075, f-076), `register_instance_action`, `run_client_job`, `replace_due_credentials`, the endpoint of 1.8.
+
+## 3. Data flow
+
+| Data | Read | Written |
+|---|---|---|
+| `client_jobs` | Client page, the job task | The job task, `confirm_exit` |
+| `client_resources` | Removal, replacement, f-074 | The New client and replacement jobs; f-074 on a move |
+| `client_settings_backups` | f-074 (server rebuild) | The New client and replacement jobs; f-074 after a settings change |
+| `clients` (f-070) | Every job | Through `amend_client` |
+| Mgmt's Vault | The calls to instances | The New client, replacement and removal steps |
+
+## 4. Integrations
+
+| Service | Use | On failure |
+|---|---|---|
+| The provisioning runner (Uplink) | Database, container, domain approval, settings, removal | The step is retried, then the job fails |
+| Cloudflare API | Invitation, bucket, token, DNS records, leaving the account | The same; an exit whose export cannot be written removes nothing |
+| AWS (SES, SNS, S3, IAM) | The client's email resources | The same |
+| The instance's management endpoint | Health, settings, wizard steps, Owner account, suspend, export, disconnect | As 1.3 and 1.4 |
+| Mgmt's email (f-018) | Exit, confirmation, abuse and completion emails | Retried; the failure is in `error_log` |
+
+## 5. Security
+
+- Tokens and keys are generated for one client only; Mgmt keeps the management token in its Vault, the event token as a hash, and the settings file only as a copy it cannot read ([[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) section 3).
+- `withdraw_client`, `suspend_for_abuse` and `lift_suspension` need the Owner and a fresh second factor, and are audited (f-080).
+- The confirmation token is 32 random bytes, stored as a SHA-256 hash, and dies with the job. A GET changes nothing.
+- The instance request endpoint is rate limited (f-009); a refused call is audited.
+
+## 6. Text and languages
+
+Mgmt's screens are in English (`mb-5-mgmt-f-006-a`). The emails to a client's Owners and the confirmation page are in the client's `language` (f-070): English, French, German, Spanish or Italian.

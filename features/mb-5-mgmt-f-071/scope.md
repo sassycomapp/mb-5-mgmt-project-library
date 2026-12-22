@@ -1,6 +1,6 @@
 ---
 title: "mb-5-mgmt-f-071-scope"
-updated: "2026-12-18"
+updated: "2026-12-22"
 doc-id: "mb-53b2136e"
 ---
 # mb-5-mgmt-f-071 — Scope
@@ -9,8 +9,48 @@ The feature's name and number are in [[[default:project-suite-scope/mybizz-featu
 
 ## Purpose
 
-Mgmt's New client action creates a client's container and database from the product's release image, creates the client's R2 bucket and its token, sets up the client's SES tenant and DNS records, writes the client's keys and tokens, approves the client's domain, creates the Owner account and sends the welcome email. Mgmt suspends and unsuspends an instance for non-payment, stops a container for abuse through its Suspend action, and removes an instance, running the client's exit and data handover.
+Mgmt sets up each new client's instance and services, suspends and unsuspends an instance, removes it when the client leaves with its data in its own storage, keeps each client's platform credentials, and answers the requests an instance sends to Mgmt about its domain.
+
+## Parts
+
+- .1 New client
+- .2 Suspension
+- .3 Exit and withdrawal
+- .4 Platform credentials and instance requests
+
+## Rules
+
+### f-071.1 New client
+
+1. New client starts by itself once the registry record exists (f-070), and runs its steps in order. Each step can be repeated safely. A step that fails three times stops the run and messages the developer, who retries it from the failed step.
+2. Every client gets its own database, container, keys, tokens, storage bucket and email tenant; nothing is shared with or copied from another client.
+3. The Owner account is created only after the instance answers its health check and, for a client with a domain, the domain can send email. The client is `active` only when every step has passed.
+4. An activation that cannot be completed is withdrawn by the Mgmt Owner while the client is still `provisioning`: everything created for the client is removed, with no export. Mgmt withdraws by itself a client whose subscription ends before its Owner account exists.
+
+### f-071.2 Suspension
+
+5. The reasons for a suspension rank `exit`, `abuse`, `fair_use`, `payment`. A lower reason never replaces a higher one, and lifting one reason never lifts another.
+6. The Mgmt Owner suspends a client for abuse with a fresh second factor and a written reason: the public website, customer portal and email to customers stop at once, and the client is told why. An instance that does not answer has its container stopped.
+7. A payment suspension is lifted by a payment, a fair-use suspension by f-075, an abuse suspension only by the Mgmt Owner.
+
+### f-071.3 Exit and withdrawal
+
+8. A client's exit starts when its Paddle subscription ends: at the end of the paid period after a cancellation, or on day 37 of non-payment (f-013).
+9. The exit first closes the instance, then writes the export to the client's bucket (f-008) and checks that every file of it is there.
+10. Nothing is removed until the export has passed its check and either an Owner has confirmed it or 14 days have passed (decision 39). The Owners are reminded before the 14 days end.
+11. Removal takes away the container, database, DNS records Mgmt wrote, email tenant and keys, received email, bucket token, Mybizz's membership of the client's Cloudflare account and the client's entry in Mgmt's Vault. Only the records f-070 keeps, and the job that removed the client, remain. The bucket and everything in it stay the client's.
+
+### f-071.4 Platform credentials and instance requests
+
+12. Mgmt replaces each client's platform credentials once a year; the instance's `encryption_key` and container keys are never replaced.
+13. An instance request is answered only for the calling instance, known by the hash of its event push token; an instance that has exited is refused.
+14. At an instance's request Mgmt writes the email records of the client's chosen mode in the client's DNS, and never replaces a DMARC record the domain already has.
+
+## Limits
+
+- Releases are f-072's; servers, resizing, the Enterprise dedicated server and server rebuilds are f-074's; fair-use measuring is f-075's; Paddle is f-076's.
+- Mybizz never deletes anything in the client's bucket at exit.
 
 ## Depends on
 
-f-001, f-002, f-003, f-008, f-011, f-012, f-013, f-018, f-070
+- f-001 the Owner account; f-002 the Vault and platform credentials; f-003 registration and wizard steps; f-004 settings; f-008 the bucket and exit export; f-011 the platform; f-012 management and instance channels; f-013 billing and suspension; f-018 email; f-046 and f-047 channel disconnects; Mgmt's f-070, f-074, f-076, f-080.

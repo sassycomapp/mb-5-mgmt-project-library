@@ -40,7 +40,7 @@ Rule numbers are those of `scope.md`.
 ### 1.4 Retained records (f-070.2)
 
 1. When f-071 sets `state` `exited`, it sets `exited_at`; `amend_client` sets `delete_after` to 10 years later (decision 34; [[[default:specifications-global/spec-regulatory-compliance-baseline]]](C:/dev/project-library-global/specifications-global/spec-regulatory-compliance-baseline.md), Standard Data Retention Periods).
-2. The task `purge_exited_clients`, daily at 04:00 UTC, deletes each client past `delete_after` with its amendment rows and its `referrals` rows (f-076), and writes one row to Mgmt's audit record (f-080) with the reference only.
+2. The task `purge_exited_clients`, daily at 04:00 UTC, deletes each client past `delete_after` with its amendment rows, its remaining `client_jobs` rows (f-071) and its `referrals` rows (f-076), and writes one row to Mgmt's audit record (f-080) with the reference only.
 
 ### 1.5 The daily copy (f-070.3)
 

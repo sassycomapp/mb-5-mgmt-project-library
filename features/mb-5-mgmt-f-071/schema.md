@@ -1,0 +1,50 @@
+---
+title: "mb-5-mgmt-f-071-schema"
+updated: "2026-12-22"
+doc-id: "mb-e2db9656"
+---
+# mb-5-mgmt-f-071 — Schema
+
+The tables this feature owns, in Mgmt's own database. Every table follows the rules and column types of [[[default:docs-platform/authoritative-schema]]](C:/dev/project-library-global/docs-platform/authoritative-schema.md).
+
+## `client_jobs`
+
+| Column | Type | Notes |
+|---|---|---|
+| `client_id` | link → clients | |
+| `kind` | string | `new` / `exit` / `withdraw` / `replace_credentials` |
+| `step` | string | The step being worked (specification 1.2, 1.4) |
+| `status` | string | `running` / `waiting` / `failed` / `done` |
+| `attempts` | number | Of the current step |
+| `error` | string | The last failure |
+| `cause` | string | Exit: `cancelled` / `unpaid` |
+| `export_manifest` | simpleObject | Exit: the checked files and their sizes |
+| `confirm_token_hash` | string | Exit: SHA-256 |
+| `confirmed_at` | datetime | |
+| `remove_after` | datetime | Exit: 14 days after the export |
+| `created_at` | datetime | |
+| `updated_at` | datetime | |
+
+## `client_resources`
+
+One row per client: what was created, so that it can be changed and removed.
+
+| Column | Type | Notes |
+|---|---|---|
+| `client_id` | link → clients | |
+| `server_id` | link → the server row (f-074) | |
+| `database_name`, `database_user` | string | |
+| `container_name` | string | |
+| `cloudflare_account_id`, `bucket_name`, `r2_token_id` | string | |
+| `ses_identity`, `ses_config_set`, `receipt_rule`, `aws_access_key_id` | string | Identifiers only, no secret |
+| `sns_topic_arns` | simpleObject | |
+| `dns_record_ids` | simpleObject | Every record Mgmt wrote |
+| `credentials_replaced_at` | datetime | |
+
+## `client_settings_backups`
+
+| Column | Type | Notes |
+|---|---|---|
+| `client_id` | link → clients | One row per client, replaced at each settings change |
+| `ciphertext` | string | The settings file, encrypted with Mybizz's backup public key |
+| `created_at` | datetime | |
