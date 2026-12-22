@@ -74,8 +74,8 @@ The task `replace_due_credentials`, daily at 02:00 UTC, starts a job for each cl
 
 ### 1.8 Instance requests (f-071.4)
 
-1. Mgmt serves `POST /_/api/instance/{action}` (f-012 specification 1.3). It hashes the bearer token, finds the client by `event_token_hash`, and answers 401 when none is found or the client has exited, 404 for an action not registered, and otherwise 200 or 409.
-2. Each Mgmt feature registers its actions with `register_instance_action(name, fn)`; `fn` receives the client and the request's data.
+1. Mgmt serves `POST /_/api/instance/{action}` (f-012 specification 1.3). It hashes the bearer token, finds the client by `event_token_hash`, or for an action registered for demo apps a demo app in `demo_token_hashes` (f-073), and answers 401 when none is found or the client has exited, 404 for an action not registered, and otherwise 200 or 409.
+2. Each Mgmt feature registers its actions with `register_instance_action(name, fn, demo=False)`; `fn` receives the client, or the demo app's name, and the request's data.
 3. `domain_records` (`mode` `forwarding` or `mailboxes`) writes the sending records, and for `mailboxes` the MX record to Amazon SES, leaving an existing DMARC record. It refuses `no_domain` for Mybizz-FDA and `zone_unavailable` when Mybizz cannot reach the zone.
 
 ## 2. Server functions
