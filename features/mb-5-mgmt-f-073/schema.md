@@ -18,7 +18,7 @@ One row per client or demo app: its latest figures.
 | `heartbeat_at` | datetime | |
 | `figures` | simpleObject | The heartbeat fields that are not registry fields |
 | `usage`, `usage_at` | simpleObject, datetime | The latest daily usage figures |
-| `memory_percent`, `transfer_month` | number | From the server report |
+| `memory_percent` | number | From the server report |
 | `checks` | simpleObject | Per daily check: time, result and figures |
 | `drill_at` | datetime | |
 | `drill_result` | simpleObject | Per table: manifest count and loaded count, or the error |
