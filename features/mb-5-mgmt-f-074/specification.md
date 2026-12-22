@@ -36,7 +36,7 @@ Rule numbers are those of `scope.md`. The platform is [[[default:specifications-
 
 ### 1.4 Platform keys (f-074.4)
 
-1. The Keys screen lists each Hetzner, Ubicloud and Paddle API key with the date it was set and its due date, 365 days on. A daily task raises an action alert 14 days before.
+1. The Keys screen lists each Hetzner, Ubicloud, Paddle and Groq API key and the Polly keys with the date it was set and its due date, 365 days on. A daily task raises an action alert 14 days before.
 2. After replacing a key in the Vault the Owner presses **Replaced**; Mgmt makes a read call with the new key and, only if it succeeds, sets the new dates.
 3. Mybizz's Google calendar client, Meta app secret, app id, configuration id and webhook verify token are held in Mgmt's Vault. `platform_values(client)` returns what an instance needs for its product: the Google client id and secret and the client's own `oauth_state_key`, and the Meta app id and configuration id. f-071 writes them into the instance's settings file at New client; `push_platform_values()` writes a changed value to every instance with `update settings`, one client at a time.
 
