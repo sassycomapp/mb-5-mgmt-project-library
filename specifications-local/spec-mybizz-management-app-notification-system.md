@@ -1,7 +1,7 @@
 ---
 title: "spec-mybizz-management-app-notification-system"
 doc-id: "mb-631f063d"
-updated: "2026-12-16"
+updated: "2026-12-22"
 ---
 # `mybizz-management-app-notification-system` Spec — Platform-to-Client Notification Console
 
@@ -52,7 +52,7 @@ Rather than build a second, separate notification-rendering system inside each c
 │   Compose UI (§7) ──► send_platform_notification()             │
 │                              │                                 │
 │                              ▼                                 │
-│                     client_registry table (§5.1)               │
+│                     clients table (f-070)                      │
 │                     resolves target(s) → endpoint URL + secret │
 │                              │                                 │
 │                              ▼                                 │
@@ -78,18 +78,9 @@ The push is one-directional and stateless from the client instance's point of vi
 
 All tables below are Anvil Data Tables local to `mb-5-mgmt` — they are never shared with, or visible to, any client instance.
 
-### 5.1 `client_registry`
+### 5.1 Clients
 
-| Column | Type | Notes |
-|---|---|---|
-| `client_id` | Text, unique | Matches the client instance's slug/identifier |
-| `client_name` | Text | Display name for the compose UI |
-| `endpoint_url` | Text | The client instance's `receive_platform_notification` HTTP endpoint URL |
-| `auth_token` | Text, encrypted | The client instance's management Bearer token, validated by the client instance on receipt |
-| `status` | Text | `active` \| `inactive` \| `provisioning` |
-| `created_at` | Date/Time | |
-
-**Provisioning dependency:** every row here must be created at the same time a client instance is provisioned by mb-5-mgmt's New client action, and the same `auth_token` value must be written into that client instance's own stored secret so the two sides agree. This is the management token step of the [[[default:specifications-global/spec-client-activation-runbook|Client Instance Activation Runbook]]](C:/dev/project-library-global/specifications-global/spec-client-activation-runbook.md) (Step 6).
+The console's targets are the `clients` of the client registry ([[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-070/schema]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-070/schema.md)) in state `active`; each one's bearer token is read from Mgmt's Vault (`mb-5-mgmt-f-002-a`).
 
 ### 5.2 `platform_delivery_logs`
 
@@ -127,13 +118,13 @@ The composed message itself, independent of per-client delivery status — lets 
 @anvil.server.callable
 def send_platform_notification(target_type, target_ids, title, body, priority, scheduled_for=None):
     """target_type: 'single' | 'subset' | 'broadcast'. Writes one sent_notifications
-    row, resolves target client_ids against client_registry (status='active' only),
+    row, resolves target client_ids against clients (f-070; state 'active' only),
     then launches push_to_client as a Background Task per target — matching the
     source design's principle of never letting a slow/failed send block the caller."""
 
 @anvil.server.background_task
 def push_to_client(client_id, notification_payload):
-    """Looks up endpoint_url + auth_token from client_registry, POSTs the signed
+    """Looks up base_url (f-070) and the bearer token (Vault), POSTs the signed
     payload to receive_platform_notification, writes one platform_delivery_logs
     row with the result. Retries on 5xx/timeout with backoff (1s → 2s → 4s),
     same pattern as the source design's dispatcher retry logic. Background
@@ -156,13 +147,13 @@ def get_delivery_status(batch_id):
 
 ### 7.1 Compose Form
 - Title/body text fields, a priority dropdown (`transactional` / `social` / `marketing` — same three tiers as the client-facing system, for consistency of meaning across both tiers)
-- Target selector: radio choice of Single client (searchable dropdown from `client_registry`) / Subset (multi-select) / Broadcast (all `active`)
+- Target selector: radio choice of Single client (searchable dropdown from `clients`, f-070) / Subset (multi-select) / Broadcast (all `active`)
 - Optional schedule picker (date/time) — leaves `scheduled_for` empty for immediate send
 - Send button calls `send_platform_notification`; shows a confirmation `Notification` (Anvil's built-in toast) on successful queueing — not on successful delivery, since delivery is async
 
-### 7.2 Client Registry Management
-- A simple table view (`DataGrid` bound to `client_registry`) for adding/editing/deactivating client endpoint entries
-- This is an internal admin tool, not client-facing — no design polish required beyond functional clarity
+### 7.2 Clients
+
+The clients list and client page are f-070's; the console adds no screen of its own for them.
 
 ### 7.3 Delivery Status View
 - Given a `batch_id` (from `sent_notifications`), a `RepeatingPanel` bound to `get_delivery_status` showing each targeted client, its `http_status`, and `attempts` — lets you see at a glance which clients did not receive a broadcast and why
@@ -179,8 +170,8 @@ Consistent with [[[default:specifications-global/spec-mastertemplate-notificatio
 ## 9. Dependencies
 
 1. **Build order.** This console is built with mb-5-mgmt, before launch.
-2. **Provisioning.** The `client_registry` row and the instance's matching token are created together at provisioning (Activation Runbook, Step 6).
-3. **Auth token storage.** The token is the client instance's management Bearer token, generated at provisioning ([[[default:specifications-global/spec-client-activation-runbook|Client Instance Activation Runbook]]](C:/dev/project-library-global/specifications-global/spec-client-activation-runbook.md), Step 6), held encrypted in the mb-5-mgmt client registry and in the instance's Vault.
+2. **Provisioning.** The client's registry record (f-070) and its tokens are created by New client (f-071).
+3. **Auth token storage.** The token is the client instance's management Bearer token, generated at provisioning ([[[default:specifications-global/spec-client-activation-runbook|Client Instance Activation Runbook]]](C:/dev/project-library-global/specifications-global/spec-client-activation-runbook.md), Step 6), held in Mgmt's Vault (`mb-5-mgmt-f-002-a`) and in the instance's settings file (f-002).
 4. **Broadcast volume.** A broadcast launches one background task per client; Business plan background tasks have no runtime cap, so volume grows with client count without a per-task limit.
 
 ---
