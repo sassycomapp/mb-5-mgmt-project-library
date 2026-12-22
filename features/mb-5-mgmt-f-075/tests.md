@@ -24,3 +24,4 @@ Groups: LG languages, IN integration, SC security, BR business rules, DM data. A
 | f-075-AT-13 | A client in each of the five languages | A warning is raised | The email is in the client's language | 3 | LG |
 | f-075-AT-14 | AI spend of £5.70, then £16.90 | Two checks run | A warning, then a limit; `limit_for` returns 1,680 to the gateway | 9 | IN |
 | f-075-AT-15 | A notice given 61 days ago, the client over the limit again | `suspend_for_fair_use` | `no_notice`; a new notice is accepted | 11 | BR |
+| f-075-AT-16 | An instance and a client's SES tenant with new figures | Advance 15 minutes; send the daily usage figures | The figures and reputation are read within 15 minutes; email counts change once a day | 2 | IN |
