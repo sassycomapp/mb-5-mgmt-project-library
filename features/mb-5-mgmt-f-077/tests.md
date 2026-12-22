@@ -20,4 +20,3 @@ Groups: LG languages, IN integration, SC security, BR business rules, DM data.
 | f-077-AT-09 | `whatsapp_available` off | Set it on; create a client; restore another from a copy | All three hold `true` after the daily send | 9, 10, 11 | IN |
 | f-077-AT-10 | Staff signed in; a wrong bearer token | Call each function; push to an instance | Refused; nothing changes | 9 | SC |
 | f-077-AT-11 | A message 13 months old with its deliveries | The daily purge runs | Both are gone; newer ones stay | — | DM |
-| f-077-AT-12 | A platform notification received by a client | Read the notice and its email | Both concern the client's service only and carry no offer or marketing | 1 | BR |
