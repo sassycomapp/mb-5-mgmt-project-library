@@ -1,6 +1,6 @@
 ---
 title: "mb-5-mgmt-f-075-tests"
-updated: "2026-12-22"
+updated: "2026-12-23"
 doc-id: "mb-876f7442"
 ---
 # mb-5-mgmt-f-075 — Tests
@@ -24,3 +24,4 @@ Groups: LG languages, IN integration, SC security, BR business rules, DM data. A
 | f-075-AT-13 | A client in each of the five languages | A warning is raised | The email is in the client's language | 3 | LG |
 | f-075-AT-14 | AI spend of £5.70, then £16.90 | Two checks run | A warning, then a limit; `limit_for` returns 1,680 to the gateway | 9 | IN |
 | f-075-AT-15 | A notice given 61 days ago, the client over the limit again | `suspend_for_fair_use` | `no_notice`; a new notice is accepted | 11 | BR |
+| f-075-AT-16 | An active and a suspended client | Advance the clock one hour; deliver one daily usage report; change a tenant's reputation in Amazon SES | Both clients are checked every 15 minutes; the email figures change only with the daily report; the next check reads the new reputation from Amazon SES | 2 | IN |

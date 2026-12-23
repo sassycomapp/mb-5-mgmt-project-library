@@ -1,6 +1,6 @@
 ---
 title: "mb-5-mgmt-f-076-schema"
-updated: "2026-12-22"
+updated: "2026-12-23"
 doc-id: "mb-f660b162"
 ---
 # mb-5-mgmt-f-076 — Schema
@@ -21,6 +21,8 @@ One row per client.
 | `discount_id`, `discount_credits` | string, number | The discount set for the next renewal |
 | `chargebacks` | simpleObject | Per charged-back transaction: amount in minor units, currency, date, and whether open, reversed or paid |
 | `payment_completed_at` | datetime | `occurred_at` of the newest completed payment |
+| `created_at` | datetime | When the row was created |
+| `updated_at` | datetime | When the row was last changed |
 
 ## `paddle_events`
 
@@ -35,6 +37,8 @@ Kept 12 months; the notification itself stays in the bucket.
 | `r2_key` | string | |
 | `status` | string | `pending` / `done` / `failed` |
 | `attempts`, `error` | number, string | |
+| `created_at` | datetime | When the row was created |
+| `updated_at` | datetime | When the row was last changed |
 
 ## `referrals`
 

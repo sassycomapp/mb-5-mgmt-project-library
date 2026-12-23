@@ -1,6 +1,6 @@
 ---
 title: "mb-5-mgmt-f-071-schema"
-updated: "2026-12-22"
+updated: "2026-12-23"
 doc-id: "mb-e2db9656"
 ---
 # mb-5-mgmt-f-071 — Schema
@@ -32,7 +32,7 @@ One row per client: what was created, so that it can be changed and removed.
 | Column | Type | Notes |
 |---|---|---|
 | `client_id` | link → clients | |
-| `server_id` | link → the server row (f-074) | |
+| `server_id` | link → servers | |
 | `database_name`, `database_user` | string | |
 | `container_name` | string | |
 | `image_digest` | string | The release image the container runs; written at New client and by f-072 |
@@ -41,6 +41,8 @@ One row per client: what was created, so that it can be changed and removed.
 | `sns_topic_arns` | simpleObject | |
 | `dns_record_ids` | simpleObject | Every record Mgmt wrote |
 | `credentials_replaced_at` | datetime | |
+| `created_at` | datetime | When the row was created |
+| `updated_at` | datetime | When the row was last changed |
 
 ## `client_settings_backups`
 

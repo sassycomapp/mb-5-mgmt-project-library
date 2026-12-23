@@ -1,6 +1,6 @@
 ---
 title: "mb-5-mgmt-f-072-schema"
-updated: "2026-12-22"
+updated: "2026-12-23"
 doc-id: "mb-183d28fa"
 ---
 # mb-5-mgmt-f-072 — Schema
@@ -24,6 +24,7 @@ One row per built image.
 | `start_at`, `completed_at`, `notes_sent_at` | datetime | |
 | `failure` | string | Why the release was rolled back |
 | `created_at` | datetime | |
+| `updated_at` | datetime | When the row was last changed |
 
 ## `release_instances`
 
@@ -37,6 +38,8 @@ One row per built image.
 | `baseline_errors` | number | |
 | `moved_at` | datetime | |
 | `error` | string | |
+| `created_at` | datetime | When the row was created |
+| `updated_at` | datetime | When the row was last changed |
 
 ## `image_findings`
 
@@ -46,6 +49,8 @@ One row per built image.
 | `severity` | string | |
 | `digests` | simpleObject | The images whose latest report lists it |
 | `fix_released_at`, `first_reported_at`, `due_at`, `resolved_at` | datetime | |
+| `created_at` | datetime | When the row was created |
+| `updated_at` | datetime | When the row was last changed |
 
 ## Settings
 

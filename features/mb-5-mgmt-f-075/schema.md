@@ -1,6 +1,6 @@
 ---
 title: "mb-5-mgmt-f-075-schema"
-updated: "2026-12-22"
+updated: "2026-12-23"
 doc-id: "mb-58a9d876"
 ---
 # mb-5-mgmt-f-075 — Schema
@@ -24,3 +24,5 @@ One row per client and resource.
 | `counter` | simpleObject | Data transfer: server, container and last count |
 | `allowance`, `allowance_note` | number, string | Database size only |
 | `notice_at`, `notice_note` | datetime, string | Data transfer only; lapses 60 days after `notice_at` unless the client was suspended |
+| `created_at` | datetime | When the row was created |
+| `updated_at` | datetime | When the row was last changed |

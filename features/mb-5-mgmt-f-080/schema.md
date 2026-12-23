@@ -1,6 +1,6 @@
 ---
 title: "mb-5-mgmt-f-080-schema"
-updated: "2026-12-22"
+updated: "2026-12-23"
 doc-id: "mb-5f042ee5"
 ---
 # mb-5-mgmt-f-080 — Schema
@@ -17,6 +17,7 @@ Kept 90 days.
 | `subject`, `text`, `link` | string | |
 | `attempts`, `error` | number, string | |
 | `created_at`, `sent_at` | datetime | |
+| `updated_at` | datetime | When the row was last changed |
 
 ## `incidents`
 

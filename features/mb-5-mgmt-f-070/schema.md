@@ -1,6 +1,6 @@
 ---
 title: "mb-5-mgmt-f-070-schema"
-updated: "2026-12-22"
+updated: "2026-12-23"
 doc-id: "mb-613e17ef"
 ---
 # mb-5-mgmt-f-070 — Schema
@@ -73,6 +73,21 @@ The amendment log: one row per change to a `clients` row, except a heartbeat's f
 |---|---|---|
 | `product` | string | One row per product |
 | `last_value` | number | Raised by one, inside the transaction that creates the client |
+| `created_at` | datetime | When the row was created |
+| `updated_at` | datetime | When the row was last changed |
+
+## `config`
+
+Mgmt's own settings, kept as keys. It has the columns of the products' `config` table (f-004), which Mgmt does not have.
+
+| Column | Type | Notes |
+|---|---|---|
+| `key` | string | Unique; a key listed under "Settings" in the schema of the feature that keeps it |
+| `value` | simpleObject | |
+| `category` | string | `platform` |
+| `created_at` | datetime | When the row was created |
+| `updated_at` | datetime | When the row was last changed |
+| `updated_by` | link → users | Empty when written by a task |
 
 ## Settings
 

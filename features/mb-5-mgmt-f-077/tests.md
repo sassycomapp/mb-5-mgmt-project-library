@@ -1,6 +1,6 @@
 ---
 title: "mb-5-mgmt-f-077-tests"
-updated: "2026-12-22"
+updated: "2026-12-23"
 doc-id: "mb-bfbb9a7e"
 ---
 # mb-5-mgmt-f-077 — Tests
@@ -20,3 +20,4 @@ Groups: LG languages, IN integration, SC security, BR business rules, DM data.
 | f-077-AT-09 | `whatsapp_available` off | Set it on; create a client; restore another from a copy | All three hold `true` after the daily send | 9, 10, 11 | IN |
 | f-077-AT-10 | Staff signed in; a wrong bearer token | Call each function; push to an instance | Refused; nothing changes | 9 | SC |
 | f-077-AT-11 | A message 13 months old with its deliveries | The daily purge runs | Both are gone; newer ones stay | — | DM |
+| f-077-AT-12 | The released code of Mgmt | List every caller of `send_message` and `notify_user` | `send_message` is called only from the Messages screen, by the Mgmt Owner; `notify_user` only by f-078; no marketing feature calls either | 1 | BR |

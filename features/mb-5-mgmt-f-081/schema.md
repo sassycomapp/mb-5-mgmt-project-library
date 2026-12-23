@@ -1,6 +1,6 @@
 ---
 title: "mb-5-mgmt-f-081-schema"
-updated: "2026-12-22"
+updated: "2026-12-23"
 doc-id: "mb-7e106844"
 ---
 # mb-5-mgmt-f-081 — Schema
@@ -18,6 +18,7 @@ A row is deleted 2 years after its date.
 | `due_on`, `reminded_at` | date, datetime | |
 | `amount` | number | Pence, where known |
 | `done` | bool | Filed or paid |
+| `created_at` | datetime | When the row was created |
 | `updated_at` | datetime | |
 
 ## `company_dates`
@@ -27,6 +28,7 @@ A row is deleted 2 years after its date.
 | `kind` | string | `confirmation_statement` / `cyber_essentials` / `insurance` / `bank_consent` |
 | `issued_on`, `due_on` | date | For the confirmation statement, the review date and the date it is due |
 | `reminded_at` | datetime | |
+| `created_at` | datetime | When the row was created |
 | `updated_at` | datetime | |
 
 ## Settings

@@ -1,6 +1,6 @@
 ---
 title: "mb-5-mgmt-f-077-schema"
-updated: "2026-12-22"
+updated: "2026-12-23"
 doc-id: "mb-d84a4531"
 ---
 # mb-5-mgmt-f-077 — Schema
@@ -22,6 +22,7 @@ Kept 12 months.
 | `status` | string | `draft` / `scheduled` / `sent` / `cancelled` |
 | `created_by` | link → users | Empty for a feature's message |
 | `created_at` | datetime | |
+| `updated_at` | datetime | When the row was last changed |
 
 ## `message_deliveries`
 
@@ -32,6 +33,8 @@ Kept 12 months.
 | `status` | string | `pending` / `delivered` / `failed` |
 | `attempts`, `error` | number, string | |
 | `delivered_at`, `emailed_at` | datetime | |
+| `created_at` | datetime | When the row was created |
+| `updated_at` | datetime | When the row was last changed |
 
 ## Settings
 

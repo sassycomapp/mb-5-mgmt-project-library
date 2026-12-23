@@ -1,6 +1,6 @@
 ---
 title: "mb-5-mgmt-f-079-schema"
-updated: "2026-12-22"
+updated: "2026-12-23"
 doc-id: "mb-eaed0ad9"
 ---
 # mb-5-mgmt-f-079 — Schema
@@ -21,6 +21,8 @@ One row per client, demo app or Mybizz, per UK day; kept 13 months; no content o
 | `groq_pence`, `polly_pence` | number | |
 | `refused`, `failed` | number | |
 | `last_failed_at` | datetime | |
+| `created_at` | datetime | When the row was created |
+| `updated_at` | datetime | When the row was last changed |
 
 ## Settings
 

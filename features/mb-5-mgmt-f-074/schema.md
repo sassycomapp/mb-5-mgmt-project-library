@@ -1,6 +1,6 @@
 ---
 title: "mb-5-mgmt-f-074-schema"
-updated: "2026-12-22"
+updated: "2026-12-23"
 doc-id: "mb-6196bbb4"
 ---
 # mb-5-mgmt-f-074 — Schema
@@ -20,6 +20,7 @@ The tables this feature owns, in Mgmt's own database. Every table follows the ru
 | `token_hash` | string | SHA-256 |
 | `token_set_at`, `last_call_at`, `created_at` | datetime | |
 | `public_key` | string | The server's `age` public key |
+| `updated_at` | datetime | When the row was last changed |
 
 ## `runner_jobs`
 
@@ -35,6 +36,7 @@ Kept 90 days.
 | `state` | string | `waiting` / `taken` / `done` / `failed` |
 | `result` | simpleObject | No secret |
 | `created_at`, `taken_at`, `ended_at` | datetime | |
+| `updated_at` | datetime | When the row was last changed |
 
 ## `client_moves`
 
@@ -46,6 +48,7 @@ Kept 90 days.
 | `state` | string | `requested` / `running` / `done` / `failed` |
 | `error` | string | |
 | `created_at` | datetime | |
+| `updated_at` | datetime | When the row was last changed |
 
 ## `platform_keys`
 
@@ -53,6 +56,8 @@ Kept 90 days.
 |---|---|---|
 | `name` | string | The Vault name of the key |
 | `set_at`, `due_at` | datetime | |
+| `created_at` | datetime | When the row was created |
+| `updated_at` | datetime | When the row was last changed |
 
 ## Vault entries
 

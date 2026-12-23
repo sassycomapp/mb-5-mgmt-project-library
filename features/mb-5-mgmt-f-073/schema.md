@@ -1,6 +1,6 @@
 ---
 title: "mb-5-mgmt-f-073-schema"
-updated: "2026-12-22"
+updated: "2026-12-23"
 doc-id: "mb-39c4d0be"
 ---
 # mb-5-mgmt-f-073 — Schema
@@ -22,6 +22,8 @@ One row per client or demo app: its latest figures.
 | `checks` | simpleObject | Per daily check: time, result and figures |
 | `drill_at` | datetime | |
 | `drill_result` | simpleObject | Per table: manifest count and loaded count, or the error |
+| `created_at` | datetime | When the row was created |
+| `updated_at` | datetime | When the row was last changed |
 
 ## `client_events`
 
@@ -35,6 +37,8 @@ Kept 90 days.
 | `data` | simpleObject | As received |
 | `occurred_at`, `received_at` | datetime | |
 | `error` | string | A handler's refusal or failure |
+| `created_at` | datetime | When the row was created |
+| `updated_at` | datetime | When the row was last changed |
 
 ## `health_alerts`
 
@@ -48,14 +52,18 @@ Kept 90 days.
 | `opened_at`, `closed_at`, `handled_at` | datetime | |
 | `handled_by` | link → users | |
 | `note` | string | |
+| `created_at` | datetime | When the row was created |
+| `updated_at` | datetime | When the row was last changed |
 
 ## `server_health`
 
 | Column | Type | Notes |
 |---|---|---|
-| `server_id` | link → the server row (f-074) | One row per server |
+| `server_id` | link → servers | One row per server |
 | `report` | simpleObject | The latest server report |
 | `reported_at` | datetime | |
+| `created_at` | datetime | When the row was created |
+| `updated_at` | datetime | When the row was last changed |
 
 ## Settings
 
