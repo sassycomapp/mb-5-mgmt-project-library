@@ -1,11 +1,11 @@
 ---
 title: "mb-5-mgmt-f-006-a-scope"
-updated: "2026-12-17"
+updated: "2026-12-23"
 doc-id: "mb-97831dc4"
 ---
 # mb-5-mgmt-f-006-a — Scope
 
-Mgmt's adaptation of [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md) f-006, whose design is in `project-library-global/shared-features/shared-f-006/`.
+Mgmt's adaptation of [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md) f-006, whose design is in `project-library-global/shared-features/shared-f-006/`.
 
 ## Rules
 

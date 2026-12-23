@@ -1,12 +1,12 @@
 ---
 title: "mb-5-mgmt-f-071-readme"
-updated: "2026-12-22"
+updated: "2026-12-23"
 doc-id: "mb-ef34061f"
 ---
 # mb-5-mgmt-f-071 — Readme
 
-Mgmt's own feature; its name and number are in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md). The platform is [[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md); the activation checklist is [[[default:specifications-global/spec-client-activation-runbook]]](C:/dev/project-library-global/specifications-global/spec-client-activation-runbook.md); why a client leaves with its bucket is [[[default:shared-features/shared-f-008/decisions/adr-client-r2-storage-and-exit-handover]]](C:/dev/project-library-global/shared-features/shared-f-008/decisions/adr-client-r2-storage-and-exit-handover.md).
+Mgmt's own feature; its name and number are in [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md). The platform is [[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md); the activation checklist is [[[default:specifications-global/spec-client-activation-runbook]]](C:/dev/project-library-global/specifications-global/spec-client-activation-runbook.md); why a client leaves with its bucket is [[[default:shared-features/shared-f-008/decisions/adr-client-r2-storage-and-exit-handover]]](C:/dev/project-library-global/shared-features/shared-f-008/decisions/adr-client-r2-storage-and-exit-handover.md).
 
 ## Decisions of this feature
 
-- Decision 24 (Mgmt's emails go to every Owner), decision 27 (what a suspended client's customers see), decision 34 (records kept 10 years) and decision 39 (removal 14 days after the export), in [[[default:project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/project-suite-scope/mybizz-suite-decisions.md).
+- Decision 24 (Mgmt's emails go to every Owner), decision 27 (what a suspended client's customers see), decision 34 (records kept 10 years) and decision 39 (removal 14 days after the export), in [[[default:docs-platform/project-suite-scope/mybizz-suite-decisions]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-suite-decisions.md).

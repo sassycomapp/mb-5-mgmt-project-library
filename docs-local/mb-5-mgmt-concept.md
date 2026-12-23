@@ -1,6 +1,6 @@
 ---
 title: "mb-5-mgmt-concept"
-updated: "2026-12-22"
+updated: "2026-12-23"
 doc-id: "mb-63d17505"
 ---
 # Mybizz Management App (Mgmt) — Concept
@@ -13,7 +13,7 @@ doc-id: "mb-63d17505"
 
 This document is the concept of `mb-5-mgmt`, the Mybizz management app (Mgmt): what Mgmt is, who uses it, what it does, how it works with each product, and the rules Mgmt never breaks. Every statement in this document is a decision.
 
-Mgmt's features carry the numbers of the suite feature register ([[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md)). Its own features are scoped in their feature folders, `features/mb-5-mgmt-f-nnn/`; the shared features it uses itself are in its column of the register; what each product's client instance gives Mgmt is stated in the `scope.md` of the global feature that gives it.
+Mgmt's features carry the numbers of the suite feature register ([[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md)). Its own features are scoped in their feature folders, `features/mb-5-mgmt-f-nnn/`; the shared features it uses itself are in its column of the register; what each product's client instance gives Mgmt is stated in the `scope.md` of the global feature that gives it.
 
 ---
 

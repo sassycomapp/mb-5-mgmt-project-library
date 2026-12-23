@@ -1,11 +1,11 @@
 ---
 title: "mb-5-mgmt-f-079-scope"
-updated: "2026-12-22"
+updated: "2026-12-23"
 doc-id: "mb-c16da2a1"
 ---
 # mb-5-mgmt-f-079 — Scope
 
-The feature's name and number are in [[[default:project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/project-suite-scope/mybizz-feature-register.md).
+The feature's name and number are in [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md).
 
 ## Purpose
 
