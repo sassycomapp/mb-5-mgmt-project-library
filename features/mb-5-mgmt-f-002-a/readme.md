@@ -1,11 +1,11 @@
 ---
 title: "mb-5-mgmt-f-002-a-readme"
-updated: "2026-12-23"
+updated: "2026-12-24"
 doc-id: "mb-5643b036"
 ---
 # mb-5-mgmt-f-002-a — Readme
 
-The feature's name, number and the products that use or adapt it are in [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md). This adaptation extends `project-library-global/shared-features/shared-f-002/`; read both together. This adaptation owns no table.
+The feature's name, number and the products that use or adapt it are in [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md). This adaptation extends `project-library-global/shared-features/shared-f-002/`; read both together. This adaptation owns no table; `schema.md` registers its Vault names.
 
 ## Documents the adaptation relies on
 

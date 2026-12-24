@@ -29,10 +29,10 @@ Rule numbers are those of `scope.md`. The platform, the container and its settin
 | `container` | Through the runner, writes the settings file and creates the container from the product's current release image (f-072 specification 1.6), recording its digest; stores the runner's encrypted copy of the settings file |
 | `dns` | Approves the domain on the runner; writes the website record, proxied, with the firewall, DDoS protection and bot blocking on, and the sending records (DKIM, MAIL FROM, SPF, DMARC where none exists). Mybizz-FDA: writes `{instance_name}.fda.mybizz.live` in Mybizz's own zone |
 | `start` | Starts the container and waits for `health` to answer through the management endpoint |
-| `settings` | Writes `mgmt_endpoint` and `r2_bucket` (f-004) and creates the wizard steps (`create_wizard_steps`, with the client's `trade` and `language`); sends the platform settings (f-077 `apply_platform_settings`) |
+| `settings` | Writes `mgmt_endpoint`, `r2_bucket` and `ses` (f-004) with `set_platform_config` and creates the wizard steps (`create_wizard_steps`, with the client's `trade` and `language`); sends the platform settings (f-077 `apply_platform_settings`) |
 | `domain_ready` | Waits until SES reports the domain verified, checking every 5 minutes; after 24 hours the developer is messaged and the job stays `waiting`. Skipped for Mybizz-FDA |
 | `owner` | Calls `create_owner_account`, which sends the welcome email with the set-password link (f-001) |
-| `finish` | Sets `base_url`, `domain`, `container_size`, `onboarded_at` and `state` `active` through `amend_client` |
+| `finish` | Sets `base_url`, `domain`, `container_size`, `onboarded_at` and `state` `active` through `amend_client`; sets `client_resources.credentials_replaced_at` |
 
 ### 1.3 Suspension (f-071.2)
 
@@ -65,7 +65,7 @@ Rule numbers are those of `scope.md`. The platform, the container and its settin
 
 1. Before anything, an exit checks again that the manifest's files are in the bucket; a missing file returns the job to `export`.
 2. In order: the DNS records Mgmt wrote; the runner's `remove instance` (container, settings file, domain approval, database, database user); an Enterprise client's test copy and server (f-074); the SES tenant, identity, receipt rule, SNS topics and AWS keys, and the client's S3 prefix; the bucket token; Mybizz's membership of the client's Cloudflare account; the management token and the OAuth state key in the Vault.
-3. It then deletes the client's `release_instances` (f-072), `client_resources`, `client_settings_backups`, `client_health`, `client_events`, `health_alerts` (f-073) and earlier `client_jobs` rows, clears the current job's manifest and token hash, and sets `state` `exited` and `exited_at` (f-070 sets `delete_after`).
+3. It then deletes the client's `release_instances` (f-072), `client_moves` (f-074), `client_limits` (f-075), `client_resources`, `client_settings_backups`, `client_health`, `client_events`, `health_alerts` (f-073) and earlier `client_jobs` rows, clears the current job's manifest and token hash, and sets `state` `exited` and `exited_at` (f-070 sets `delete_after`).
 4. It emails every Owner that the exit is complete and what the client must still do: change the Stripe keys and remove the webhook endpoint in Stripe; cancel in Stripe any recurring charge to its customers, which otherwise continues; keep the decrypted Vault file safe; and point the domain's website and email records elsewhere.
 
 ### 1.7 Platform credentials (f-071.4)

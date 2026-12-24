@@ -1,6 +1,6 @@
 ---
 title: "mb-5-mgmt-f-072-scope"
-updated: "2026-12-23"
+updated: "2026-12-24"
 doc-id: "mb-3ebeee58"
 ---
 # mb-5-mgmt-f-072 — Scope
@@ -29,7 +29,7 @@ Mgmt's Release action moves every client instance of one product to a new releas
 ### f-072.2 The staged release
 
 4. The release goes first to the product's test client instance and each Enterprise test copy. It goes to clients only after the developer confirms the smoke test passed: 10% of clients, then all the others.
-5. No instance is moved without a fresh copy of its data in its bucket (f-008).
+5. No client instance is moved without a fresh copy of its data in its bucket (f-008).
 6. A stage passes when every instance moved in it runs the new image by its digest, has sent a heartbeat within 30 minutes and shows no rise in errors.
 7. A failed stage moves every instance of the release back to its previous image, stops the release and messages the developer.
 8. When every stage has passed, the release is the product's current release, and every Owner is emailed the release notes.

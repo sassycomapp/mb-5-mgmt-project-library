@@ -1,6 +1,6 @@
 ---
 title: "mb-5-mgmt-f-002-a-scope"
-updated: "2026-12-23"
+updated: "2026-12-24"
 doc-id: "mb-aeeee9d8"
 ---
 # mb-5-mgmt-f-002-a — Scope
@@ -9,7 +9,7 @@ Mgmt's adaptation of [[[default:docs-platform/project-suite-scope/mybizz-feature
 
 ## Rules
 
-1. Mgmt's Vault holds Mybizz's own provider keys: Paddle, Hetzner, Ubicloud, Cloudflare, Amazon (SES and Polly), Groq, FreeAgent, UptimeRobot, the Google calendar client and the Meta app. A client instance holds none of them except the Google calendar client, as a platform credential (`mb-5-mgmt` f-074).
+1. Mgmt's Vault holds Mybizz's own provider keys: Paddle, Hetzner, Ubicloud, Cloudflare, Amazon (SES and Polly), Groq, FreeAgent, UptimeRobot, the Google calendar client and the Meta app. A client instance holds none of them except the Google calendar client and the Meta app id and configuration id, as platform credentials (`mb-5-mgmt` f-074).
 2. Mgmt's Vault also holds each client's management bearer token, which Mgmt sends when it calls the instance, written by Mgmt itself as an `instance` entry at New client and at each yearly replacement, under the registered name `client_{reference}_mgmt_bearer_token`, with the client's reference number. Mgmt keeps only the SHA-256 hash of each client's event push token, in its client registry, because Mgmt only checks that token ([[[default:shared-features/shared-f-012/scope]]](C:/dev/project-library-global/shared-features/shared-f-012/scope.md) rule 6).
 3. Only the Owner opens Mgmt's Vault. The Staff role (the support person) never sees or uses a key.
 4. Every Vault event is written to Mgmt's `activity_log` (`mb-5-mgmt-f-001-a`).

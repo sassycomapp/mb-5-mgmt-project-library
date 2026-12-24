@@ -1,6 +1,6 @@
 ---
 title: "mb-5-mgmt-f-071-tests"
-updated: "2026-12-22"
+updated: "2026-12-24"
 doc-id: "mb-cf813869"
 ---
 # mb-5-mgmt-f-071 — Acceptance tests
@@ -10,21 +10,21 @@ Rule numbers are those of `scope.md`; groups are those of [[[default:test-suite/
 | Test | Starting state | Action | Passes when | Rule | Group |
 |---|---|---|---|---|---|
 | f-071-AT-01 | A new Mybizz-CS client record, suppliers in test | New client runs | Every step passes; the Owner gets one welcome email; the client is `active` | 1, 3 | IN |
-| f-071-AT-02 | The `email` step set to fail | New client runs, then `retry_job` after the fault is cleared | Three tries, `failed`, developer messaged; the retry finishes with no resource made twice | 1 | BR |
+| f-071-AT-02 | The `email` step set to fail | New client runs, then `retry_job` after the fault is cleared | Three tries, `failed`, developer messaged; the retry finishes with no resource made twice | 1 | LG |
 | f-071-AT-03 | Two new clients | Compare their resources and secrets | Nothing is shared; each database user is refused by the other database | 2 | SC |
-| f-071-AT-04 | A client stuck in `provisioning` | `withdraw_client` | Everything created is gone, no export, the reason is logged; refused for an `active` client | 4 | BR |
-| f-071-AT-05 | A client suspended for abuse | A payment completes; then the payment day count runs | The suspension stays `abuse` | 5, 7 | BR |
-| f-071-AT-06 | A client unpaid for 10 days, also suspended for abuse | `lift_suspension` | The payment suspension applies at once | 5, 7 | BR |
+| f-071-AT-04 | A client stuck in `provisioning` | `withdraw_client` | Everything created is gone, no export, the reason is logged; refused for an `active` client | 4 | LG |
+| f-071-AT-05 | A client suspended for abuse | A payment completes; then the payment day count runs | The suspension stays `abuse` | 5, 7 | LG |
+| f-071-AT-06 | A client unpaid for 10 days, also suspended for abuse | `lift_suspension` | The payment suspension applies at once | 5, 7 | LG |
 | f-071-AT-07 | An active client | `suspend_for_abuse` without, then with, a fresh second factor | Refused; then the public site is closed, the reason recorded and emailed | 6 | SC |
-| f-071-AT-08 | The instance not answering | `suspend_for_abuse` | The container is stopped and the developer messaged | 6 | BR |
+| f-071-AT-08 | The instance not answering | `suspend_for_abuse` | The container is stopped and the developer messaged | 6 | LG |
 | f-071-AT-09 | A client that cancelled | Paddle's sandbox ends the subscription | The exit runs: instance closed, export checked, channels disconnected, Owners emailed | 8, 9 | IN |
-| f-071-AT-10 | The bucket unreachable | Exit runs | Nothing is removed; developer messaged; retried daily | 9, 10 | BR |
+| f-071-AT-10 | The bucket unreachable | Exit runs | Nothing is removed; developer messaged; retried daily | 9, 10 | LG |
 | f-071-AT-11 | An export checked | The Owner opens the link without pressing Confirm; then presses it | Nothing changes on opening; on Confirm the removal runs | 10 | SC |
-| f-071-AT-12 | An export checked, no answer | 7, 12 and 14 days pass | Two reminders; removal on day 14 | 10 | BR |
-| f-071-AT-13 | Removal complete | Inspect every supplier and Mgmt | Nothing of the client remains but the f-070 records; the bucket holds the export | 11 | DM |
+| f-071-AT-12 | An export checked, no answer | 7, 12 and 14 days pass | Two reminders; removal on day 14 | 10 | LG |
+| f-071-AT-13 | Removal complete | Inspect every supplier and Mgmt | Nothing of the client remains but the f-070 records; the bucket holds the export | 11 | IN |
 | f-071-AT-14 | A client's credentials 365 days old | `replace_due_credentials` | New credentials work, old are refused, `encryption_key` unchanged | 12 | SC |
 | f-071-AT-15 | An exited client's event token; a random token | Call `/_/api/instance/domain_records` | 401, audited | 13 | SC |
 | f-071-AT-16 | A domain with its own DMARC and MX records | `domain_records` in `forwarding`, then `mailboxes` | DMARC unchanged both times; MX changed only for `mailboxes` | 14 | IN |
 | f-071-AT-17 | A new Mybizz-FDA client | New client runs | The instance answers at `{instance_name}.fda.mybizz.live`; no domain wait | 3 | IN |
-| f-071-AT-18 | A client in `provisioning` with no Owner account | Paddle's sandbox ends its subscription | Withdrawn with no second factor; `state` `exited`, `delete_after` set, its token refused | 4 | BR |
+| f-071-AT-18 | A client in `provisioning` with no Owner account | Paddle's sandbox ends its subscription | Withdrawn with no second factor; `state` `exited`, `delete_after` set, its token refused | 4 | LG |
 | f-071-AT-19 | An abuse-suspended client with its container stopped | Its subscription ends | The container is resumed with the public still closed; the export is written and checked | 6, 9 | SC |

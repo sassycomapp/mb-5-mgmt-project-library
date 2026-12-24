@@ -1,6 +1,6 @@
 ---
 title: "mb-5-mgmt-f-001-a-tests"
-updated: "2026-12-23"
+updated: "2026-12-24"
 doc-id: "mb-82dbf672"
 ---
 # mb-5-mgmt-f-001-a — Acceptance tests
@@ -10,5 +10,5 @@ The tests this adaptation adds to those of `shared-f-001`. Rule numbers are thos
 | Test | Starting state | Action | Passes when | Rule | Group |
 |---|---|---|---|---|---|
 | f-001-a-AT-01 | A new Mgmt with no user | Set Mgmt up and follow the set-password link | One Owner account, with a password set by its holder; no password in any email | 1 | IN |
-| f-001-a-AT-02 | Mgmt runs an automatic action | Read `activity_log` | One row with actor `system` | 2 | DM |
-| f-001-a-AT-03 | An `activity_log` row 60 days old | Run the nightly tasks | The row is still in Mgmt's database and in the day's copy in Mybizz's R2 bucket | 3 | DM |
+| f-001-a-AT-02 | Mgmt runs an automatic action | Read `activity_log` | One row with actor `system` | 2 | IN |
+| f-001-a-AT-03 | An `activity_log` row 60 days old | Run the nightly tasks | The row is still in Mgmt's database and in the day's copy in Mybizz's R2 bucket | 3 | IN |

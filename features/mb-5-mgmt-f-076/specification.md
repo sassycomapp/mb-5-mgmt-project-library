@@ -1,6 +1,6 @@
 ---
 title: "mb-5-mgmt-f-076-specification"
-updated: "2026-12-22"
+updated: "2026-12-24"
 doc-id: "mb-62b83a7c"
 ---
 # mb-5-mgmt-f-076 — Specification
@@ -19,7 +19,7 @@ Rule numbers are those of `scope.md`. The client's side, the notification list a
 
 ### 1.2 Activation
 
-1. `subscription.activated` carries the registration id in `custom_data`: f-070 `create_client`, then `plan`, `price_currency`, the `client_billing` row, a `pending` referral where `referred_by` is set, and f-071 `start_new_client`. Assisted setup messages the developer.
+1. `subscription.activated` carries the registration id in `custom_data`: f-070 `create_client`, then `plan`, `price_currency`, `assisted_setup`, the `client_billing` row, a `pending` referral where `referred_by` is set, and f-071 `start_new_client`. Assisted setup messages the developer.
 2. An unknown registration id messages the developer.
 
 ### 1.3 Payments and non-payment (f-076.2)
@@ -66,7 +66,7 @@ Paddle's payment recovery is set to retry for 30 days and then leave the subscri
 | `retry_paddle_event` | Owner | Event id | `not_allowed`, `not_found` |
 | `set_paddle_prices` | Owner, fresh second factor | Product, plan, price id | `not_allowed`, `invalid` |
 
-Instance requests: `change_plan`, `portal_link`. Server-only: `check_referral_code` (f-003), `apply_payment_state` (f-071), the receiver, and the tasks `process_paddle_events`, `run_payment_steps`, `apply_plan_changes`, `reconcile_billing`, `write_summaries` (daily).
+Instance requests: `change_plan`, `portal_link`. Server-only: `check_referral_code` (f-003), `apply_payment_state` (f-071), the receiver, and the tasks `process_paddle_events`, `run_payment_steps`, `apply_plan_changes`, `reconcile_billing`, `write_summaries` (daily) and `purge_paddle_events`, which daily deletes `paddle_events` rows over 12 months old.
 
 ## 3. Data flow
 

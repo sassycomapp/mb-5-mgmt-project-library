@@ -1,6 +1,6 @@
 ---
 title: "mb-5-mgmt-f-071-schema"
-updated: "2026-12-23"
+updated: "2026-12-24"
 doc-id: "mb-e2db9656"
 ---
 # mb-5-mgmt-f-071 — Schema
@@ -36,6 +36,7 @@ One row per client: what was created, so that it can be changed and removed.
 | `database_name`, `database_user` | string | |
 | `container_name` | string | |
 | `image_digest` | string | The release image the container runs; written at New client and by f-072 |
+| `previous_digest` | string | The image before the last move; written by f-072 |
 | `cloudflare_account_id`, `bucket_name`, `r2_token_id` | string | |
 | `ses_tenant_arn`, `ses_identity`, `ses_config_set`, `receipt_rule`, `aws_access_key_id` | string | Identifiers only, no secret |
 | `sns_topic_arns` | simpleObject | |

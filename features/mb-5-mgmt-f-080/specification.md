@@ -1,6 +1,6 @@
 ---
 title: "mb-5-mgmt-f-080-specification"
-updated: "2026-12-22"
+updated: "2026-12-24"
 doc-id: "mb-19112c1d"
 ---
 # mb-5-mgmt-f-080 — Specification
@@ -38,7 +38,7 @@ A section whose function fails says so and does not stop the summary.
 1. The Mgmt Owner opens an incident by hand, from an alert or from a report: title, what was seen, when it was detected, whether personal data is involved and whether Mybizz controls it, and the affected clients. It takes a reference `INC-` and three digits.
 2. Opening sends the message of rule 6.
 3. Each step's time is set or corrected on the incident; `insurer_called_at`, `ico_reported_at` and the others are set when the step is done, not when it is entered. Every set, change and note adds an `incident_entries` row with the old and new value.
-4. **Notify clients:** the Mgmt Owner writes the title and body, with drafts of the other four languages (f-079 `translate_message`), and sends. Every listed client's Owners are emailed in the client's language, from the registry's Owners' emails, whatever the client's state; each `active` or `suspended` client also gets an f-077 message without a second email. Sending sets `clients_notified_at` and adds an `incident_entries` row holding the text and the clients it went to, which outlasts f-077's 12 months.
+4. **Notify clients:** the Mgmt Owner writes the title and body, with drafts of the other four languages (f-079 `translate_message`), and sends. Every listed client's Owners are emailed in the client's language, from the registry's Owners' emails, whatever the client's state; each `active` or `suspended` client also gets an f-077 message through `notify_owners`, without a second email. Sending sets `clients_notified_at` and adds an `incident_entries` row holding the text and the clients it went to, which outlasts f-077's 12 months.
 5. `check_incidents` runs every hour: the reminders of rule 7; a reminder 24 hours after detection when clients are listed and not yet notified; and it deletes incidents closed more than 6 years.
 6. An incident closes when contained, the insurer call is recorded, and each notification is recorded or marked not needed with its reason. The review is then due in 14 days.
 

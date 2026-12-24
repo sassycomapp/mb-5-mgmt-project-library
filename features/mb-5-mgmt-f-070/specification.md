@@ -1,6 +1,6 @@
 ---
 title: "mb-5-mgmt-f-070-specification"
-updated: "2026-12-22"
+updated: "2026-12-24"
 doc-id: "mb-550a40ea"
 ---
 # mb-5-mgmt-f-070 — Specification
@@ -40,13 +40,13 @@ Rule numbers are those of `scope.md`.
 ### 1.4 Retained records (f-070.2)
 
 1. When f-071 sets `state` `exited`, it sets `exited_at`; `amend_client` sets `delete_after` to 10 years later (decision 34; [[[default:specifications-global/spec-regulatory-compliance-baseline]]](C:/dev/project-library-global/specifications-global/spec-regulatory-compliance-baseline.md), Standard Data Retention Periods).
-2. The task `purge_exited_clients`, daily at 04:00 UTC, deletes each client past `delete_after` with its amendment rows, its remaining `client_jobs` rows (f-071) and its `referrals` rows (f-076), and writes one row to Mgmt's audit record (f-080) with the reference only.
+2. The task `purge_exited_clients`, daily at 04:00 UTC, deletes each client past `delete_after` with its amendment rows, its remaining `client_jobs` rows (f-071) and its `referrals` and `client_billing` rows (f-076), and writes one row to Mgmt's audit record (f-080) with the reference only.
 
 ### 1.5 The daily copy (f-070.3)
 
 1. The task `copy_records`, daily at 03:00 UTC, reads every Mgmt table except the Vault's values, writes them as one gzip-compressed JSON file to Mybizz's own R2 bucket at `records/{YYYY-MM-DD}.json.gz`, sets `records_copy_last_run`, and deletes files in `records/` older than 35 days.
 2. A failure is retried once after 30 minutes; a second failure is an immediate message to the developer (f-080). A day with no successful copy by 06:00 UTC is reported in the daily summary.
-3. `restore_records(date)` (Owner, fresh second factor) reads that day's file into Mgmt only when every Mgmt table it holds is empty, else refuses `not_empty`; the Vault is restored from its own copy (`mb-5-mgmt-f-002-a`).
+3. `restore_records(date)` (Owner, fresh second factor) reads that day's file into Mgmt only while Mgmt holds no `clients` and no `registrations` row, else refuses `not_empty`; the rows made since set-up are replaced by the file's. The Vault is not in the copy: the Owner enters Mybizz's keys again, and `restore_records` starts the replacement job of `mb-5-mgmt-f-071` 1.7 for every client with a `client_resources` row; a job that fails because a key is not yet entered is continued with `retry_job`.
 
 ## 2. Server functions
 

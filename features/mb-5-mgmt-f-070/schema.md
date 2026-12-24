@@ -26,11 +26,11 @@ One row per client of every product: the client registry.
 | `base_url` | string | f-071 | The instance's address for the management endpoint |
 | `event_token_hash` | string | f-071 | SHA-256 of the instance's event push token; unique |
 | `state` | string | f-070, f-071 | `provisioning` / `active` / `suspended` / `exiting` / `exited` |
-| `suspend_reason` | string | f-071 | `payment` / `abuse` / `fair_use` / `exit`; empty unless `suspended` |
+| `suspend_reason` | string | f-071 | `payment` / `abuse` / `fair_use` / `exit`; empty unless `suspended`, `exiting` or `exited` |
 | `public_open` | bool | f-071 | While suspended: whether the public website stays open |
 | `plan` | string | f-076 | `monthly` / `annual` / `enterprise_monthly` / `enterprise_annual` |
 | `price_currency` | string | f-076 | ISO 4217 of the Paddle price |
-| `assisted_setup` | bool | f-070 | |
+| `assisted_setup` | bool | f-076 | |
 | `requested_change` | string | f-076 | The plan change waiting for the end of the paid period; empty when none |
 | `referral_code` | string | f-076 | The client's own code, from its first annual payment; unique |
 | `referred_by` | link → clients | f-070 | The client whose code was entered at registration |

@@ -1,6 +1,6 @@
 ---
 title: "mb-5-mgmt-concept"
-updated: "2026-12-23"
+updated: "2026-12-24"
 doc-id: "mb-63d17505"
 ---
 # Mybizz Management App (Mgmt) — Concept
@@ -64,7 +64,7 @@ Mgmt creates, releases to, resizes, suspends and removes client instances; watch
 ## 5. Hard Rules
 
 1. **Never multi-tenant.** Mgmt manages client instances from outside them. One application and one database per client, always.
-2. **No client's core work depends on Mgmt.** If Mgmt stops, every instance keeps working. Only AI and voice on Mybizz's keys pause, and each instance falls back as f-022 and suite design section 5.2 set out.
+2. **No client's core work depends on Mgmt.** If Mgmt stops, every instance keeps working. Only what passes through Mgmt waits: AI and voice on Mybizz's keys (each instance falls back as f-022 and suite design section 5.2 set out), incoming WhatsApp messages (Meta sends them again), new WhatsApp and Google Calendar connections, Help messages (kept in the instance and sent later), plan changes, the Paddle portal link and domain record requests.
 3. **Instances never depend on Mgmt in code, and Mgmt never depends on them.** They talk only through the bearer-token endpoints, the event push and the heartbeat of f-012.
 4. **One token per client.** A compromised instance reaches nothing of any other client.
 5. **Paddle belongs to Mgmt alone.** No product application uses Paddle.

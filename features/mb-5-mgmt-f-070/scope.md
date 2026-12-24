@@ -1,6 +1,6 @@
 ---
 title: "mb-5-mgmt-f-070-scope"
-updated: "2026-12-23"
+updated: "2026-12-24"
 doc-id: "mb-1f182489"
 ---
 # mb-5-mgmt-f-070 — Scope
@@ -30,7 +30,7 @@ Mgmt keeps one registry record for every client of every product, the one place 
 ### f-070.2 The amendment log and retained records
 
 6. Every change to a registry record, except a heartbeat's figures, writes one amendment log row in the same transaction: what changed, from what to what, the source and the time. No one can change or delete a log row.
-7. After a client's exit, its registry record, amendment log and referrals are kept 10 years, Mybizz's one period for transaction records (decision 34), and are then deleted together; nothing else about the client is kept.
+7. After a client's exit, its registry record, amendment log, referrals and billing record (`client_billing`, f-076) are kept 10 years, Mybizz's one period for transaction records (decision 34), and are then deleted together; nothing else about the client is kept.
 
 ### f-070.3 The daily copy
 

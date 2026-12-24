@@ -1,6 +1,6 @@
 ---
 title: "mb-5-mgmt-f-072-specification"
-updated: "2026-12-22"
+updated: "2026-12-24"
 doc-id: "mb-736735f1"
 ---
 # mb-5-mgmt-f-072 — Specification
@@ -26,9 +26,9 @@ Rule numbers are those of `scope.md`. The release workflow is [[[default:specifi
 The one method used by every stage, rollback and catch-up. None of them moves a client whose `state` is `exiting`, so that no export is interrupted:
 
 1. Ask the instance's `health` (f-012) and keep `errors_15m` + `task_failures_15m` as the baseline.
-2. Call `pre_release_backup` (f-008).
+2. Call `pre_release_backup` (f-008), except for an Enterprise test copy, which holds no key to a bucket (f-011).
 3. Through the server's runner, `release instance` with the digest; the runner verifies the image's signature, sets `auto-migrate` on and `ignore-invalid-schema` off, and restarts the container.
-4. Store the previous and new digest in `client_resources` (f-071).
+4. Store the previous and new digest in `client_resources` (f-071); for an Enterprise test copy, store the previous digest in its `release_instances` row only.
 
 An instance whose container is stopped, or that fails step 1 or 2, is not moved: it is retried hourly during the release, the developer is messaged, and rule 11 moves it later. Instances move one at a time on each server, the servers side by side.
 
