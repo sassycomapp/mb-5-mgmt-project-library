@@ -28,3 +28,4 @@ Rule numbers are those of `scope.md`; groups are those of [[[default:test-suite/
 | f-071-AT-17 | A new Mybizz-FDA client | New client runs | The instance answers at `{instance_name}.fda.mybizz.live`; no domain wait | 3 | IN |
 | f-071-AT-18 | A client in `provisioning` with no Owner account | Paddle's sandbox ends its subscription | Withdrawn with no second factor; `state` `exited`, `delete_after` set, its token refused | 4 | LG |
 | f-071-AT-19 | An abuse-suspended client with its container stopped | Its subscription ends | The container is resumed with the public still closed; the export is written and checked | 6, 9 | SC |
+| f-071-AT-20 | An active client with credentials 10 days old | `replace_client_credentials` without, then with, a fresh second factor | Refused; then new credentials work, old are refused, `encryption_key` unchanged | 12 | SC |

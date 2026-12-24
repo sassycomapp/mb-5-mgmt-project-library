@@ -70,7 +70,7 @@ Rule numbers are those of `scope.md`. The platform, the container and its settin
 
 ### 1.7 Platform credentials (f-071.4)
 
-The task `replace_due_credentials`, daily at 02:00 UTC, starts a job for each client whose `credentials_replaced_at` is over 364 days old: new management and event tokens, OAuth state key, AWS keys, SMTP password and bucket token; the runner's `update settings` writes them and restarts the container; after a passed health check Mgmt stores the new token and hash, then revokes the old keys. A failed health check restores the old settings.
+The task `replace_due_credentials`, daily at 02:00 UTC, starts a job for each client whose `credentials_replaced_at` is over 364 days old: new management and event tokens, OAuth state key, AWS keys, SMTP password and bucket token; the runner's `update settings` writes them and restarts the container; after a passed health check Mgmt stores the new token and hash, then revokes the old keys. A failed health check restores the old settings. When a credential is exposed, `replace_client_credentials(reference)` starts the same job for that client at once.
 
 ### 1.8 Instance requests (f-071.4)
 
@@ -86,6 +86,7 @@ The task `replace_due_credentials`, daily at 02:00 UTC, starts a job for each cl
 | `retry_job` | Owner | Job | — | `not_allowed`, `not_failed` |
 | `withdraw_client` | Owner (fresh second factor) | Reference, reason | — | `not_allowed`, `not_provisioning` |
 | `suspend_for_abuse` | Owner (fresh second factor) | Reference, reason | — | `not_allowed`, `outranked` |
+| `replace_client_credentials` | Owner (fresh second factor) | Reference | — | `not_allowed`, `not_active` |
 | `lift_suspension` | Owner (fresh second factor) | Reference | — | `not_allowed`, `not_suspended_for_abuse` |
 | `confirm_exit` | Anyone with the link | Token | — | `link_invalid`, `already_confirmed` |
 
@@ -114,7 +115,7 @@ Server-only: `start_new_client` (f-076), `start_exit` (f-076), `suspend_client` 
 ## 5. Security
 
 - Tokens and keys are generated for one client only; Mgmt keeps the management token in its Vault, the event token as a hash, and the settings file only as a copy it cannot read ([[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) section 3).
-- `withdraw_client`, `suspend_for_abuse` and `lift_suspension` need the Owner and a fresh second factor, and are audited (f-080).
+- `withdraw_client`, `suspend_for_abuse`, `replace_client_credentials` and `lift_suspension` need the Owner and a fresh second factor, and are audited (f-080).
 - The confirmation token is 32 random bytes, stored as a SHA-256 hash, and dies with the job. A GET changes nothing.
 - The instance request endpoint is rate limited (f-009); a refused call is audited.
 
