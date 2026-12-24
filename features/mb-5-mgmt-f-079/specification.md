@@ -1,6 +1,6 @@
 ---
 title: "mb-5-mgmt-f-079-specification"
-updated: "2026-12-22"
+updated: "2026-12-24"
 doc-id: "mb-479135c3"
 ---
 # mb-5-mgmt-f-079 — Specification
@@ -32,7 +32,7 @@ Each is registered with `register_instance_action` (f-071), for client instances
 
 ### 1.3 Prices
 
-`GATEWAY_PRICES`, in code, holds the US dollar prices, checked at each release: `gpt-oss-120b` $0.33 a million input tokens and $0.71 a million output tokens; `whisper-large-v3` $0.111 an audio hour, at least 10 seconds a call; Polly neural $16 a million characters. `config` `usd_to_gbp` turns dollars into pounds; the Mgmt Owner sets it, and it starts at 0.80.
+`GATEWAY_PRICES`, in code, holds the US dollar prices, checked at each release: `gpt-oss-120b` $0.33 a million input tokens and $0.71 a million output tokens; `whisper-large-v3` $0.111 an audio hour, at least 10 seconds a call; Polly neural $16 a million characters. `config` `usd_to_gbp` turns dollars into pounds. The task `fetch_usd_rate` runs daily and, when the current month's rate is not yet stored, reads HMRC's monthly USD rate through the UK Trade Tariff API (the source of f-034 `hmrc_monthly`), which is dollars to the pound, and stores one divided by it, with the month. Until the first fetch the rate is 0.745 (f-013's planning rate). A failed fetch keeps the last rate and is retried the next day; after 3 days of a month without its rate it calls `raise_alert(None, "exchange_rate_stale", "action")` (f-073), and the next successful fetch resolves it.
 
 ### 1.4 The month and the failures
 
@@ -47,16 +47,15 @@ Each is registered with `register_instance_action` (f-071), for client instances
 
 ### 1.6 The screen
 
-Owner only: **Gateway**, this month's cost in total and by provider, today's cost of each demo app against 50 pence, the failures of the last 24 hours, and the exchange rate. Each client's figure against its limits is on f-075's screen.
+Owner only: **Gateway**, this month's cost in total and by provider, today's cost of each demo app against 50 pence, the failures of the last 24 hours, and the exchange rate with its month. Each client's figure against its limits is on f-075's screen.
 
 ## 2. Server functions
 
 | Function | Roles | Inputs | Errors |
 |---|---|---|---|
 | `get_gateway_usage` | Owner | Month | `not_allowed` |
-| `set_exchange_rate` | Owner, fresh second factor | Rate | `not_allowed`, `invalid` |
 
-Server-only: the three actions of 1.1, `translate_message`, and the tasks `reset_ai_spend` and `check_gateway`.
+Server-only: the three actions of 1.1, `translate_message`, and the tasks `reset_ai_spend`, `check_gateway` and `fetch_usd_rate`.
 
 ## 3. Data flow
 
@@ -65,7 +64,7 @@ Server-only: the three actions of 1.1, `translate_message`, and the tasks `reset
 | `gateway_usage` | The screen, the demo cap, the checks | Each call, `check_gateway` |
 | `clients` (f-070): `ai_spend_month` | The cap, f-075 | Each call, `reset_ai_spend` |
 | `client_limits` (f-075) | The cap, through `limit_for` | — |
-| `config`: `usd_to_gbp` | Each call | `set_exchange_rate` |
+| `config`: `usd_to_gbp` | Each call, the screen | `fetch_usd_rate` |
 | `config`: `gateway_health` | `check_gateway`, the screen | Each call |
 | Vault (f-002): the Groq key and the Polly keys | Each call | The Mgmt Owner |
 
@@ -74,6 +73,7 @@ Server-only: the three actions of 1.1, `translate_message`, and the tasks `reset
 | Service | Use | On failure |
 |---|---|---|
 | Groq | AI text, speech to text | `provider_error`; the instance's page works without it |
+| HMRC rates, UK Trade Tariff API | The monthly USD rate | The last rate stays; alert after 3 days |
 | Amazon Polly, `eu-west-1` | Spoken answers | `provider_error`; the device's own voice speaks |
 
 ## 5. Security

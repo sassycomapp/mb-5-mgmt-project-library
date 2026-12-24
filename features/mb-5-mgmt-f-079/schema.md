@@ -1,6 +1,6 @@
 ---
 title: "mb-5-mgmt-f-079-schema"
-updated: "2026-12-23"
+updated: "2026-12-24"
 doc-id: "mb-eaed0ad9"
 ---
 # mb-5-mgmt-f-079 — Schema
@@ -28,5 +28,5 @@ One row per client, demo app or Mybizz, per UK day; kept 13 months; no content o
 
 | `config` key | Notes |
 |---|---|
-| `usd_to_gbp` | Pounds for one US dollar |
+| `usd_to_gbp` | `rate` (pounds for one US dollar, an exact string) and `month`; written by `fetch_usd_rate` |
 | `gateway_health` | `last_success_at`, and `failures`, the times of the provider failures of the last 15 minutes; no content |

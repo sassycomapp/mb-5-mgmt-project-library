@@ -1,6 +1,6 @@
 ---
 title: "mb-5-mgmt-f-079-scope"
-updated: "2026-12-23"
+updated: "2026-12-24"
 doc-id: "mb-c16da2a1"
 ---
 # mb-5-mgmt-f-079 — Scope
@@ -23,7 +23,7 @@ f-079 has no parts.
 4. A client makes at most 20 calls a minute.
 5. A client's calls stop at the AI and voice hard limit of [[[default:adr-global/adr-fair-use-limits]]](C:/dev/project-library-global/adr-global/adr-fair-use-limits.md) until the first day of the next month.
 6. Each demo app's calls stop for the day at 50 pence (decision 44).
-7. Spend is counted in pence from each provider's US dollar price and the exchange rate the Mgmt Owner sets.
+7. Spend is counted in pence from each provider's US dollar price and the official exchange rate that Mgmt fetches itself.
 8. Mybizz's own calls, such as the translation drafts of f-077, are counted as Mybizz's and belong to no client.
 
 ## Limits

@@ -1,6 +1,6 @@
 ---
 title: "mb-5-mgmt-f-079-tests"
-updated: "2026-12-22"
+updated: "2026-12-24"
 doc-id: "mb-cb12afa7"
 ---
 # mb-5-mgmt-f-079 — Acceptance tests
@@ -19,4 +19,5 @@ Rule numbers are those of `scope.md`; groups are those of [[[default:test-suite/
 | f-079-AT-08 | No valid token | Call `ai_text` | 401; no call is made | 1 | SC |
 | f-079-AT-09 | Groq unreachable | Make 10 calls, then restore Groq and call | `provider_error` each time and an action alert; the alert closes; failures cost nothing | 1 | IN |
 | f-079-AT-10 | A platform message | Draft the translations | Four drafts; the cost is under `mybizz` and no client's figure changes | 8 | IN |
-| f-079-AT-11 | Signed in as Staff | Open Gateway and set the rate | Refused | 7 | SC |
+| f-079-AT-11 | Signed in as Staff | Open Gateway | Refused | 7 | SC |
+| f-079-AT-12 | HMRC publishes 1.25 dollars to the pound for this month | Run `fetch_usd_rate`, then make HMRC unreachable and run it in a new month | The rate is 0.8 for this month; the last rate stays, and after 3 days an alert opens | 7 | IN |
