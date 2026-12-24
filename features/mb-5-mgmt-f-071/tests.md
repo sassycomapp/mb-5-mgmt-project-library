@@ -1,6 +1,6 @@
 ---
 title: "mb-5-mgmt-f-071-tests"
-updated: "2026-12-24"
+updated: "2026-12-25"
 doc-id: "mb-cf813869"
 ---
 # mb-5-mgmt-f-071 — Acceptance tests
@@ -29,3 +29,4 @@ Rule numbers are those of `scope.md`; groups are those of [[[default:test-suite/
 | f-071-AT-18 | A client in `provisioning` with no Owner account | Paddle's sandbox ends its subscription | Withdrawn with no second factor; `state` `exited`, `delete_after` set, its token refused | 4 | LG |
 | f-071-AT-19 | An abuse-suspended client with its container stopped | Its subscription ends | The container is resumed with the public still closed; the export is written and checked | 6, 9 | SC |
 | f-071-AT-20 | An active client with credentials 10 days old | `replace_client_credentials` without, then with, a fresh second factor | Refused; then new credentials work, old are refused, `encryption_key` unchanged | 12 | SC |
+| f-071-AT-21 | An AWS account holding 179 clients | Run New client; then add a further account and run it again | The developer is messaged to open another account; the next client's email resources are made in the further account | 2 | BR |

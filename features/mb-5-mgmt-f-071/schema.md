@@ -1,6 +1,6 @@
 ---
 title: "mb-5-mgmt-f-071-schema"
-updated: "2026-12-24"
+updated: "2026-12-25"
 doc-id: "mb-e2db9656"
 ---
 # mb-5-mgmt-f-071 — Schema
@@ -40,6 +40,8 @@ One row per client: what was created, so that it can be changed and removed.
 | `cloudflare_account_id`, `bucket_name`, `r2_token_id` | string | |
 | `ses_tenant_arn`, `ses_identity`, `ses_config_set`, `receipt_rule`, `aws_access_key_id` | string | Identifiers only, no secret |
 | `sns_topic_arns` | simpleObject | |
+| `sqs_queue_url` | string | The client's dead-letter queue |
+| `aws_account_id` | string | The AWS account that holds the client's email resources |
 | `dns_record_ids` | simpleObject | Every record Mgmt wrote |
 | `credentials_replaced_at` | datetime | |
 | `created_at` | datetime | When the row was created |

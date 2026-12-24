@@ -1,7 +1,7 @@
 ---
 title: "adr-freeagent-integration"
 doc-id: "mb-284cb388"
-updated: "2026-12-22"
+updated: "2026-12-25"
 ---
 # FreeAgent Integration
 
@@ -59,7 +59,7 @@ FreeAgent's API signs in with OAuth and has no read-only permission: a connectio
 
 ## Related Documents
 
-- [[[default:adr-global/adr-company-compliance]]](C:/dev/project-library-global/adr-global/adr-company-compliance.md)
+- [[[data-mybizz-mgt:business/mybizz-live/adr-company-compliance]]](C:/data-mybizz-mgt/business/mybizz-live/adr-company-compliance.md)
 - [[[default:shared-features/shared-f-012/decisions/adr-mybizz-management-visibility]]](C:/dev/project-library-global/shared-features/shared-f-012/decisions/adr-mybizz-management-visibility.md)
 - [[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md)
 - [[[default:specifications-global/spec-integration]]](C:/dev/project-library-global/specifications-global/spec-integration.md)
