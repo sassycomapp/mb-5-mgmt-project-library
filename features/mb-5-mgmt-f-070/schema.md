@@ -1,6 +1,6 @@
 ---
 title: "mb-5-mgmt-f-070-schema"
-updated: "2026-12-23"
+updated: "2026-12-24"
 doc-id: "mb-613e17ef"
 ---
 # mb-5-mgmt-f-070 — Schema
@@ -17,7 +17,8 @@ One row per client of every product: the client registry.
 | `product` | string | f-070 | `mb-1-fda` / `mb-2-subs` / `mb-3-cs` / `mb-4-ecom` |
 | `business_name` | string | f-070, event `business_name_changed` (f-004) | |
 | `country` | string | f-070 | ISO 3166-1 alpha-2, from registration |
-| `language` | string | f-070 | The language of Mgmt's emails to the Owners |
+| `language` | string | f-070 | The language chosen at registration: Mgmt's emails to the Owners, and the instance's first business language |
+| `trade` | string | f-070 | From registration (f-003), passed to the instance at New client; empty for `mb-1-fda` |
 | `owner_full_name` | string | f-070 | The registering Owner |
 | `owner_emails` | simpleObject | f-070, event `owners_changed` (f-001) | List of every active Owner's email |
 | `instance_name` | string | f-070 | Unique |

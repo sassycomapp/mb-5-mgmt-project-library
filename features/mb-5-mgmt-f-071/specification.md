@@ -1,6 +1,6 @@
 ---
 title: "mb-5-mgmt-f-071-specification"
-updated: "2026-12-22"
+updated: "2026-12-24"
 doc-id: "mb-cc89ed2c"
 ---
 # mb-5-mgmt-f-071 — Specification
@@ -29,7 +29,7 @@ Rule numbers are those of `scope.md`. The platform, the container and its settin
 | `container` | Through the runner, writes the settings file and creates the container from the product's current release image (f-072 specification 1.6), recording its digest; stores the runner's encrypted copy of the settings file |
 | `dns` | Approves the domain on the runner; writes the website record, proxied, with the firewall, DDoS protection and bot blocking on, and the sending records (DKIM, MAIL FROM, SPF, DMARC where none exists). Mybizz-FDA: writes `{instance_name}.fda.mybizz.live` in Mybizz's own zone |
 | `start` | Starts the container and waits for `health` to answer through the management endpoint |
-| `settings` | Writes `mgmt_endpoint` and `r2_bucket` (f-004) and creates the wizard steps (`create_wizard_steps`); sends the platform settings (f-077 `apply_platform_settings`) |
+| `settings` | Writes `mgmt_endpoint` and `r2_bucket` (f-004) and creates the wizard steps (`create_wizard_steps`, with the client's `trade` and `language`); sends the platform settings (f-077 `apply_platform_settings`) |
 | `domain_ready` | Waits until SES reports the domain verified, checking every 5 minutes; after 24 hours the developer is messaged and the job stays `waiting`. Skipped for Mybizz-FDA |
 | `owner` | Calls `create_owner_account`, which sends the welcome email with the set-password link (f-001) |
 | `finish` | Sets `base_url`, `domain`, `container_size`, `onboarded_at` and `state` `active` through `amend_client` |
