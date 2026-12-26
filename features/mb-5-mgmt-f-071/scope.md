@@ -1,6 +1,6 @@
 ---
 title: "mb-5-mgmt-f-071-scope"
-updated: "2026-12-24"
+updated: "2026-12-26"
 doc-id: "mb-53b2136e"
 ---
 # mb-5-mgmt-f-071 — Scope
@@ -38,13 +38,20 @@ Mgmt sets up each new client's instance and services, suspends and unsuspends an
 8. A client's exit starts when its Paddle subscription ends: at the end of the paid period after a cancellation, or on day 37 of non-payment (f-013).
 9. The exit first closes the instance, then writes the export to the client's bucket (f-008) and checks that every file of it is there.
 10. Nothing is removed until the export has passed its check and either an Owner has confirmed it or 14 days have passed (decision 39). The Owners are reminded before the 14 days end.
-11. Removal takes away the container, database, DNS records Mgmt wrote, email tenant and keys, received email, bucket token, Mybizz's membership of the client's Cloudflare account and the client's entry in Mgmt's Vault. Only the records f-070 keeps, and the job that removed the client, remain. The bucket and everything in it stay the client's.
+11. Removal takes away the container, database, DNS records Mgmt wrote, email tenant and keys, received email, bucket token, Mybizz's membership of the client's Cloudflare account (rule 17) and the client's entry in Mgmt's Vault. Only the records f-070 keeps, and the job that removed the client, remain. The bucket and everything in it stay the client's.
 
 ### f-071.4 Platform credentials and instance requests
 
 12. Mgmt replaces each client's platform credentials once a year; the instance's `encryption_key` and container keys are never replaced. When one is exposed, the Mgmt Owner has that client's replaced at once, with a fresh second factor.
 13. An instance request is answered only for the calling instance, known by the hash of its event push token; an instance that has exited is refused.
 14. At an instance's request Mgmt writes the email records of the client's chosen mode in the client's DNS, and never replaces a DMARC record the domain already has.
+
+### Test clients and shared domains (f-071.1, f-071.3)
+
+15. Only Mgmt creates, moves, rolls back or removes a client instance, a `test` or `own` client (f-070) included. A `test` or `own` client goes through every step of New client.
+16. The Cloudflare zone of an address is the zone with the longest name that is the address itself or its ending after a full stop, looked for only in the client's own Cloudflare account. When none matches, Mgmt writes no record and stops that step.
+17. `test` and `own` clients may share one Cloudflare account and one domain, each under its own name in that domain, with its own bucket, token and records. Removing one leaves every record of the others, and Mybizz leaves the account only with the last client that uses it.
+18. The Mgmt Owner removes a `test` or `own` client with a fresh second factor. Its exit runs as every exit, its export checked, but with no notice and no 14 days: the Mgmt Owner's request is the confirmation of rule 10. A paying client is never removed this way, nor the test client instance named for a product's releases (f-072).
 
 ## Limits
 
@@ -53,4 +60,4 @@ Mgmt sets up each new client's instance and services, suspends and unsuspends an
 
 ## Depends on
 
-- f-001 the Owner account; f-002 the Vault and platform credentials; f-003 registration and wizard steps; f-004 settings; f-008 the bucket and exit export; f-011 the platform; f-012 management and instance channels; f-013 billing and suspension; f-018 email; f-046 and f-047 channel disconnects; Mgmt's f-070, f-074, f-076, f-080.
+- f-001 the Owner account; f-002 the Vault and platform credentials; f-003 registration and wizard steps; f-004 settings; f-008 the bucket and exit export; f-011 the platform; f-012 management and instance channels; f-013 billing and suspension; f-018 email; f-046 and f-047 channel disconnects; Mgmt's f-070, f-072, f-074, f-076, f-080.

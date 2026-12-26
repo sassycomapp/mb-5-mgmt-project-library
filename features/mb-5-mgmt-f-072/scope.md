@@ -1,6 +1,6 @@
 ---
 title: "mb-5-mgmt-f-072-scope"
-updated: "2026-12-24"
+updated: "2026-12-26"
 doc-id: "mb-3ebeee58"
 ---
 # mb-5-mgmt-f-072 — Scope
@@ -44,6 +44,12 @@ Mgmt's Release action moves every client instance of one product to a new releas
 ### f-072.4 Image findings
 
 13. A high or critical finding (vendor-rated high or critical, CVSS 7 or above, or unrated) is due 14 days after the vendor's fix. The developer is messaged 7 and 10 days after the fix, and every day once it is overdue.
+
+### The first release and the test client instance (f-072.1, f-072.2)
+
+14. Until a product has a completed release, its current release is the image reported last, whatever its version number, leaving out a rolled-back one. Only `test` clients can be created from it (f-070).
+15. A stage in which the product has no client instance to move passes at once. The test stage is never empty: without a test client instance no release starts.
+16. The test client instance of a product is always a client of kind `test` of that product, so an untested image never reaches a paying client or Mybizz's own instance.
 
 ## Limits
 

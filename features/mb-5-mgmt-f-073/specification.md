@@ -1,6 +1,6 @@
 ---
 title: "mb-5-mgmt-f-073-specification"
-updated: "2026-12-22"
+updated: "2026-12-26"
 doc-id: "mb-f4d51f4b"
 ---
 # mb-5-mgmt-f-073 — Specification
@@ -36,6 +36,7 @@ Rule numbers are those of `scope.md`. The instance's side of both channels is [[
 1. `run_restore_drill` takes the running client drilled longest ago, never-drilled first.
 2. Through the runner's `run restore drill`, on the client's own server: it creates a scratch database in Mybizz's database service, starts a container from the client's image with only the database, bucket and management settings and the `restore_drill` platform setting (f-008), calls `restore_drill` on it from inside the server, returns the result to Mgmt, and removes the container and database whatever the outcome.
 3. The result, each table's manifest count and loaded count, is stored on the client's `client_health` row; any difference or error fails the drill.
+4. **By hand.** The client page's **Run restore drill** calls `start_restore_drill(reference)` (Mgmt Owner, fresh second factor), which starts `run_restore_drill` for that client as a background task and writes the audit record (f-080). It runs steps 2 and 3 and raises or clears the same alert. It refuses `not_found`; `not_active` for a client that is not `active` or `suspended`; `no_copy` while the client has no nightly copy; and `drill_under_way` while a drill of any client runs. The monthly choice of step 1 is unchanged: it still takes the client whose `drill_at` is oldest.
 
 ### 1.4 Events that raise alerts (f-073.3)
 
@@ -58,7 +59,7 @@ Rule numbers are those of `scope.md`. The instance's side of both channels is [[
 ### 1.6 Screens (f-073.3)
 
 1. Health (Owner and Staff): open alerts, action first then oldest, each with its client, check, details and time, and Mark handled; below, every client with state, heartbeat age, release, errors in 15 minutes, open alerts and last team sign-in, filtered by product and by alert; and each server with memory and disk in use.
-2. The client page (f-070) gains a health group: the latest health figures, the last check of each kind, the last restore drill and the last 50 events.
+2. The client page (f-070) gains a health group: the latest health figures, the last check of each kind, the last restore drill with the Owner's button **Run restore drill** (1.3 step 4), and the last 50 events. It shows **Database connections** as the latest figure and the highest of the last 24 hours beside the limit, and **Memory** as the latest and the highest of the last 24 hours, each with the time of the report. f-073's handler of the server report writes them to `client_health`: a figure replaces the highest when it is higher or the highest is over 24 hours old.
 3. The Demo tokens panel (Owner, fresh second factor): `set_demo_token(app)` makes a token, stores its hash and shows it once, to be put in the demo app's settings.
 
 ### 1.7 The status endpoint (f-073.4)
@@ -72,6 +73,7 @@ Rule numbers are those of `scope.md`. The instance's side of both channels is [[
 | `list_health`, `list_alerts`, `get_client_health` | Owner, Staff | 1.6 |
 | `handle_alert` | Owner, Staff | 1.5 step 3 |
 | `set_demo_token` | Owner, fresh second factor | 1.6 step 3 |
+| `start_restore_drill` | Owner, fresh second factor | 1.3 step 4. Errors: `not_allowed`, `not_found`, `not_active`, `no_copy`, `drill_under_way` |
 
 Server-only: `register_event_handler(kind, fn)` (f-070 and every Mgmt feature that takes an event), `register_server_report_handler(fn)` (f-074, f-075), `raise_alert` and `resolve_alert` (every Mgmt feature), the receiver, the status endpoint and the tasks `run_health_checks` and `purge_health_records`.
 

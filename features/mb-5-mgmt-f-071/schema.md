@@ -1,6 +1,6 @@
 ---
 title: "mb-5-mgmt-f-071-schema"
-updated: "2026-12-25"
+updated: "2026-12-26"
 doc-id: "mb-e2db9656"
 ---
 # mb-5-mgmt-f-071 — Schema
@@ -17,7 +17,7 @@ The tables this feature owns, in Mgmt's own database. Every table follows the ru
 | `status` | string | `running` / `waiting` / `failed` / `done` |
 | `attempts` | number | Of the current step |
 | `error` | string | The last failure |
-| `cause` | string | Exit: `cancelled` / `unpaid` |
+| `cause` | string | Exit: `cancelled` / `unpaid` / `mybizz` (a `test` or `own` client removed by the Mgmt Owner) |
 | `export_manifest` | simpleObject | Exit: the checked files and their sizes |
 | `confirm_token_hash` | string | Exit: SHA-256 |
 | `confirmed_at` | datetime | |
@@ -38,6 +38,7 @@ One row per client: what was created, so that it can be changed and removed.
 | `image_digest` | string | The release image the container runs; written at New client and by f-072 |
 | `previous_digest` | string | The image before the last move; written by f-072 |
 | `cloudflare_account_id`, `bucket_name`, `r2_token_id` | string | |
+| `cloudflare_zone_id` | string | The zone `find_zone` gave at New client; every later change of the client's records uses it. For Mybizz-FDA, Mybizz's own zone |
 | `ses_tenant_arn`, `ses_identity`, `ses_config_set`, `receipt_rule`, `aws_access_key_id` | string | Identifiers only, no secret |
 | `sns_topic_arns` | simpleObject | |
 | `sqs_queue_url` | string | The client's dead-letter queue |

@@ -1,6 +1,6 @@
 ---
 title: "mb-5-mgmt-f-071-specification"
-updated: "2026-12-25"
+updated: "2026-12-26"
 doc-id: "mb-cc89ed2c"
 ---
 # mb-5-mgmt-f-071 — Specification
@@ -17,7 +17,7 @@ Rule numbers are those of `scope.md`. The platform, the container and its settin
 
 ### 1.2 New client (f-071.1)
 
-`start_new_client(client)` runs after `create_client` (f-070). Steps:
+`start_new_client(client)` runs after `create_client` or `create_test_client` (f-070), which have written the client's `client_resources` row with its Cloudflare account id through `open_client_resources(client, cloudflare_account_id)`. The steps are the same for every kind of client:
 
 | Step | Does |
 |---|---|
@@ -26,13 +26,21 @@ Rule numbers are those of `scope.md`. The platform, the container and its settin
 | `storage` | Accepts the client's Cloudflare invitation where it is still pending (f-003 specification 1.1 step 4); creates the bucket, its lock rules, its one CORS rule (f-008 specification 1.1) and a token for that bucket only; writes a test object |
 | `email` | Creates the client's SES tenant and configuration set, domain identity, receipt rule, SNS topics and their dead-letter queue, S3 prefix and scoped AWS keys (f-018 specification 1.1), all in the newest AWS account; records the tenant ARN and the account. When that account reaches 180 clients the developer is messaged to open another |
 | `secrets` | Creates `encryption_key`, the two container keys, `mgmt_bearer_token` and `event_push_token`; saves the management token in Mgmt's Vault and the event token's SHA-256 hash in the registry; takes the instance's platform values from f-074 `platform_values` |
-| `container` | Through the runner, writes the settings file and creates the container from the product's current release image (f-072 specification 1.6), recording its digest; stores the runner's encrypted copy of the settings file |
-| `dns` | Approves the domain on the runner; writes the website record, proxied, with the firewall, DDoS protection and bot blocking on, and the sending records (DKIM, MAIL FROM, SPF, DMARC where none exists). Mybizz-FDA: writes `{instance_name}.fda.mybizz.live` in Mybizz's own zone |
+| `container` | Through the runner, writes the settings file, with the lines and permissions of f-074 specification 1.1 step 8, and creates the container from the product's current release image (f-072 specification 1.6), recording its digest; stores the runner's encrypted copy of the settings file |
+| `dns` | Finds the zone (below) and records it; approves the domain on the runner; writes the website record, proxied, with the firewall, DDoS protection and bot blocking on, and the sending records (DKIM, MAIL FROM, SPF, DMARC where none exists). Mybizz-FDA: writes `{instance_name}.fda.mybizz.live` in Mybizz's own zone |
 | `start` | Starts the container and waits for `health` to answer through the management endpoint |
 | `settings` | Writes `mgmt_endpoint`, `r2_bucket` and `ses` (f-004) with `set_platform_config` and creates the wizard steps (`create_wizard_steps`, with the client's `trade` and `language`); sends the platform settings (f-077 `apply_platform_settings`) |
 | `domain_ready` | Waits until SES reports the domain verified, checking every 5 minutes; after 24 hours the developer is messaged and the job stays `waiting`. Skipped for Mybizz-FDA |
 | `owner` | Calls `create_owner_account`, which sends the welcome email with the set-password link (f-001) |
 | `finish` | Sets `base_url`, `domain`, `container_size`, `onboarded_at` and `state` `active` through `amend_client`; sets `client_resources.credentials_replaced_at` |
+
+**The zone of an address.** `find_zone(cloudflare_account_id, address)` reads every page of the zones of that one account. A zone matches when its name equals the address, or when the address ends with a full stop and the zone's name, compared in lower case. Of several matches it returns the longest: `test-subs.example.com` is found in `test-subs.example.com` where that zone exists, else in `example.com`, and never in `ample.com`. No match returns nothing, and then:
+
+- `dns` fails with `no_zone`: no record is written, the step is tried three times, and the job stops and messages the developer;
+- `create_test_client` (f-070) and `register_check_cloudflare` (f-003) answer `domain_not_in_account`;
+- `domain_records` answers `zone_unavailable`.
+
+Another account is never searched. The address of a Mybizz-FDA client is found the same way in Mybizz's own account.
 
 ### 1.3 Suspension (f-071.2)
 
@@ -44,7 +52,7 @@ Rule numbers are those of `scope.md`. The platform, the container and its settin
 
 ### 1.4 Exit (f-071.3)
 
-`start_exit(client, cause)`, `cause` `cancelled` or `unpaid`, is called by f-076. It first checks for the Owner account: a client with none yet is withdrawn by Mgmt itself (1.5), with no second factor. Otherwise it sets `state` `exiting`.
+`start_exit(client, cause)` is called by f-076 with `cause` `cancelled` or `unpaid`, and by `remove_test_client` with `mybizz`. It first checks for the Owner account: a client with none yet is withdrawn by Mgmt itself (1.5), with no second factor. Otherwise it sets `state` `exiting`.
 
 | Step | Does |
 |---|---|
@@ -55,6 +63,8 @@ Rule numbers are those of `scope.md`. The platform, the container and its settin
 | `wait` | Reminds on days 7 and 12; ends when `confirm_exit` is called or the date is reached |
 | `remove` | 1.6 |
 
+**A `test` or `own` client.** `remove_test_client(reference, note)` (Mgmt Owner, fresh second factor) refuses `not_test_client` for a paying client, `is_release_test_client` for one named in f-072's `release_test_client`, and `not_active` unless the client is `active` or `suspended`; one still `provisioning` is withdrawn (1.5). It calls `start_exit(client, "mybizz")`, which runs `close`, `export`, `disconnect` and `remove` and leaves out `notify` and `wait`. The note is kept in the amendment. The bucket with its export stays in its Cloudflare account, and the registry record is kept as f-070 rule 7 sets out.
+
 `confirm_exit(token)`: the link opens a page with a Confirm button; the button records `confirmed_at`.
 
 ### 1.5 Withdrawal (f-071.1)
@@ -64,7 +74,7 @@ Rule numbers are those of `scope.md`. The platform, the container and its settin
 ### 1.6 Removal
 
 1. Before anything, an exit checks again that the manifest's files are in the bucket; a missing file returns the job to `export`.
-2. In order: the DNS records Mgmt wrote; the runner's `remove instance` (container, settings file, domain approval, database, database user); an Enterprise client's test copy and server (f-074); the SES tenant, identity, receipt rule, SNS topics, dead-letter queue and AWS keys, and the client's S3 prefix; the bucket token; Mybizz's membership of the client's Cloudflare account; the management token and the OAuth state key in the Vault.
+2. In order: the DNS records Mgmt wrote; the runner's `remove instance` (container, settings file, domain approval, database, database user); an Enterprise client's test copy and server (f-074); the SES tenant, identity, receipt rule, SNS topics, dead-letter queue and AWS keys, and the client's S3 prefix; the bucket token; Mybizz's membership of the client's Cloudflare account, unless the `client_resources` row of another client holds the same account; the management token and the OAuth state key in the Vault. The DNS records are deleted by the ids in `dns_record_ids`, in the zone `cloudflare_zone_id`, so no other client's record in a shared zone is touched.
 3. It then deletes the client's `release_instances` (f-072), `client_moves` (f-074), `client_limits` (f-075), `client_resources`, `client_settings_backups`, `client_health`, `client_events`, `health_alerts` (f-073) and earlier `client_jobs` rows, clears the current job's manifest and token hash, and sets `state` `exited` and `exited_at` (f-070 sets `delete_after`).
 4. It emails every Owner that the exit is complete and what the client must still do: change the Stripe keys and remove the webhook endpoint in Stripe; cancel in Stripe any recurring charge to its customers, which otherwise continues; keep the decrypted Vault file safe; and point the domain's website and email records elsewhere.
 
@@ -85,19 +95,20 @@ The task `replace_due_credentials`, daily at 02:00 UTC, starts a job for each cl
 | `get_jobs` | Owner, Staff | Reference | The client's jobs and steps | `not_found` |
 | `retry_job` | Owner | Job | — | `not_allowed`, `not_failed` |
 | `withdraw_client` | Owner (fresh second factor) | Reference, reason | — | `not_allowed`, `not_provisioning` |
+| `remove_test_client` | Owner (fresh second factor) | Reference, reason | — | `not_allowed`, `not_found`, `not_test_client`, `is_release_test_client`, `not_active` |
 | `suspend_for_abuse` | Owner (fresh second factor) | Reference, reason | — | `not_allowed`, `outranked` |
 | `replace_client_credentials` | Owner (fresh second factor) | Reference | — | `not_allowed`, `not_active` |
 | `lift_suspension` | Owner (fresh second factor) | Reference | — | `not_allowed`, `not_suspended_for_abuse` |
 | `confirm_exit` | Anyone with the link | Token | — | `link_invalid`, `already_confirmed` |
 
-Server-only: `start_new_client` (f-076), `start_exit` (f-076), `suspend_client` and `unsuspend_client` (f-075, f-076), `register_instance_action`, `run_client_job`, `replace_due_credentials`, the endpoint of 1.8.
+Server-only: `start_new_client` (f-070, f-076), `open_client_resources` (f-070), `find_zone` (f-003, f-070), `start_exit` (f-076), `suspend_client` and `unsuspend_client` (f-075, f-076), `register_instance_action`, `run_client_job`, `replace_due_credentials`, the endpoint of 1.8.
 
 ## 3. Data flow
 
 | Data | Read | Written |
 |---|---|---|
 | `client_jobs` | Client page, the job task | The job task, `confirm_exit` |
-| `client_resources` | Removal, replacement, f-074 | The New client and replacement jobs; f-074 on a move |
+| `client_resources` | Removal, replacement, f-074 | `open_client_resources`, the New client and replacement jobs; f-074 on a move |
 | `client_settings_backups` | f-074 (server rebuild) | The New client and replacement jobs; f-074 after a settings change |
 | `clients` (f-070) | Every job | Through `amend_client` |
 | Mgmt's Vault | The calls to instances | The New client, replacement and removal steps |
@@ -107,7 +118,7 @@ Server-only: `start_new_client` (f-076), `start_exit` (f-076), `suspend_client` 
 | Service | Use | On failure |
 |---|---|---|
 | The provisioning runner (f-074 jobs) | Database, container, domain approval, settings, removal | The step is retried, then the job fails |
-| Cloudflare API | Invitation, bucket, token, DNS records, leaving the account | The same; an exit whose export cannot be written removes nothing |
+| Cloudflare API | Invitation, zones, bucket, token, DNS records, leaving the account | The same; an exit whose export cannot be written removes nothing |
 | AWS (SES, SNS, SQS, S3, IAM) | The client's email resources | The same |
 | The instance's management endpoint | Health, settings, wizard steps, Owner account, suspend, export, disconnect | As 1.3 and 1.4 |
 | Mgmt's email (f-018) | Exit, confirmation, abuse and completion emails | Retried; the failure is in `error_log` |
@@ -115,7 +126,7 @@ Server-only: `start_new_client` (f-076), `start_exit` (f-076), `suspend_client` 
 ## 5. Security
 
 - Tokens and keys are generated for one client only; Mgmt keeps the management token in its Vault, the event token as a hash, and the settings file only as a copy it cannot read ([[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) section 3).
-- `withdraw_client`, `suspend_for_abuse`, `replace_client_credentials` and `lift_suspension` need the Owner and a fresh second factor, and are audited (f-080).
+- `withdraw_client`, `remove_test_client`, `suspend_for_abuse`, `replace_client_credentials` and `lift_suspension` need the Owner and a fresh second factor, and are audited (f-080).
 - The confirmation token is 32 random bytes, stored as a SHA-256 hash, and dies with the job. A GET changes nothing.
 - The instance request endpoint is rate limited (f-009); a refused call is audited.
 

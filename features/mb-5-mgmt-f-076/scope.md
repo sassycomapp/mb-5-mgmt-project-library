@@ -1,6 +1,6 @@
 ---
 title: "mb-5-mgmt-f-076-scope"
-updated: "2026-12-23"
+updated: "2026-12-26"
 doc-id: "mb-81538e2f"
 ---
 # mb-5-mgmt-f-076 — Scope
@@ -9,7 +9,7 @@ The feature's name and number are in [[[default:docs-platform/project-suite-scop
 
 ## Purpose
 
-Mgmt receives every Paddle billing notification, stores it in Mybizz's own R2 bucket, keeps each client's plan and payment state, suspends and then exits a client that does not pay, records every referral and turns confirmed referrals into a discount on the referring client's next annual renewal, and sends each instance its plan summary.
+Mgmt receives every Paddle billing notification, stores it in Mybizz's own R2 bucket, keeps each paying client's plan and payment state, suspends and then exits a client that does not pay, records every referral and turns confirmed referrals into a discount on the referring client's next annual renewal, and sends each paying client's instance its plan summary.
 
 ## Parts
 
@@ -20,6 +20,7 @@ Mgmt receives every Paddle billing notification, stores it in Mybizz's own R2 bu
 | f-076.3 | Plan changes and the portal | 10 to 12 |
 | f-076.4 | Referrals | 13 to 15 |
 | f-076.5 | The plan summary | 16 |
+| f-076.6 | Paddle's sandbox and live environments | 17 to 20 |
 
 ## Rules
 
@@ -30,11 +31,11 @@ The behaviour a client sees is [[[default:shared-features/shared-f-013/scope]]](
 1. Only a notification signed by Paddle is accepted. It is stored as received in Mybizz's bucket, then answered, then acted on.
 2. A notification is acted on once, and an older one never overwrites newer state.
 3. An action that fails is retried; after an hour the developer is messaged.
-4. Once a day Mgmt compares each client's subscription in Paddle with the registry and corrects a difference, so a lost notification changes nothing.
+4. Once a day Mgmt compares each paying client's subscription in Paddle with the registry and corrects a difference, so a lost notification changes nothing.
 
 ### f-076.2 Payments and non-payment
 
-5. A client is created, and provisioned (f-071), when Paddle activates its subscription.
+5. A paying client is created, and provisioned (f-071), when Paddle activates its subscription. A `test` or `own` client (f-070) has no subscription, and nothing in this feature acts on it.
 6. Non-payment is counted in days from the first failed payment: suspended on day 7 with the public website open, closed on day 31, subscription cancelled and exit started on day 37.
 7. A payment that clears the debt restores the client at once.
 8. A chargeback counts as a failed payment from the day Paddle reports it; a payment of the amount, or a reversal of the chargeback, clears it (decision 41).
@@ -54,7 +55,14 @@ The behaviour a client sees is [[[default:shared-features/shared-f-013/scope]]](
 
 ### f-076.5 The plan summary
 
-16. Each instance receives its plan summary after every change and daily, with amounts exactly as Paddle states them.
+16. Each paying client's instance receives its plan summary after every change and daily, with amounts exactly as Paddle states them.
+
+### f-076.6 Sandbox and live
+
+17. Mgmt works in one Paddle environment at a time, `sandbox` until the Mgmt Owner changes it. Each environment has its own API key and notification secret in the Vault, and its own client-side token and price ids in the settings. Only the environment in use is called.
+18. A notification of the environment not in use is refused.
+19. Mgmt goes to live only with a fresh second factor, a complete live set that Paddle accepts, and no paying client left that has not exited.
+20. Once a client has been created in live, Mgmt never returns to sandbox.
 
 ## Limits
 

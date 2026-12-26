@@ -1,6 +1,6 @@
 ---
 title: "mb-5-mgmt-f-073-schema"
-updated: "2026-12-23"
+updated: "2026-12-26"
 doc-id: "mb-39c4d0be"
 ---
 # mb-5-mgmt-f-073 — Schema
@@ -19,6 +19,9 @@ One row per client or demo app: its latest figures.
 | `figures` | simpleObject | The heartbeat fields that are not registry fields |
 | `usage`, `usage_at` | simpleObject, datetime | The latest daily usage figures |
 | `memory_percent` | number | From the server report |
+| `memory_peak_percent`, `memory_peak_at` | number, datetime | The highest of the last 24 hours |
+| `db_connections`, `db_connection_limit` | number, number | From the server report |
+| `db_connections_peak`, `db_connections_peak_at` | number, datetime | The highest of the last 24 hours |
 | `checks` | simpleObject | Per daily check: time, result and figures |
 | `drill_at` | datetime | |
 | `drill_result` | simpleObject | Per table: manifest count and loaded count, or the error |

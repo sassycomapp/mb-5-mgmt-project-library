@@ -1,6 +1,6 @@
 ---
 title: "mb-5-mgmt-f-074-scope"
-updated: "2026-12-23"
+updated: "2026-12-26"
 doc-id: "mb-ad528296"
 ---
 # mb-5-mgmt-f-074 — Scope
@@ -55,9 +55,31 @@ Mgmt runs Mybizz's application servers: it gives each server its work, places an
 
 16. Only Mgmt's Owner sees these screens, and every action that changes a server, the database service or a key asks for a fresh second factor. Every action and automatic change is written to the audit record (f-080).
 
+### The runner's software (f-074.1)
+
+17. The runner, the server's start-up script and the Caddy settings are kept in one repository, `mb-5-mgmt-deploy`, which holds no secret. Its workflow alone builds and signs their package. No package is changed after it is published.
+18. A server installs only a package whose signature proves that the repository's workflow built exactly the version Mgmt names. Anything else is refused and nothing is installed. This protection rests on the digest Mgmt names and on the signature, not on the version tag staying where it was put.
+19. The Mgmt Owner names the version servers run. **Update runner** moves the servers to it one at a time and checks each before the next. A failed check returns that server to its earlier version, stops the update and messages the developer. No client instance is restarted by it, and no server goes back to an older version in any other way.
+
+### Keys and work that touches every client (f-074.3, f-074.4)
+
+20. The Mgmt Owner types every key and password into Mgmt's Vault in person. None is ever asked for, shown or written by an agent, a log, a message or the repository.
+21. Once Mybizz has a paying client, Rebuild of the database service runs only for a real emergency, which the Mgmt Owner states with a written reason. It is never run as a test. The same holds for a failover of the service, which Mgmt never starts.
+
+### Settings and the database role (f-074.2, f-074.3)
+
+22. The values of the platform that are not secret are settings, which the Mgmt Owner enters with a fresh second factor: the backup public key, the developer's SSH public key and addresses, and the address and name of Mybizz's own R2 bucket. No server is added while one is missing.
+23. A server is added only to a project whose firewall allows ports 80 and 443 from anywhere, port 22 from the developer's addresses and nothing else.
+24. Servers create client databases and users with the database role `mybizz_provisioning`, which may sign in, create databases and create roles, and nothing else.
+
+### Database figures and the rebuilt service (f-074.1, f-074.3)
+
+25. Each server report holds, for each of the server's clients, the number of connections to its database and that database user's connection limit. The runner reads both with the role `mybizz_provisioning`, which needs no further right for it.
+26. Rebuild gives the new database service's firewall the address of every application server before any client is restored. Where one cannot be added, nothing is restored.
+
 ## Limits
 
-- Releases are f-072's; client creation, suspension and exit are f-071's; the server report's intake and its alerts are f-073's; data transfer and the other fair-use limits are f-075's; the plan and its price are f-076's; insurance and staffing reminders at clients 20 and 25 are f-081's.
+- Releases of the products are f-072's; client creation, suspension and exit are f-071's; the server report's intake and its alerts are f-073's; data transfer and the other fair-use limits are f-075's; the plan and its price are f-076's; insurance and staffing reminders at clients 20 and 25 are f-081's.
 
 ## Depends on
 

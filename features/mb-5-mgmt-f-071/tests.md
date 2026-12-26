@@ -1,6 +1,6 @@
 ---
 title: "mb-5-mgmt-f-071-tests"
-updated: "2026-12-25"
+updated: "2026-12-26"
 doc-id: "mb-cf813869"
 ---
 # mb-5-mgmt-f-071 — Acceptance tests
@@ -30,3 +30,10 @@ Rule numbers are those of `scope.md`; groups are those of [[[default:test-suite/
 | f-071-AT-19 | An abuse-suspended client with its container stopped | Its subscription ends | The container is resumed with the public still closed; the export is written and checked | 6, 9 | SC |
 | f-071-AT-20 | An active client with credentials 10 days old | `replace_client_credentials` without, then with, a fresh second factor | Refused; then new credentials work, old are refused, `encryption_key` unchanged | 12 | SC |
 | f-071-AT-21 | An AWS account holding 179 clients | Run New client; then add a further account and run it again | The developer is messaged to open another account; the next client's email resources are made in the further account | 2 | BR |
+| f-071-AT-22 | A `test` client made by `create_test_client` | New client runs | Every step of a paying client passes, in the same order, and the client is `active` | 15 | IN |
+| f-071-AT-23 | An account with the zones `example.com`, `shop.example.com` and `ample.com` | `find_zone` for `test-subs.example.com`, `a.shop.example.com`, `shop.example.com` and `badexample.com` | `example.com`, `shop.example.com`, `shop.example.com`, nothing | 16 | LG |
+| f-071-AT-24 | A client whose domain is in no zone of its account, and in a zone of another client's account | New client reaches `dns`; then `domain_records` is called | `no_zone` after three tries, developer messaged, no record written in any account; `zone_unavailable` | 16 | SC |
+| f-071-AT-25 | Two `test` clients, `test-subs.example.com` and `test-cs.example.com`, in one account | Remove the first, then the second | After the first, every record, the bucket and the token of the second still work and Mybizz is still a member; after the second, Mybizz has left the account | 17 | IN |
+| f-071-AT-26 | An active `test` client that is not named for releases | `remove_test_client` as Staff, then as the Mgmt Owner without and with a fresh second factor | Refused twice; then closed, exported, checked and removed on the same day, with no notice and no wait | 18 | SC |
+| f-071-AT-27 | A paying client; the test client instance named for a product's releases | `remove_test_client` on each | `not_test_client`; `is_release_test_client`; nothing changed | 18 | SC |
+| f-071-AT-28 | A new client | New client runs; then its container restarts and moves to a later release | The settings file holds `container-secret-key` and `container-live-object-key`; the instance's two key files hold the same values before and after | 12 | SC |

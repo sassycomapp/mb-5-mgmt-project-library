@@ -1,6 +1,6 @@
 ---
 title: "mb-5-mgmt-f-073-tests"
-updated: "2026-12-24"
+updated: "2026-12-26"
 doc-id: "mb-465fc962"
 ---
 # mb-5-mgmt-f-073 — Tests
@@ -21,3 +21,5 @@ Groups are those of [[[default:test-suite/ts-catalogue]]](C:/dev/project-library
 | f-073-AT-10 | The same task fails three times in a day | The three events arrive | One warning, then one action message | 9 | LG |
 | f-073-AT-11 | An open heartbeat alert | Staff marks it handled and the silence continues; later the client recovers and falls silent again | No further message and the status endpoint returns 200; after the new silence, a new message and 503 | 8, 12, 13 | LG |
 | f-073-AT-12 | A server report with a container at 85% memory | The report arrives | f-074's handler receives it | 5 | IN |
+| f-073-AT-13 | Two active clients with nightly copies, the second drilled longest ago, and one with no copy | The Owner starts a drill for the first; Staff, and the Owner without a fresh second factor, try; then start one for the client with no copy; then the monthly drill runs | The first's `drill_at`, result and alert are written as by the monthly drill and the audit record holds the start; the two tries are refused; `no_copy`; the monthly drill takes the second | 14 | IN |
+| f-073-AT-14 | A client with 2 open database connections and a limit of 3, after a report of 3 | A server report arrives; then one a day later | The page shows 2, highest 3, limit 3, and memory the same way; after 24 hours the highest is the newer figure | 15 | IN |

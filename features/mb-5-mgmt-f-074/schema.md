@@ -1,6 +1,6 @@
 ---
 title: "mb-5-mgmt-f-074-schema"
-updated: "2026-12-23"
+updated: "2026-12-26"
 doc-id: "mb-6196bbb4"
 ---
 # mb-5-mgmt-f-074 — Schema
@@ -20,6 +20,7 @@ The tables this feature owns, in Mgmt's own database. Every table follows the ru
 | `token_hash` | string | SHA-256 |
 | `token_set_at`, `last_call_at`, `created_at` | datetime | |
 | `public_key` | string | The server's `age` public key |
+| `runner_version` | string | The version the server's runner gave in its last call |
 | `updated_at` | datetime | When the row was last changed |
 
 ## `runner_jobs`
@@ -58,6 +59,13 @@ Kept 90 days.
 | `set_at`, `due_at` | datetime | |
 | `created_at` | datetime | When the row was created |
 | `updated_at` | datetime | When the row was last changed |
+
+## Settings
+
+| `config` key | Notes |
+|---|---|
+| `runner_release` | The package servers install: `version`, `digest` (SHA-256), `set_at` |
+| `backup_public_key`, `developer_ssh_public_key`, `developer_ip_addresses`, `mybizz_r2_endpoint`, `mybizz_r2_bucket` | The platform settings of `specification.md` 1.8; strings |
 
 ## Vault entries
 

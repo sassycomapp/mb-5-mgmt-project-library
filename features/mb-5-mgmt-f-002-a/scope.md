@@ -1,6 +1,6 @@
 ---
 title: "mb-5-mgmt-f-002-a-scope"
-updated: "2026-12-24"
+updated: "2026-12-26"
 doc-id: "mb-aeeee9d8"
 ---
 # mb-5-mgmt-f-002-a — Scope
@@ -13,6 +13,7 @@ Mgmt's adaptation of [[[default:docs-platform/project-suite-scope/mybizz-feature
 2. Mgmt's Vault also holds each client's management bearer token, which Mgmt sends when it calls the instance, written by Mgmt itself as an `instance` entry at New client and at each yearly replacement, under the registered name `client_{reference}_mgmt_bearer_token`, with the client's reference number. Mgmt keeps only the SHA-256 hash of each client's event push token, in its client registry, because Mgmt only checks that token ([[[default:shared-features/shared-f-012/scope]]](C:/dev/project-library-global/shared-features/shared-f-012/scope.md) rule 6).
 3. Only the Owner opens Mgmt's Vault. The Staff role (the support person) never sees or uses a key.
 4. Every Vault event is written to Mgmt's `activity_log` (`mb-5-mgmt-f-001-a`).
+5. Mgmt's Vault holds secret values only. The backup public key, the developer's SSH public key and addresses, and the address and name of Mybizz's own R2 bucket are settings of `mb-5-mgmt` f-074, not Vault entries.
 
 ## Limits
 

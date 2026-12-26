@@ -1,6 +1,6 @@
 ---
 title: "mb-5-mgmt-f-072-tests"
-updated: "2026-12-24"
+updated: "2026-12-26"
 doc-id: "mb-f70a4aea"
 ---
 # mb-5-mgmt-f-072 — Acceptance tests
@@ -21,3 +21,10 @@ Rule numbers are those of `scope.md`; groups are those of [[[default:test-suite/
 | f-072-AT-10 | A high finding with its fix released today | Advance 7, 10 and 15 days | Messages on days 7 and 10, then daily from day 15; resolved when a report no longer lists it | 13 | LG |
 | f-072-AT-11 | An image in use older than the last three | The workflow's clean-up runs | The image is kept | 1 | IN |
 | f-072-AT-12 | A client `exiting`, on an older release, during a release and after a rollback | Run the stages, `roll_back` and `align_instances` | The exiting client's instance is never restarted or moved | 12 | LG |
+| f-072-AT-13 | A product with no completed release; images reported in the order `v1.0.0`, `v0.9.1`, `v0.9.0` | Report `v1.0.0` again with the same digest; read `current_release`; make a `test` client | `v0.9.0`; the client runs it by digest | 14 | IN |
+| f-072-AT-14 | `v0.9.0` completed, then `v0.9.1` completed and rolled back, with `v1.0.0` still `built` | Read `current_release` | `v0.9.0` | 14 | LG |
+| f-072-AT-15 | A product whose only instance is the test client instance, on a tested release | `start_rollout` | Both stages pass at once and the release is `completed` | 15 | LG |
+| f-072-AT-16 | The same with one further client | `start_rollout` | The client is moved and health-checked in the 10% stage; the All stage passes at once | 15 | IN |
+| f-072-AT-17 | A paying client, an `own` client, and a `test` client of another product | `set_test_client` with each, then with an active `test` client of the product as Staff and as the Mgmt Owner | The first three refused `not_test_client`; Staff refused; then named | 16 | SC |
+| f-072-AT-18 | A product's report token | A build report with the keys of specification 1.1, one finding with an empty `fix_released_at` and one end-of-life entry | Stored as sent; the finding is due 14 days after the report; the answer holds `digests_in_use` with every instance's current and previous digest | 1 | IN |
+| f-072-AT-19 | A joined server | Release a digest that is unsigned, then one signed by another repository's workflow, then one built by the product's `build.yml` | The first two are refused and no container changes; the third is started by its digest | 2 | SC |

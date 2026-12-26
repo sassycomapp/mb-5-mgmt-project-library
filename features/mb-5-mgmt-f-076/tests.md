@@ -1,6 +1,6 @@
 ---
 title: "mb-5-mgmt-f-076-tests"
-updated: "2026-12-24"
+updated: "2026-12-26"
 doc-id: "mb-b1eebabf"
 ---
 # mb-5-mgmt-f-076 — Tests
@@ -26,3 +26,8 @@ Groups are those of [[[default:test-suite/ts-catalogue]]](C:/dev/project-library
 | f-076-AT-15 | A failed renewal whose `subscription.updated` arrives before `transaction.payment_failed`, then a late `transaction.completed` | Deliver each; repeat with the failure notification lost | The day count starts either way; the payment restores | 2, 4, 6 | IN |
 | f-076-AT-16 | A referred client's first annual payment is charged back, then reversed | Deliver both | The referral is `pending`, then `confirmed` | 13 | LG |
 | f-076-AT-17 | An exited client | A chargeback arrives and the hourly task runs | It is recorded; nothing is suspended or cancelled | 6, 8 | LG |
+| f-076-AT-18 | An active `test`, `own` and paying client | Run `reconcile_billing`, `run_payment_steps` and `write_summaries`; send `change_plan` and `portal_link` from each instance | Paddle is asked about the paying client only, and only its instance gets a summary; the other two are refused `no_subscription` and keep their state | 4, 5, 16 | IN |
+| f-076-AT-19 | Sandbox in use, both sets entered | Run a checkout, a portal link and `reconcile_billing`; then switch to live and repeat | Each call goes to the environment in use, with its key, token and prices | 17 | IN |
+| f-076-AT-20 | Each environment in use in turn | Send a correctly signed notification of the other | 401; nothing is stored or acted on | 18 | SC |
+| f-076-AT-21 | Sandbox in use | Switch to live: without a fresh second factor; with one price missing; with a wrong key; with an active sandbox client; then with all right | Refused each time (`not_allowed`, `incomplete_set`, `key_rejected`, `sandbox_clients`); then live, audited, messaged, and unpaid registrations deleted | 19 | LG |
+| f-076-AT-22 | Live with no client yet; then one created in live and exited | Switch to sandbox each time | The first runs; the second is refused `live_clients_exist` | 20 | LG |

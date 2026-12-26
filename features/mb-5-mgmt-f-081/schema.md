@@ -1,6 +1,6 @@
 ---
 title: "mb-5-mgmt-f-081-schema"
-updated: "2026-12-23"
+updated: "2026-12-26"
 doc-id: "mb-7e106844"
 ---
 # mb-5-mgmt-f-081 — Schema
@@ -30,6 +30,20 @@ A row is deleted 2 years after its date.
 | `reminded_at` | datetime | |
 | `created_at` | datetime | When the row was created |
 | `updated_at` | datetime | |
+
+## `periodic_checks`
+
+One row per product and check.
+
+| Column | Type | Notes |
+|---|---|---|
+| `product` | string | `mb-1-fda` / `mb-2-subs` / `mb-3-cs` / `mb-4-ecom` / `mb-5-mgmt` |
+| `check` | string | `dependency_audit` / `vault_access` / `retention` (monthly); `secret_ages` / `access_review` (quarterly); `penetration_test` / `gdpr_scope` / `policy_review` (yearly). Unique with `product` |
+| `due_on` | date | The next date |
+| `last_done_on` | date | Empty until first done |
+| `reminded_at` | datetime | Emptied when `due_on` changes |
+| `created_at` | datetime | When the row was created |
+| `updated_at` | datetime | When the row was last changed |
 
 ## Settings
 

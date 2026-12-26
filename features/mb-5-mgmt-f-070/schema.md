@@ -1,6 +1,6 @@
 ---
 title: "mb-5-mgmt-f-070-schema"
-updated: "2026-12-24"
+updated: "2026-12-26"
 doc-id: "mb-613e17ef"
 ---
 # mb-5-mgmt-f-070 — Schema
@@ -15,6 +15,7 @@ One row per client of every product: the client registry.
 |---|---|---|---|
 | `reference` | string | f-070 | Unique; `{product code}{five digits}`: `fda`, `subs`, `cs`, `ecom` |
 | `product` | string | f-070 | `mb-1-fda` / `mb-2-subs` / `mb-3-cs` / `mb-4-ecom` |
+| `kind` | string | f-070 | `paying` / `test` / `own`; written once, when the row is made |
 | `business_name` | string | f-070, event `business_name_changed` (f-004) | |
 | `country` | string | f-070 | ISO 3166-1 alpha-2, from registration |
 | `language` | string | f-070 | The language chosen at registration: Mgmt's emails to the Owners, and the instance's first business language |
@@ -34,10 +35,10 @@ One row per client of every product: the client registry.
 | `requested_change` | string | f-076 | The plan change waiting for the end of the paid period; empty when none |
 | `referral_code` | string | f-076 | The client's own code, from its first annual payment; unique |
 | `referred_by` | link → clients | f-070 | The client whose code was entered at registration |
-| `paddle_customer_id`, `paddle_subscription_id` | string | f-070 | |
+| `paddle_customer_id`, `paddle_subscription_id` | string | f-070 | Empty for a `test` or `own` client |
 | `paid_until` | datetime | f-076 | |
 | `payment_failed_at` | datetime | f-076 | Empty when paid up |
-| `terms_accepted_at` | datetime | f-070 | Mybizz's Terms of Service and Privacy Policy, from registration |
+| `terms_accepted_at` | datetime | f-070 | Mybizz's Terms of Service and Privacy Policy, from registration; empty for a `test` or `own` client |
 | `legal_ack_at` | datetime | event `legal_acknowledged` (f-026) | |
 | `tax_country`, `system_currency` | string | event `currency_fixed` (f-034) | Fixed once received |
 | `onboarded_at` | datetime | f-071 | When New client finished |

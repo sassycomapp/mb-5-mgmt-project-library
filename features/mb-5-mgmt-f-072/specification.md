@@ -1,6 +1,6 @@
 ---
 title: "mb-5-mgmt-f-072-specification"
-updated: "2026-12-24"
+updated: "2026-12-26"
 doc-id: "mb-736735f1"
 ---
 # mb-5-mgmt-f-072 — Specification
@@ -12,8 +12,8 @@ Rule numbers are those of `scope.md`. The release workflow is [[[default:specifi
 ### 1.1 Build reports (f-072.1)
 
 1. Mgmt serves `POST /_/api/build/report`. It hashes the bearer token, finds the product by the hash, and answers 401 otherwise.
-2. The body holds `kind` (`build` / `scan`), the tag, the digest, the findings (id, package, severity, CVSS score, date of the vendor's fix) and any end-of-life software. A `build` report of a new digest creates a `releases` row, state `built`; a `scan` report updates the findings of that digest.
-3. The answer lists the digests in use: each instance's current and previous digest. The workflow's registry clean-up never deletes these.
+2. The body holds `kind` (`build` / `scan`), `tag`, `digest`, `findings` (each `id`, `package`, `severity`, `cvss_score`, `fix_released_at`, the last empty where the scanner gives no date) and `end_of_life` (each `name`, `version`, `ended`). The workflow sends only findings the vendor has fixed. A `build` report of a new digest creates a `releases` row, state `built`; a `scan` report updates the findings of that digest.
+3. The answer holds `digests_in_use`, a list of image digests: each instance's current and previous digest. The workflow's registry clean-up never deletes these.
 4. `new_build_token(product)` makes a new token, shows it once for the developer to enter as the workflow's GitHub Actions secret, and stores its SHA-256 hash.
 
 ### 1.2 Release notes and checks (f-072.1)
@@ -38,7 +38,8 @@ An instance whose container is stopped, or that fails step 1 or 2, is not moved:
 2. **Ten per cent:** `start_rollout(release, smoke_test_passed, start_at)` sets `rolling_out` and, at `start_at` or at once, moves a random 10% of the product's running client instances, rounded up.
 3. **All:** every other running client instance, including any provisioned meanwhile.
 4. **Health check,** 30 minutes after a stage's last move: each moved instance's digest (runner) is the release's; `health` gives the release tag and schema fingerprint; `errors_15m` + `task_failures_15m` is less than the baseline plus 5 (f-012's error threshold); and a heartbeat has arrived since the move (`last_heartbeat_at`).
-5. After the last stage the state is `completed`; the release is the product's current release; each Owner is emailed the notes in the client's `language`.
+5. **An empty stage:** when no running client instance of the product falls in the 10% or the All stage, that stage passes as soon as it is reached, with no move and no 30-minute wait. An instance that is there but could not be moved (1.3) does not make a stage empty. With one client besides the test client instance, the 10% stage moves it and the All stage is empty; with none, `start_rollout` completes the release at once, at `start_at` where one is given.
+6. After the last stage the state is `completed`; the release is the product's current release; each Owner is emailed the notes in the client's `language`.
 
 ### 1.5 Rollback (f-072.3)
 
@@ -48,9 +49,9 @@ An instance whose container is stopped, or that fails step 1 or 2, is not moved:
 
 ### 1.6 The current release and catching up (f-072.3)
 
-1. A product's **current release** is its latest `completed` release. Before the first one, it is the latest `built` or `testing` release, and only the test client instance can be created. New client (f-071), server rebuild (f-074) and `align_instances` use it with the App Server settings of 1.3 step 3 or, from a rollback until the next release, with `auto-migrate` off and `ignore-invalid-schema` on.
+1. A product's **current release** is the `completed` release with the latest `completed_at`. Before the first one, it is the release whose image was reported last: the newest `created_at`, whatever its tag, leaving out `rolled_back`; a second report of a known digest does not change the order. Only `test` clients can then be created (f-070 `create_test_client`). With no release at all, `current_release` gives nothing. New client (f-071), server rebuild (f-074) and `align_instances` use it with the App Server settings of 1.3 step 3 or, from a rollback until the next release, with `auto-migrate` off and `ignore-invalid-schema` on.
 2. The task `align_instances`, daily at 03:30 UTC, does nothing until the product has a `completed` release; then it moves by 1.3, with the settings of step 1, and health-checks every running client instance whose digest is not the current release's. f-071 runs it for one client after `lift_suspension`. A failed check moves that instance back and messages the developer.
-3. `set_test_client(product, reference)` names the product's test client instance. It is counted in no percentage.
+3. `set_test_client(product, reference)` names the product's test client instance. It refuses `not_test_client` unless the client is of kind `test` (f-070), of that product and `active`, and `release_under_way` while a release of the product is `testing`, `tested` or `rolling_out`. An empty reference clears the name. The named instance is counted in no percentage; any other `test` or `own` client is moved in the stages like every client.
 
 ### 1.7 Image findings (f-072.4)
 
@@ -68,7 +69,7 @@ An instance whose container is stopped, or that fails step 1 or 2, is not moved:
 | `start_test_release` | Owner (fresh second factor) | Release, tests confirmed | — | `not_allowed`, `not_ready`, `already_rolled_back`, `release_under_way`, `no_test_client` |
 | `start_rollout` | Owner (fresh second factor) | Release, smoke test passed, start time | — | `not_allowed`, `test_stage_not_passed`, `smoke_test_not_confirmed` |
 | `stop_release`, `roll_back` | Owner (fresh second factor) | Release | — | `not_allowed`, `not_under_way`, `not_current` |
-| `set_test_client` | Owner | Product, reference | — | `not_allowed`, `not_found` |
+| `set_test_client` | Owner | Product, reference | — | `not_allowed`, `not_found`, `not_test_client`, `release_under_way` |
 | `new_build_token` | Owner (fresh second factor) | Product | The token, once | `not_allowed` |
 
 Server-only: the endpoint of 1.1, the release background task, `align_instances`, `check_image_findings`, `current_release(product)`.

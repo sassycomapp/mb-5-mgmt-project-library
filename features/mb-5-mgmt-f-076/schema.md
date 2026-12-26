@@ -1,6 +1,6 @@
 ---
 title: "mb-5-mgmt-f-076-schema"
-updated: "2026-12-23"
+updated: "2026-12-26"
 doc-id: "mb-f660b162"
 ---
 # mb-5-mgmt-f-076 — Schema
@@ -9,7 +9,7 @@ The tables this feature owns, in Mgmt's own database. They follow the rules and 
 
 ## `client_billing`
 
-One row per client.
+One row per paying client (f-070).
 
 | Column | Type | Notes |
 |---|---|---|
@@ -56,4 +56,7 @@ One row per referral.
 
 | `config` key | Notes |
 |---|---|
-| `paddle_prices` | Paddle price id per product and plan, and assisted setup |
+| `paddle_environment` | `sandbox` / `live`; no value is `sandbox` |
+| `paddle_prices` | Per environment: Paddle price id per product and plan, and assisted setup |
+| `paddle_client_token_sandbox`, `paddle_client_token_live` | The client-side token each environment's checkout and price preview use. Not secret |
+| `paddle_live_client_at` | When the first client was created in live; never emptied |

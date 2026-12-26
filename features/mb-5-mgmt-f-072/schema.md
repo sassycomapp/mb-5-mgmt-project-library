@@ -1,6 +1,6 @@
 ---
 title: "mb-5-mgmt-f-072-schema"
-updated: "2026-12-23"
+updated: "2026-12-26"
 doc-id: "mb-183d28fa"
 ---
 # mb-5-mgmt-f-072 — Schema
@@ -56,5 +56,5 @@ One row per built image.
 
 | `config` key | Notes |
 |---|---|
-| `release_test_client` | Per product: the test client instance's reference |
+| `release_test_client` | Per product: the test client instance's reference, of kind `test` (f-070) |
 | `build_token_hash` | Per product: SHA-256 of the report token |

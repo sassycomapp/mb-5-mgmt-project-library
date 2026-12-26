@@ -1,6 +1,6 @@
 ---
 title: "mb-5-mgmt-f-073-scope"
-updated: "2026-12-23"
+updated: "2026-12-26"
 doc-id: "mb-d20583ee"
 ---
 # mb-5-mgmt-f-073 — Scope
@@ -29,7 +29,7 @@ Mgmt receives every instance's heartbeat and events, checks each client's instan
 
 ### f-073.2 Checks
 
-5. Every 5 minutes each application server sends Mgmt its report (each container's memory and data transfer, and the server's disk), which Mgmt passes to the features that act on it (f-074, f-075).
+5. Every 5 minutes each application server sends Mgmt its report (each container's memory and data transfer, each client database's connections and connection limit, and the server's disk), which Mgmt passes to the features that act on it (f-074, f-075).
 6. Every day Mgmt checks, for each active or suspended client, the night's copy, the domain and certificate, and the client's Cloudflare storage.
 7. Every month one client's latest nightly copy is restored by a scratch instance on the client's own server, into a scratch database in Mybizz's database service, and compared with its manifest. The scratch instance holds no sending, payment or provider credential, writes nothing to the bucket, and is removed with its database when the drill ends. No client's data goes to another instance or application server.
 
@@ -44,6 +44,11 @@ Mgmt receives every instance's heartbeat and events, checks each client's instan
 ### f-073.4 The status endpoint
 
 13. The status endpoint answers fault when Mgmt cannot read its database, when its own checks have stopped running, when an immediate message has been unsent for 30 minutes (f-080), or when an active client's heartbeat is more than 30 minutes old and its heartbeat alert has not been marked handled. It names no client and gives no figure.
+
+### By hand, and on the client page (f-073.2, f-073.3)
+
+14. The Mgmt Owner can start a restore drill for one named running client by hand, with a fresh second factor. It is the same drill and record as the monthly one, and the monthly choice of client is unchanged.
+15. A client's page shows its database connections beside their limit, and its container's memory, each with the latest figure and the highest of the last 24 hours, as the client's server read them.
 
 ## Limits
 
