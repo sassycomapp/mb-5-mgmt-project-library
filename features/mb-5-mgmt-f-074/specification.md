@@ -44,13 +44,13 @@ Rule numbers are those of `scope.md`. The platform is [[[default:specifications-
 
 ### 1.5 The relay (f-074.5)
 
-Served at `connect.mybizz.live`, a custom domain of Mgmt.
+Served at `mgmt.mybizz.live`, the address of Mgmt.
 
 1. **Google** — `GET /_/api/google/callback`: `state` is `base64url(JSON {instance, user, nonce, expires})`, a full stop, and `base64url(HMAC-SHA256)` of the first part. Mgmt finds the client whose `base_url` is `instance` and whose state is `active` or `suspended`, checks the signature with that client's `oauth_state_key` and the expiry, posts `code` and `state` to the instance's management action `connect_calendar_code`, and redirects the browser to the instance. A failed check shows a plain "Connection failed" page and forwards nothing.
 2. **WhatsApp check** — `GET /_/api/whatsapp/webhook` answers Meta's challenge when the verify token is right.
 3. **WhatsApp events** — `POST /_/api/whatsapp/webhook`: checks `X-Hub-Signature-256` with the app secret, splits the body's entries by account and phone number, and posts each client's entries to its `whatsapp_event` action. It answers 200 only when every known client accepted, so Meta retries; entries for an unknown number or an exited client are dropped, and entries of contact and history synchronisation are answered and dropped.
 4. **Connect** — instance request `whatsapp_connect`: exchanges the code for the business token, confirms with that token that the phone number belongs to the account, refuses `number_in_use` when another client holds it, subscribes Mybizz's app, registers the number except on the coexistence path, where it asks Meta for the contact and history synchronisations (f-046 specification 1.1 step 3), records both ids in the registry (`whatsapp_changed`) and returns the token without keeping it. `whatsapp_disconnect` clears the ids.
-5. **WhatsApp connect page** — `GET /_/api/whatsapp/connect` checks the `state` as the Google relay does and shows a page that runs Meta's Embedded Signup; `connect.mybizz.live` is listed in Mybizz's Meta app. `POST /_/api/whatsapp/connect` checks the `state` again, posts the code, ids and sign-up path to the instance's management action `connect_whatsapp_code` and returns the browser to the instance; it stores nothing.
+5. **WhatsApp connect page** — `GET /_/api/whatsapp/connect` checks the `state` as the Google relay does and shows a page that runs Meta's Embedded Signup; `mgmt.mybizz.live` is listed in Mybizz's Meta app. `POST /_/api/whatsapp/connect` checks the `state` again, posts the code, ids and sign-up path to the instance's management action `connect_whatsapp_code` and returns the browser to the instance; it stores nothing.
 
 ### 1.6 Screens
 
