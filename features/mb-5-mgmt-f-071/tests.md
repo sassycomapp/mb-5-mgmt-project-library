@@ -1,6 +1,6 @@
 ---
 title: "mb-5-mgmt-f-071-tests"
-updated: "2026-12-26"
+updated: "2026-12-27"
 doc-id: "mb-cf813869"
 ---
 # mb-5-mgmt-f-071 — Acceptance tests
@@ -37,3 +37,4 @@ Rule numbers are those of `scope.md`; groups are those of [[[default:test-suite/
 | f-071-AT-26 | An active `test` client that is not named for releases | `remove_test_client` as Staff, then as the Mgmt Owner without and with a fresh second factor | Refused twice; then closed, exported, checked and removed on the same day, with no notice and no wait | 18 | SC |
 | f-071-AT-27 | A paying client; the test client instance named for a product's releases | `remove_test_client` on each | `not_test_client`; `is_release_test_client`; nothing changed | 18 | SC |
 | f-071-AT-28 | A new client | New client runs; then its container restarts and moves to a later release | The settings file holds `container-secret-key` and `container-live-object-key`; the instance's two key files hold the same values before and after | 12 | SC |
+| f-071-AT-29 | A Mybizz-FDA client; a domain the Owner entered | `domain_records` | The SES identity is created in the client's tenant, the records are returned and no DNS record is written | 14 | IN |

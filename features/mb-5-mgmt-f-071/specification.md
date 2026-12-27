@@ -1,6 +1,6 @@
 ---
 title: "mb-5-mgmt-f-071-specification"
-updated: "2026-12-26"
+updated: "2026-12-27"
 doc-id: "mb-cc89ed2c"
 ---
 # mb-5-mgmt-f-071 — Specification
@@ -24,10 +24,10 @@ Rule numbers are those of `scope.md`. The platform, the container and its settin
 | `server` | Chooses the product's server with a free place; f-074 `choose_server` adds a server when 2 places or fewer remain |
 | `database` | Through the runner, creates the database and database user with their three limits ([[[default:specifications-global/spec-client-instance-hosting]]](C:/dev/project-library-global/specifications-global/spec-client-instance-hosting.md) section 4) |
 | `storage` | Accepts the client's Cloudflare invitation where it is still pending (f-003 specification 1.1 step 4); creates the bucket, its lock rules, its one CORS rule (f-008 specification 1.1) and a token for that bucket only; writes a test object |
-| `email` | Creates the client's SES tenant and configuration set, domain identity, receipt rule, SNS topics and their dead-letter queue, S3 prefix and scoped AWS keys (f-018 specification 1.1), all in the newest AWS account; records the tenant ARN and the account. When that account reaches 180 clients the developer is messaged to open another |
+| `email` | Creates the client's SES tenant and configuration set, domain identity, receipt rule, SNS topics and their dead-letter queue, S3 prefix and scoped AWS keys (f-018 specification 1.1), all in the newest AWS account; records the tenant ARN and the account. Mybizz-FDA has no client domain identity here: its reply address is on the shared identity `reply.fda.mybizz.live`, which Mgmt creates once, and the client's keys may send only from its own address on it. When that account reaches 180 clients the developer is messaged to open another |
 | `secrets` | Creates `encryption_key`, the two container keys, `mgmt_bearer_token` and `event_push_token`; saves the management token in Mgmt's Vault and the event token's SHA-256 hash in the registry; takes the instance's platform values from f-074 `platform_values` |
 | `container` | Through the runner, writes the settings file, with the lines and permissions of f-074 specification 1.1 step 8, and creates the container from the product's current release image (f-072 specification 1.6), recording its digest; stores the runner's encrypted copy of the settings file |
-| `dns` | Finds the zone (below) and records it; approves the domain on the runner; writes the website record, proxied, with the firewall, DDoS protection and bot blocking on, and the sending records (DKIM, MAIL FROM, SPF, DMARC where none exists). Mybizz-FDA: writes `{instance_name}.fda.mybizz.live` in Mybizz's own zone |
+| `dns` | Finds the zone (below) and records it; approves the domain on the runner; writes the website record, proxied, with the firewall, DDoS protection and bot blocking on, and the sending records (DKIM, MAIL FROM, SPF, DMARC where none exists). Mybizz-FDA: writes only `{instance_name}.fda.mybizz.live` in Mybizz's own zone, with no sending records, which the shared identity already holds |
 | `start` | Starts the container and waits for `health` to answer through the management endpoint |
 | `settings` | Writes `mgmt_endpoint`, `r2_bucket` and `ses` (f-004) with `set_platform_config` and creates the wizard steps (`create_wizard_steps`, with the client's `trade` and `language`); sends the platform settings (f-077 `apply_platform_settings`) |
 | `domain_ready` | Waits until SES reports the domain verified, checking every 5 minutes; after 24 hours the developer is messaged and the job stays `waiting`. Skipped for Mybizz-FDA |
@@ -86,7 +86,7 @@ The task `replace_due_credentials`, daily at 02:00 UTC, starts a job for each cl
 
 1. Mgmt serves `POST /_/api/instance/{action}` (f-012 specification 1.3). It hashes the bearer token, finds the client by `event_token_hash`, or for an action registered for demo apps a demo app in `demo_token_hashes` (f-073), and answers 401 when none is found or the client has exited, 404 for an action not registered, and otherwise 200 or 409.
 2. Each Mgmt feature registers its actions with `register_instance_action(name, fn, demo=False)`; `fn` receives the client, or the demo app's name, and the request's data.
-3. `domain_records` (`mode` `forwarding` or `mailboxes`) writes the sending records, and for `mailboxes` the MX record to Amazon SES, leaving an existing DMARC record. It refuses `no_domain` for Mybizz-FDA and `zone_unavailable` when Mybizz cannot reach the zone.
+3. `domain_records` (`mode` `forwarding` or `mailboxes`) writes the sending records, and for `mailboxes` the MX record to Amazon SES, leaving an existing DMARC record. It refuses `zone_unavailable` when Mybizz cannot reach the zone. For Mybizz-FDA it takes the domain the Owner entered, creates that domain's identity in the client's SES tenant, allows the client's keys to send from it, writes no DNS record and returns the records for the Owner to add at the client's DNS provider.
 
 ## 2. Server functions
 

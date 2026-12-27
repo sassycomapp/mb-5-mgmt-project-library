@@ -1,6 +1,6 @@
 ---
 title: "mb-5-mgmt-f-071-scope"
-updated: "2026-12-26"
+updated: "2026-12-27"
 doc-id: "mb-53b2136e"
 ---
 # mb-5-mgmt-f-071 — Scope
@@ -44,7 +44,7 @@ Mgmt sets up each new client's instance and services, suspends and unsuspends an
 
 12. Mgmt replaces each client's platform credentials once a year; the instance's `encryption_key` and container keys are never replaced. When one is exposed, the Mgmt Owner has that client's replaced at once, with a fresh second factor.
 13. An instance request is answered only for the calling instance, known by the hash of its event push token; an instance that has exited is refused.
-14. At an instance's request Mgmt writes the email records of the client's chosen mode in the client's DNS, and never replaces a DMARC record the domain already has.
+14. At an instance's request Mgmt writes the email records of the client's chosen mode in the client's DNS, and never replaces a DMARC record the domain already has. For Mybizz-FDA it writes nothing in the client's DNS: it returns the records for the Owner to add.
 
 ### Test clients and shared domains (f-071.1, f-071.3)
 
