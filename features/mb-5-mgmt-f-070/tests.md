@@ -1,6 +1,6 @@
 ---
 title: "mb-5-mgmt-f-070-tests"
-updated: "2026-12-26"
+updated: "2026-12-28"
 doc-id: "mb-7c7638bc"
 ---
 # mb-5-mgmt-f-070 — Acceptance tests
@@ -31,3 +31,8 @@ Rule numbers are those of `scope.md`; groups are those of [[[default:test-suite/
 | f-070-AT-20 | The same | Call it with a used instance name, a country outside the markets, an account Mybizz cannot reach, and a domain in no zone of the account | `instance_name_taken`, `country_not_served`, `account_not_reachable`, `domain_not_in_account`; no row and no reference used | 11 | LG |
 | f-070-AT-21 | An active `test`, `own` and `paying` client | `reconcile_billing` and `run_payment_steps` run | Paddle is asked about the `paying` client only; the other two keep empty Paddle, plan and referral fields and are never suspended for payment | 12 | IN |
 | f-070-AT-22 | A product with no completed release | `create_test_client` with `own`, then with `test` | `no_release`; then the `test` client is made | 13 | LG |
+
+## Links
+
+- **Built from:** [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-070/scope]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-070/scope.md); [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-070/specification]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-070/specification.md).
+- **Topics:** business; testing.

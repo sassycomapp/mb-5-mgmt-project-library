@@ -1,6 +1,6 @@
 ---
 title: "mb-5-mgmt-f-002-a-tests"
-updated: "2026-12-26"
+updated: "2026-12-28"
 doc-id: "mb-b4a6865e"
 ---
 # mb-5-mgmt-f-002-a — Acceptance tests
@@ -14,3 +14,9 @@ The tests this adaptation adds to those of `shared-f-002`. Rule numbers are thos
 | f-002-a-AT-03 | Staff signed in to Mgmt | Try to open the Vault and call each Vault function | Every one is refused | 3 | SC |
 | f-002-a-AT-04 | The Owner opens Mgmt's Vault and replaces an entry | Read `activity_log` | One row for the opening and one for the change; neither holds a value | 4 | SC |
 | f-002-a-AT-05 | Mgmt set up, with its platform settings entered | List the entry names of Mgmt's Vault | None of the five settings of rule 5 is an entry, and `vault_save` under such a name is refused `unknown_name` | 5 | SC |
+
+## Links
+
+- **Built from:** [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-002-a/scope]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-002-a/scope.md) (the adaptation's rules).
+- **Varies:** [[[default:shared-features/shared-f-002/tests]]](C:/dev/project-library-global/shared-features/shared-f-002/tests.md).
+- **Topics:** security; testing.

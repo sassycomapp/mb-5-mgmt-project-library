@@ -1,6 +1,6 @@
 ---
 title: "mb-5-mgmt-f-001-a-scope"
-updated: "2026-12-17"
+updated: "2026-12-28"
 doc-id: "mb-f5900df1"
 ---
 # mb-5-mgmt-f-001-a — Scope
@@ -24,3 +24,10 @@ Mgmt is not a client instance: no Mgmt creates it, and it has no client R2 bucke
 ## Depends on
 
 f-070, f-080.
+
+## Links
+
+- **Uses:** [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-070/scope]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-070/scope.md) (the registry); [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-080/scope]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-080/scope.md) (audit record).
+- **Tested by:** [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-001-a/tests]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-001-a/tests.md) (acceptance tests).
+- **Varies:** [[[default:shared-features/shared-f-001/scope]]](C:/dev/project-library-global/shared-features/shared-f-001/scope.md).
+- **Topics:** access and roles.

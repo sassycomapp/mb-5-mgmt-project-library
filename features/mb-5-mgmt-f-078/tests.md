@@ -1,6 +1,6 @@
 ---
 title: "mb-5-mgmt-f-078-tests"
-updated: "2026-12-24"
+updated: "2026-12-28"
 doc-id: "mb-f68ffb91"
 ---
 # mb-5-mgmt-f-078 — Acceptance tests
@@ -25,3 +25,8 @@ Rule numbers are those of `scope.md`; groups are those of [[[default:test-suite/
 | f-078-AT-14 | A client instance | Send a 6 MB image, an SVG, then 101 messages in a day | `file_too_large`, `file_type`, then `daily_limit` | 2 | SC |
 | f-078-AT-15 | A business-stopping problem, unacknowledged and waiting | Close it, then run the checks | Its alerts close and none opens | 4, 7 | LG |
 | f-078-AT-16 | A demo app | Send a problem with `stops_business` true | No business-stopping alert opens | 6 | SC |
+
+## Links
+
+- **Built from:** [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-078/scope]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-078/scope.md); [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-078/specification]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-078/specification.md).
+- **Topics:** messages; testing.

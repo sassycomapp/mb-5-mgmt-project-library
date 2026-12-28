@@ -1,6 +1,6 @@
 ---
 title: "mb-5-mgmt-f-076-tests"
-updated: "2026-12-26"
+updated: "2026-12-28"
 doc-id: "mb-b1eebabf"
 ---
 # mb-5-mgmt-f-076 — Tests
@@ -31,3 +31,8 @@ Groups are those of [[[default:test-suite/ts-catalogue]]](C:/dev/project-library
 | f-076-AT-20 | Each environment in use in turn | Send a correctly signed notification of the other | 401; nothing is stored or acted on | 18 | SC |
 | f-076-AT-21 | Sandbox in use | Switch to live: without a fresh second factor; with one price missing; with a wrong key; with an active sandbox client; then with all right | Refused each time (`not_allowed`, `incomplete_set`, `key_rejected`, `sandbox_clients`); then live, audited, messaged, and unpaid registrations deleted | 19 | LG |
 | f-076-AT-22 | Live with no client yet; then one created in live and exited | Switch to sandbox each time | The first runs; the second is refused `live_clients_exist` | 20 | LG |
+
+## Links
+
+- **Built from:** [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-076/scope]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-076/scope.md); [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-076/specification]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-076/specification.md).
+- **Topics:** payments; testing.

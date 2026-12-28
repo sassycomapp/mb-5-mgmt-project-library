@@ -10,3 +10,9 @@ The feature's name, number and the products that use or adapt it are in [[[defau
 ## Documents the adaptation relies on
 
 - [[[default:shared-features/shared-f-010/scope]]](C:/dev/project-library-global/shared-features/shared-f-010/scope.md)
+
+## Links
+
+- **Uses:** [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-010-a/scope]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-010-a/scope.md) (the adaptation's rules); [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md) (feature number).
+- **Varies:** [[[default:shared-features/shared-f-010/scope]]](C:/dev/project-library-global/shared-features/shared-f-010/scope.md).
+- **Topics:** screens.

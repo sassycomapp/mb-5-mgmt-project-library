@@ -1,6 +1,6 @@
 ---
 title: "mb-5-mgmt-f-077-specification"
-updated: "2026-12-24"
+updated: "2026-12-28"
 doc-id: "mb-22025c32"
 ---
 # mb-5-mgmt-f-077 — Specification
@@ -65,3 +65,11 @@ Server-only: `notify_user` (f-078), `notify_owners` (f-080), `apply_platform_set
 ## 6. Text and languages
 
 Mgmt's screens are in English. Every message is delivered in English, French, German, Spanish or Italian.
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-mastertemplate-notification-system]]](C:/dev/project-library-global/specifications-global/spec-mastertemplate-notification-system.md) (notification rules); [[[default:specifications-global/spec-security]]](C:/dev/project-library-global/specifications-global/spec-security.md) (server functions and roles).
+- **Uses:** [[[default:anvil-docs/server/scheduled-tasks]]](C:/dev/project-library-global/anvil-docs/server/scheduled-tasks.md) (send at a set time); [[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) (Mgmt keys); [[[default:shared-features/shared-f-018/specification]]](C:/dev/project-library-global/shared-features/shared-f-018/specification.md) (email); [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-078/specification]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-078/specification.md) (ticket replies); [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-079/scope]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-079/scope.md); [[[default:shared-features/shared-f-012/scope]]](C:/dev/project-library-global/shared-features/shared-f-012/scope.md); [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-080/scope]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-080/scope.md); [[[default:shared-features/shared-f-004/scope]]](C:/dev/project-library-global/shared-features/shared-f-004/scope.md); [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-071/scope]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-071/scope.md); [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-070/scope]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-070/scope.md).
+- **Built from:** [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-077/scope]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-077/scope.md); [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-077/mb-5-mgmt-f-077-schema]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-077/mb-5-mgmt-f-077-schema.md).
+- **Tested by:** [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-077/tests]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-077/tests.md).
+- **Topics:** messages.

@@ -1,6 +1,6 @@
 ---
 title: "mb-5-mgmt-f-081-scope"
-updated: "2026-12-26"
+updated: "2026-12-28"
 doc-id: "mb-8343167c"
 ---
 # mb-5-mgmt-f-081 — Scope
@@ -39,3 +39,9 @@ f-081 has no parts.
 ## Depends on
 
 f-002, f-070, f-072, f-073, f-080
+
+## Links
+
+- **Uses:** [[[default:shared-features/shared-f-002/scope]]](C:/dev/project-library-global/shared-features/shared-f-002/scope.md) (the FreeAgent key); [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-070/scope]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-070/scope.md) (client registry); [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-072/scope]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-072/scope.md) (image findings); [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-073/scope]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-073/scope.md) (alerts); [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-080/scope]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-080/scope.md) (daily summary); [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-074/scope]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-074/scope.md).
+- **Tested by:** [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-081/tests]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-081/tests.md) (acceptance tests).
+- **Topics:** business; outside services.

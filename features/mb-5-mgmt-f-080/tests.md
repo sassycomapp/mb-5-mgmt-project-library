@@ -1,6 +1,6 @@
 ---
 title: "mb-5-mgmt-f-080-tests"
-updated: "2026-12-24"
+updated: "2026-12-28"
 doc-id: "mb-35e282e4"
 ---
 # mb-5-mgmt-f-080 — Acceptance tests
@@ -22,3 +22,8 @@ Rule numbers are those of `scope.md`; groups are those of [[[default:test-suite/
 | f-080-AT-11 | An incident with no insurer call recorded | Close it | `steps_missing` | 5 | LG |
 | f-080-AT-12 | Signed in as Staff | Call each function of section 2 | All refused | 10 | SC |
 | f-080-AT-13 | An incident just closed; another closed 6 years and a day ago | Run `check_incidents` | The new one's review is due 14 days after closing; the old one is deleted | 9 | LG |
+
+## Links
+
+- **Built from:** [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-080/scope]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-080/scope.md); [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-080/specification]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-080/specification.md).
+- **Topics:** security; testing.

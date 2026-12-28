@@ -1,6 +1,6 @@
 ---
 title: "mb-5-mgmt-f-077-tests"
-updated: "2026-12-24"
+updated: "2026-12-28"
 doc-id: "mb-bfbb9a7e"
 ---
 # mb-5-mgmt-f-077 — Tests
@@ -21,3 +21,8 @@ Groups are those of [[[default:test-suite/ts-catalogue]]](C:/dev/project-library
 | f-077-AT-10 | Staff signed in; a wrong bearer token | Call each function; push to an instance | Refused; nothing changes | 9 | SC |
 | f-077-AT-11 | A message 13 months old with its deliveries | The daily purge runs | Both are gone; newer ones stay | — | IN |
 | f-077-AT-12 | The released code of Mgmt | List every caller of `send_message`, `notify_user` and `notify_owners` | `send_message` is called only from the Messages screen, by the Mgmt Owner; `notify_user` only by f-078 and `notify_owners` only by f-080; no marketing feature calls either | 1 | LG |
+
+## Links
+
+- **Built from:** [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-077/scope]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-077/scope.md); [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-077/specification]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-077/specification.md).
+- **Topics:** messages; testing.

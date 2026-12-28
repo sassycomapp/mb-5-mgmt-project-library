@@ -1,6 +1,6 @@
 ---
 title: "mb-5-mgmt-f-002-a-scope"
-updated: "2026-12-26"
+updated: "2026-12-28"
 doc-id: "mb-aeeee9d8"
 ---
 # mb-5-mgmt-f-002-a — Scope
@@ -19,3 +19,10 @@ Mgmt's adaptation of [[[default:docs-platform/project-suite-scope/mybizz-feature
 
 - Mgmt pushes no Vault event to itself: rule 10's push to Mgmt does not arise.
 - Mgmt has no platform credentials of its own from another Mybizz app: rules 2 and 18 do not arise for Mgmt itself.
+
+## Links
+
+- **Uses:** [[[default:shared-features/shared-f-012/scope]]](C:/dev/project-library-global/shared-features/shared-f-012/scope.md) (keys sent to instances); [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-074/scope]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-074/scope.md).
+- **Tested by:** [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-002-a/tests]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-002-a/tests.md) (acceptance tests).
+- **Varies:** [[[default:shared-features/shared-f-002/scope]]](C:/dev/project-library-global/shared-features/shared-f-002/scope.md).
+- **Topics:** security.

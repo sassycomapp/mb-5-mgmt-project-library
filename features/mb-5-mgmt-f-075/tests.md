@@ -1,6 +1,6 @@
 ---
 title: "mb-5-mgmt-f-075-tests"
-updated: "2026-12-24"
+updated: "2026-12-28"
 doc-id: "mb-876f7442"
 ---
 # mb-5-mgmt-f-075 — Tests
@@ -25,3 +25,8 @@ Groups are those of [[[default:test-suite/ts-catalogue]]](C:/dev/project-library
 | f-075-AT-14 | AI spend of £5.70, then £16.90 | Two checks run | A warning, then a limit; `limit_for` returns 1,680 to the gateway | 9 | IN |
 | f-075-AT-15 | A notice given 61 days ago, the client over the limit again | `suspend_for_fair_use` | `no_notice`; a new notice is accepted | 11 | LG |
 | f-075-AT-16 | An active and a suspended client | Advance the clock one hour; deliver one daily usage report; change a tenant's reputation in Amazon SES | Both clients are checked every 15 minutes; the email figures change only with the daily report; the next check reads the new reputation from Amazon SES | 2 | IN |
+
+## Links
+
+- **Built from:** [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-075/scope]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-075/scope.md); [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-075/specification]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-075/specification.md).
+- **Topics:** hosting; testing.

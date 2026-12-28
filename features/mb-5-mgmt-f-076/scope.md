@@ -1,6 +1,6 @@
 ---
 title: "mb-5-mgmt-f-076-scope"
-updated: "2026-12-26"
+updated: "2026-12-28"
 doc-id: "mb-81538e2f"
 ---
 # mb-5-mgmt-f-076 — Scope
@@ -72,3 +72,9 @@ The behaviour a client sees is [[[default:shared-features/shared-f-013/scope]]](
 ## Depends on
 
 f-003, f-012, f-013, f-070, f-071, f-074, f-080
+
+## Links
+
+- **Uses:** [[[default:shared-features/shared-f-003/scope]]](C:/dev/project-library-global/shared-features/shared-f-003/scope.md) (registration); [[[default:shared-features/shared-f-012/scope]]](C:/dev/project-library-global/shared-features/shared-f-012/scope.md) (management channel); [[[default:shared-features/shared-f-013/scope]]](C:/dev/project-library-global/shared-features/shared-f-013/scope.md) (billing); [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-070/scope]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-070/scope.md) (client registry); [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-071/scope]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-071/scope.md) (suspension and exit); [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-074/scope]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-074/scope.md) (jobs); [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-080/scope]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-080/scope.md) (audit record).
+- **Tested by:** [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-076/tests]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-076/tests.md) (acceptance tests).
+- **Topics:** payments; business.

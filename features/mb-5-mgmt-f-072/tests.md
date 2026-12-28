@@ -1,6 +1,6 @@
 ---
 title: "mb-5-mgmt-f-072-tests"
-updated: "2026-12-26"
+updated: "2026-12-28"
 doc-id: "mb-f70a4aea"
 ---
 # mb-5-mgmt-f-072 — Acceptance tests
@@ -28,3 +28,8 @@ Rule numbers are those of `scope.md`; groups are those of [[[default:test-suite/
 | f-072-AT-17 | A paying client, an `own` client, and a `test` client of another product | `set_test_client` with each, then with an active `test` client of the product as Staff and as the Mgmt Owner | The first three refused `not_test_client`; Staff refused; then named | 16 | SC |
 | f-072-AT-18 | A product's report token | A build report with the keys of specification 1.1, one finding with an empty `fix_released_at` and one end-of-life entry | Stored as sent; the finding is due 14 days after the report; the answer holds `digests_in_use` with every instance's current and previous digest | 1 | IN |
 | f-072-AT-19 | A joined server | Release a digest that is unsigned, then one signed by another repository's workflow, then one built by the product's `build.yml` | The first two are refused and no container changes; the third is started by its digest | 2 | SC |
+
+## Links
+
+- **Built from:** [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-072/scope]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-072/scope.md); [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-072/specification]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-072/specification.md).
+- **Topics:** hosting; testing.

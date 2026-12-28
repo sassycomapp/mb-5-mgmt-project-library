@@ -1,7 +1,7 @@
 ---
 title: "adr-freeagent-integration"
 doc-id: "mb-284cb388"
-updated: "2026-12-25"
+updated: "2026-12-28"
 ---
 # FreeAgent Integration
 
@@ -63,3 +63,9 @@ FreeAgent's API signs in with OAuth and has no read-only permission: a connectio
 - [[[default:shared-features/shared-f-012/decisions/adr-mybizz-management-visibility]]](C:/dev/project-library-global/shared-features/shared-f-012/decisions/adr-mybizz-management-visibility.md)
 - [[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md)
 - [[[default:specifications-global/spec-integration]]](C:/dev/project-library-global/specifications-global/spec-integration.md)
+
+## Links
+
+- **Governs:** [[[default:specifications-global/spec-integration]]](C:/dev/project-library-global/specifications-global/spec-integration.md) (outside service rules).
+- **Uses:** [[[default:shared-features/shared-f-002/specification]]](C:/dev/project-library-global/shared-features/shared-f-002/specification.md) (where the key is held); [[[default:shared-features/shared-f-012/decisions/adr-mybizz-management-visibility]]](C:/dev/project-library-global/shared-features/shared-f-012/decisions/adr-mybizz-management-visibility.md) (what Mgmt sees); [[[data-mybizz-mgt:business/mybizz-live/adr-company-compliance]]](C:/data-mybizz-mgt/business/mybizz-live/adr-company-compliance.md) (company compliance); [[[default:test-suite/ts-catalogue]]](C:/dev/project-library-global/test-suite/ts-catalogue.md) (tests).
+- **Topics:** business; outside services.

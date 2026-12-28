@@ -12,3 +12,8 @@ doc-id: "mb-8d726caa"
 | `mb-5-mgmt-f-081-schema.md` | `deadlines`, `company_dates`, `periodic_checks` |
 | `tests.md` | Acceptance tests |
 | `decisions\adr-freeagent-integration.md` | How Mgmt connects to FreeAgent |
+
+## Links
+
+- **Uses:** [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-081/scope]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-081/scope.md) (the feature's rules); [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-081/specification]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-081/specification.md) (how the feature works); [[[default:docs-platform/project-suite-scope/mybizz-feature-register]]](C:/dev/project-library-global/docs-platform/project-suite-scope/mybizz-feature-register.md) (feature number).
+- **Topics:** business; outside services.

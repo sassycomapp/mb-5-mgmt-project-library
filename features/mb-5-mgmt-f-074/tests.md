@@ -1,6 +1,6 @@
 ---
 title: "mb-5-mgmt-f-074-tests"
-updated: "2026-12-26"
+updated: "2026-12-28"
 doc-id: "mb-02d05293"
 ---
 # mb-5-mgmt-f-074 — Tests
@@ -39,3 +39,8 @@ Groups are those of [[[default:test-suite/ts-catalogue]]](C:/dev/project-library
 | f-074-AT-28 | A server with two clients | As a server account other than the administrator, read a settings file; in one client's container, look for the other's | Refused; only the client's own file is there, `root`, group 10900, mode 0640, and its App Server has started from it | 5 | SC |
 | f-074-AT-29 | A server with two clients, one with 2 connections open | The server report; then the same with the read refused | Each client's count, highest and limit arrive; the runner's role has no new right; the second report arrives without them | 25 | IN |
 | f-074-AT-30 | Two ready servers and a new database service with no firewall rule; then the same with Ubicloud refusing one address | `rebuild_database` each time | Both addresses are in the new firewall before the first client is restored; the second is refused `firewall_failed` and no client is changed | 26 | IN |
+
+## Links
+
+- **Built from:** [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-074/scope]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-074/scope.md); [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-074/specification]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-074/specification.md).
+- **Topics:** hosting; testing.

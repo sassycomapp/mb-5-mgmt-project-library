@@ -1,6 +1,6 @@
 ---
 title: "mb-5-mgmt-f-079-tests"
-updated: "2026-12-24"
+updated: "2026-12-28"
 doc-id: "mb-cb12afa7"
 ---
 # mb-5-mgmt-f-079 — Acceptance tests
@@ -21,3 +21,8 @@ Rule numbers are those of `scope.md`; groups are those of [[[default:test-suite/
 | f-079-AT-10 | A platform message | Draft the translations | Four drafts; the cost is under `mybizz` and no client's figure changes | 8 | IN |
 | f-079-AT-11 | Signed in as Staff | Open Gateway | Refused | — | SC |
 | f-079-AT-12 | HMRC publishes 1.25 dollars to the pound for this month | Run `fetch_usd_rate`, then make HMRC unreachable and run it in a new month | The rate is 0.8 for this month; the last rate stays, and after 3 days an alert opens | 7 | IN |
+
+## Links
+
+- **Built from:** [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-079/scope]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-079/scope.md); [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-079/specification]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-079/specification.md).
+- **Topics:** AI and voice; testing.

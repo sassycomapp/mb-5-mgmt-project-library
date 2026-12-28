@@ -1,6 +1,6 @@
 ---
 title: "mb-5-mgmt-f-081-tests"
-updated: "2026-12-26"
+updated: "2026-12-28"
 doc-id: "mb-f89886aa"
 ---
 # mb-5-mgmt-f-081 — Acceptance tests
@@ -23,3 +23,8 @@ Rule numbers are those of `scope.md`; groups are those of [[[default:test-suite/
 | f-081-AT-12 | A product with a completed release and no dates; then a call of `set_check_dates` with one check missing | Send the summary | The summary names the product's missing dates; the call is refused `invalid` and nothing is written | 9 | LG |
 | f-081-AT-13 | A monthly, a quarterly and a yearly check | Advance to 7, 14 and 30 days before each; leave the monthly one undone 5 days past its date | One reminder each at its lead time; the undone check is in each of the 5 summaries | 10 | LG |
 | f-081-AT-14 | A monthly check due 28 January | Mark it done on 31 January | The next date is the last day of February | 10 | LG |
+
+## Links
+
+- **Built from:** [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-081/scope]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-081/scope.md); [[[mb-5-mgmt-project-library:features/mb-5-mgmt-f-081/specification]]](C:/dev/dev-mb-5-mgmt/mb-5-mgmt-project-library/features/mb-5-mgmt-f-081/specification.md).
+- **Topics:** business; testing.
