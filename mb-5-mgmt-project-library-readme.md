@@ -1,6 +1,6 @@
 ---
 title: "README"
-updated: "2026-12-26"
+updated: "2026-12-28"
 doc-id: "mb-5efd2f28"
 ---
 # Mgmt (mb-5-mgmt) — Project Library

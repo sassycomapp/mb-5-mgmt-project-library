@@ -1,6 +1,6 @@
 ---
 title: "mb-5-mgmt-f-079-schema"
-updated: "2026-12-24"
+updated: "2026-12-28"
 doc-id: "mb-eaed0ad9"
 ---
 # mb-5-mgmt-f-079 — Schema

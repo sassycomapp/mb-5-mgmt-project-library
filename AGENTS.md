@@ -1,7 +1,7 @@
 ---
 title: "AGENTS"
 doc-id: "mb-93a59662"
-updated: "2026-12-26"
+updated: "2026-12-28"
 ---
 # AGENTS.md — mb-5-mgmt project library
 
@@ -9,7 +9,7 @@ This file adds the rules for this project library. The global rules in `~/.claud
 
 ## What this library is
 
-The project library of Mgmt (`mb-5-mgmt`), the Mybizz management app, with which Mybizz manages every client instance of every product. Mgmt is not sold. It holds every document, decision and PDLF record of the project. It holds no application code. It is a public repository. Its folders and main documents are listed in `README.md`.
+The project library of Mgmt (`mb-5-mgmt`), the Mybizz management app, with which Mybizz manages every client instance of every product. Mgmt is not sold. It holds every document, decision and PDLF record of the project. It holds no application code. It is a public repository. Its folders and main documents are listed in `mb-5-mgmt-project-library-readme.md`.
 
 - `mb-5-mgmt`, App 5, the Anvil app: one app, its own project, managing every client of every project: provisioning, health monitoring, billing automation and release distribution (`spec-five-app-architecture-model.md` in `project-library-global`).
 - App 4, each client's own instance, is created by Mgmt's New client action from a project's release image. It runs on a Mybizz Hetzner application server, with its own database in Mybizz's Ubicloud service.
@@ -25,7 +25,7 @@ The project library of Mgmt (`mb-5-mgmt`), the Mybizz management app, with which
 5. **Search, read, apply.** Search GBrain first, then read the actual file each result points to before applying it.
 6. **Read freely, write with approval.** The agent writes only with David's approval. In a PDLF run, his `/pdlf-init` is that approval for this project's own folders.
 7. **Nothing secret is committed.** This repository is public. No key, password, token, client data or Paddle account detail is ever written here.
-8. **Every document goes in its folder.** `README.md` says what belongs in each. A document with no folder goes in `wip\` until it has one.
+8. **Every document goes in its folder.** `mb-5-mgmt-project-library-readme.md` says what belongs in each. A document with no folder goes in `wip\` until it has one.
 9. **A skill's output goes to the skill's own place.** Inside a PDLF step, a copy also goes to `pdlf-outputs\{step}\`. Outside a PDLF step, a skill's report goes to `reports-local\{family}\`.
 10. **Reference material is never committed.** A reference platform's source and reference material stay in `reference-platform-local\`, which git ignores.
 11. **A global feature is built from its one design.** The project's own features, and its adaptations of shared features, each have one folder in `features\` ([[[default:docs-standard-global/docstd-feature-organisation]]](C:/dev/project-library-global/docs-standard-global/docstd-feature-organisation.md); `projects-learnings.md`, L13): `mb-5-mgmt-f-nnn\` for a project feature, `mb-5-mgmt-f-nnn-a\` for an adaptation, holding only what the project adds. An `adr-local` records only a decision about the project as a whole.
