@@ -2,6 +2,9 @@
 title: "mb-5-mgmt-f-079-tests"
 updated: "2026-12-28"
 doc-id: "mb-cb12afa7"
+type: test
+tags: ["AI and voice", "testing"]
+aliases: ["mb-cb12afa7"]
 ---
 # mb-5-mgmt-f-079 — Acceptance tests
 

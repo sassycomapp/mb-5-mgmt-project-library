@@ -2,6 +2,9 @@
 title: "mb-5-mgmt-f-002-a-tests"
 updated: "2026-12-28"
 doc-id: "mb-b4a6865e"
+type: test
+tags: ["security", "testing"]
+aliases: ["mb-b4a6865e"]
 ---
 # mb-5-mgmt-f-002-a — Acceptance tests
 

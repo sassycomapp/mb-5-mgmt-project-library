@@ -2,6 +2,9 @@
 title: "mb-5-mgmt-f-070-specification"
 updated: "2026-12-28"
 doc-id: "mb-550a40ea"
+type: feature
+tags: ["business", "database"]
+aliases: ["mb-550a40ea"]
 ---
 # mb-5-mgmt-f-070 — Specification
 

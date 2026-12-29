@@ -2,6 +2,9 @@
 title: "mb-5-mgmt-f-079-specification"
 updated: "2026-12-28"
 doc-id: "mb-479135c3"
+type: feature
+tags: ["AI and voice", "outside services"]
+aliases: ["mb-479135c3"]
 ---
 # mb-5-mgmt-f-079 — Specification
 

@@ -2,6 +2,9 @@
 title: "mb-5-mgmt-f-078-readme"
 updated: "2026-12-28"
 doc-id: "mb-28b89cf2"
+type: feature
+tags: ["messages"]
+aliases: ["mb-28b89cf2"]
 ---
 # mb-5-mgmt-f-078 — Support tickets and feedback
 

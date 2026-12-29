@@ -2,6 +2,9 @@
 title: "mb-5-mgmt-f-080-readme"
 updated: "2026-12-28"
 doc-id: "mb-62987b9b"
+type: feature
+tags: ["security", "messages"]
+aliases: ["mb-62987b9b"]
 ---
 # mb-5-mgmt-f-080 — Audit record, incident record and messages to the developer
 

@@ -2,6 +2,9 @@
 title: "mb-5-mgmt-f-079-schema"
 updated: "2026-12-28"
 doc-id: "mb-eaed0ad9"
+type: feature
+tags: ["database", "AI and voice"]
+aliases: ["mb-eaed0ad9"]
 ---
 # mb-5-mgmt-f-079 — Schema
 

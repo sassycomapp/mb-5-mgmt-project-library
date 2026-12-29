@@ -2,6 +2,9 @@
 title: "mb-5-mgmt-f-071-scope"
 updated: "2026-12-28"
 doc-id: "mb-53b2136e"
+type: feature
+tags: ["hosting", "access and roles"]
+aliases: ["mb-53b2136e"]
 ---
 # mb-5-mgmt-f-071 — Scope
 

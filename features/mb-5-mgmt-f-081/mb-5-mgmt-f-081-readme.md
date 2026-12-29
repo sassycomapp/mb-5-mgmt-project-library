@@ -2,6 +2,9 @@
 title: "mb-5-mgmt-f-081-readme"
 updated: "2026-12-28"
 doc-id: "mb-8d726caa"
+type: feature
+tags: ["business", "outside services"]
+aliases: ["mb-8d726caa"]
 ---
 # mb-5-mgmt-f-081 — Company operations
 

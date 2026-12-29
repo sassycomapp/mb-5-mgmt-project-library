@@ -2,6 +2,8 @@
 title: "paddle-account-and-product"
 updated: "2026-12-24"
 doc-id: "mb-d0deb1d2"
+type: record
+aliases: ["mb-d0deb1d2"]
 ---
 # Paddle account and product
 

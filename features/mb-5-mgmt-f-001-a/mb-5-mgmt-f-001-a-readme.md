@@ -2,6 +2,9 @@
 title: "mb-5-mgmt-f-001-a-readme"
 updated: "2026-12-28"
 doc-id: "mb-a951cc7c"
+type: feature
+tags: ["access and roles"]
+aliases: ["mb-a951cc7c"]
 ---
 # mb-5-mgmt-f-001-a — Readme
 

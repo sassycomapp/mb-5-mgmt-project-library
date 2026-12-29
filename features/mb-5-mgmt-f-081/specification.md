@@ -2,6 +2,9 @@
 title: "mb-5-mgmt-f-081-specification"
 updated: "2026-12-28"
 doc-id: "mb-93a6499a"
+type: feature
+tags: ["business", "outside services"]
+aliases: ["mb-93a6499a"]
 ---
 # mb-5-mgmt-f-081 — Specification
 

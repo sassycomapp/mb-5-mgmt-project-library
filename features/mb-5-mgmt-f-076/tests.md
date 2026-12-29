@@ -2,6 +2,9 @@
 title: "mb-5-mgmt-f-076-tests"
 updated: "2026-12-28"
 doc-id: "mb-b1eebabf"
+type: test
+tags: ["payments", "testing"]
+aliases: ["mb-b1eebabf"]
 ---
 # mb-5-mgmt-f-076 — Tests
 

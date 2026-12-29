@@ -2,6 +2,9 @@
 title: "mb-5-mgmt-f-079-scope"
 updated: "2026-12-28"
 doc-id: "mb-c16da2a1"
+type: feature
+tags: ["AI and voice", "outside services"]
+aliases: ["mb-c16da2a1"]
 ---
 # mb-5-mgmt-f-079 — Scope
 

@@ -2,6 +2,9 @@
 title: "mb-5-mgmt-f-002-a-scope"
 updated: "2026-12-28"
 doc-id: "mb-aeeee9d8"
+type: feature
+tags: ["security"]
+aliases: ["mb-aeeee9d8"]
 ---
 # mb-5-mgmt-f-002-a — Scope
 

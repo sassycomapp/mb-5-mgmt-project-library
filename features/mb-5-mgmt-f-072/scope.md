@@ -2,6 +2,9 @@
 title: "mb-5-mgmt-f-072-scope"
 updated: "2026-12-28"
 doc-id: "mb-3ebeee58"
+type: feature
+tags: ["hosting", "security"]
+aliases: ["mb-3ebeee58"]
 ---
 # mb-5-mgmt-f-072 — Scope
 

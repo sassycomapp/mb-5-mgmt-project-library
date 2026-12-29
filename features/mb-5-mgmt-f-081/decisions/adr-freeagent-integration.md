@@ -2,6 +2,9 @@
 title: "adr-freeagent-integration"
 doc-id: "mb-284cb388"
 updated: "2026-12-28"
+type: feature
+tags: ["business", "outside services"]
+aliases: ["mb-284cb388"]
 ---
 # FreeAgent Integration
 

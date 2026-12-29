@@ -2,6 +2,9 @@
 title: "mb-5-mgmt-f-075-schema"
 updated: "2026-12-28"
 doc-id: "mb-58a9d876"
+type: feature
+tags: ["database", "hosting"]
+aliases: ["mb-58a9d876"]
 ---
 # mb-5-mgmt-f-075 — Schema
 

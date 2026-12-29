@@ -2,6 +2,9 @@
 title: "mb-5-mgmt-f-070-scope"
 updated: "2026-12-28"
 doc-id: "mb-1f182489"
+type: feature
+tags: ["business", "database"]
+aliases: ["mb-1f182489"]
 ---
 # mb-5-mgmt-f-070 — Scope
 

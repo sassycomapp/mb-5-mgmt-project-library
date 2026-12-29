@@ -2,6 +2,9 @@
 title: "mb-5-mgmt-f-080-specification"
 updated: "2026-12-28"
 doc-id: "mb-19112c1d"
+type: feature
+tags: ["security", "messages"]
+aliases: ["mb-19112c1d"]
 ---
 # mb-5-mgmt-f-080 — Specification
 

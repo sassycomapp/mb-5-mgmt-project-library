@@ -2,6 +2,9 @@
 title: "mb-5-mgmt-f-072-tests"
 updated: "2026-12-28"
 doc-id: "mb-f70a4aea"
+type: test
+tags: ["hosting", "testing"]
+aliases: ["mb-f70a4aea"]
 ---
 # mb-5-mgmt-f-072 — Acceptance tests
 

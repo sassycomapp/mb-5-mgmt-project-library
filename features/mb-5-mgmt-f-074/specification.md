@@ -2,6 +2,9 @@
 title: "mb-5-mgmt-f-074-specification"
 updated: "2026-12-28"
 doc-id: "mb-51c3c4db"
+type: feature
+tags: ["hosting", "security"]
+aliases: ["mb-51c3c4db"]
 ---
 # mb-5-mgmt-f-074 — Specification
 

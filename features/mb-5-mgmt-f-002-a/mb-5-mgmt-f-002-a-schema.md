@@ -2,6 +2,9 @@
 title: "mb-5-mgmt-f-002-a-schema"
 updated: "2026-12-28"
 doc-id: "mb-49ed3b23"
+type: feature
+tags: ["security", "database"]
+aliases: ["mb-49ed3b23"]
 ---
 # mb-5-mgmt-f-002-a — Schema
 

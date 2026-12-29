@@ -2,6 +2,9 @@
 title: "mb-5-mgmt-f-073-tests"
 updated: "2026-12-28"
 doc-id: "mb-465fc962"
+type: test
+tags: ["hosting", "testing"]
+aliases: ["mb-465fc962"]
 ---
 # mb-5-mgmt-f-073 — Tests
 

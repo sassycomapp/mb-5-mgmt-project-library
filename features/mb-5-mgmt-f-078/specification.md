@@ -2,6 +2,9 @@
 title: "mb-5-mgmt-f-078-specification"
 updated: "2026-12-28"
 doc-id: "mb-7c7d1041"
+type: feature
+tags: ["messages"]
+aliases: ["mb-7c7d1041"]
 ---
 # mb-5-mgmt-f-078 — Specification
 

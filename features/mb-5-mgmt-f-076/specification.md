@@ -2,6 +2,9 @@
 title: "mb-5-mgmt-f-076-specification"
 updated: "2026-12-28"
 doc-id: "mb-62b83a7c"
+type: feature
+tags: ["payments", "business"]
+aliases: ["mb-62b83a7c"]
 ---
 # mb-5-mgmt-f-076 — Specification
 

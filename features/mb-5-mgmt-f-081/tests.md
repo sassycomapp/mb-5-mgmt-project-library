@@ -2,6 +2,9 @@
 title: "mb-5-mgmt-f-081-tests"
 updated: "2026-12-28"
 doc-id: "mb-f89886aa"
+type: test
+tags: ["business", "testing"]
+aliases: ["mb-f89886aa"]
 ---
 # mb-5-mgmt-f-081 — Acceptance tests
 

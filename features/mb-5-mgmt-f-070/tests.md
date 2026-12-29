@@ -2,6 +2,9 @@
 title: "mb-5-mgmt-f-070-tests"
 updated: "2026-12-28"
 doc-id: "mb-7c7638bc"
+type: test
+tags: ["business", "testing"]
+aliases: ["mb-7c7638bc"]
 ---
 # mb-5-mgmt-f-070 — Acceptance tests
 

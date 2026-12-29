@@ -2,6 +2,9 @@
 title: "mb-5-mgmt-f-077-readme"
 updated: "2026-12-28"
 doc-id: "mb-beb9b53b"
+type: feature
+tags: ["messages"]
+aliases: ["mb-beb9b53b"]
 ---
 # mb-5-mgmt-f-077 — Platform notifications and settings
 

@@ -2,6 +2,9 @@
 title: "mb-5-mgmt-f-077-schema"
 updated: "2026-12-28"
 doc-id: "mb-d84a4531"
+type: feature
+tags: ["database", "messages"]
+aliases: ["mb-d84a4531"]
 ---
 # mb-5-mgmt-f-077 — Schema
 

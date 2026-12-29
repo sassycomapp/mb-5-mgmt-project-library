@@ -2,6 +2,9 @@
 title: "mb-5-mgmt-f-075-specification"
 updated: "2026-12-28"
 doc-id: "mb-957b828a"
+type: feature
+tags: ["hosting", "business"]
+aliases: ["mb-957b828a"]
 ---
 # mb-5-mgmt-f-075 — Specification
 

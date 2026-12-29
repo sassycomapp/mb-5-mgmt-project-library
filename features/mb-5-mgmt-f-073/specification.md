@@ -2,6 +2,9 @@
 title: "mb-5-mgmt-f-073-specification"
 updated: "2026-12-28"
 doc-id: "mb-f4d51f4b"
+type: feature
+tags: ["hosting", "testing"]
+aliases: ["mb-f4d51f4b"]
 ---
 # mb-5-mgmt-f-073 — Specification
 

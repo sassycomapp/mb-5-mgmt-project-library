@@ -2,6 +2,9 @@
 title: "mb-5-mgmt-f-010-a-scope"
 updated: "2026-12-28"
 doc-id: "mb-816dccb2"
+type: feature
+tags: ["screens"]
+aliases: ["mb-816dccb2"]
 ---
 # mb-5-mgmt-f-010-a — Scope
 

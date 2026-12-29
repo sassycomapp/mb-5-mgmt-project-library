@@ -2,6 +2,9 @@
 title: "mb-5-mgmt-f-006-a-tests"
 updated: "2026-12-28"
 doc-id: "mb-a57d11f3"
+type: test
+tags: ["screens", "testing"]
+aliases: ["mb-a57d11f3"]
 ---
 # mb-5-mgmt-f-006-a — Acceptance tests
 

@@ -2,6 +2,9 @@
 title: "mb-5-mgmt-f-073-readme"
 updated: "2026-12-28"
 doc-id: "mb-281b581c"
+type: feature
+tags: ["hosting", "testing"]
+aliases: ["mb-281b581c"]
 ---
 # mb-5-mgmt-f-073 — Health monitoring and the status endpoint
 

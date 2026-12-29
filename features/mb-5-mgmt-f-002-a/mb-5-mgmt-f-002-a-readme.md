@@ -2,6 +2,9 @@
 title: "mb-5-mgmt-f-002-a-readme"
 updated: "2026-12-28"
 doc-id: "mb-5643b036"
+type: feature
+tags: ["security"]
+aliases: ["mb-5643b036"]
 ---
 # mb-5-mgmt-f-002-a — Readme
 

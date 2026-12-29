@@ -2,6 +2,9 @@
 title: "mb-5-mgmt-f-077-tests"
 updated: "2026-12-28"
 doc-id: "mb-bfbb9a7e"
+type: test
+tags: ["messages", "testing"]
+aliases: ["mb-bfbb9a7e"]
 ---
 # mb-5-mgmt-f-077 — Tests
 

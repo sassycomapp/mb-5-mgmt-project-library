@@ -2,6 +2,8 @@
 title: "ai-gateway-accounts"
 updated: "2026-12-22"
 doc-id: "mb-15661b59"
+type: record
+aliases: ["mb-15661b59"]
 ---
 # Groq and Amazon Polly accounts for the gateway
 

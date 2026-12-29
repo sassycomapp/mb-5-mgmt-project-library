@@ -2,6 +2,8 @@
 title: "mybizz-live-routes"
 updated: "2026-12-22"
 doc-id: "mb-c930ab1f"
+type: record
+aliases: ["mb-c930ab1f"]
 ---
 # Registration and referral addresses on mybizz.live
 

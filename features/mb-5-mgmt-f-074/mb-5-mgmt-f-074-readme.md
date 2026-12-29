@@ -2,6 +2,9 @@
 title: "mb-5-mgmt-f-074-readme"
 updated: "2026-12-28"
 doc-id: "mb-518ffedf"
+type: feature
+tags: ["hosting", "security"]
+aliases: ["mb-518ffedf"]
 ---
 # mb-5-mgmt-f-074 — Servers, capacity and platform access keys
 

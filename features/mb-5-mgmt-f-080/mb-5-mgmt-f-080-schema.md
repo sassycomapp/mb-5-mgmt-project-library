@@ -2,6 +2,9 @@
 title: "mb-5-mgmt-f-080-schema"
 updated: "2026-12-28"
 doc-id: "mb-5f042ee5"
+type: feature
+tags: ["database", "security"]
+aliases: ["mb-5f042ee5"]
 ---
 # mb-5-mgmt-f-080 — Schema
 

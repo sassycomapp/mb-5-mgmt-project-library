@@ -2,6 +2,9 @@
 title: "mb-5-mgmt-f-073-scope"
 updated: "2026-12-28"
 doc-id: "mb-d20583ee"
+type: feature
+tags: ["hosting", "testing"]
+aliases: ["mb-d20583ee"]
 ---
 # mb-5-mgmt-f-073 — Scope
 

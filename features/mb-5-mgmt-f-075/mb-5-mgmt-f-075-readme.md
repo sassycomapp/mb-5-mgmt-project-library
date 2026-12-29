@@ -2,6 +2,9 @@
 title: "mb-5-mgmt-f-075-readme"
 updated: "2026-12-28"
 doc-id: "mb-3e95a43d"
+type: feature
+tags: ["hosting", "business"]
+aliases: ["mb-3e95a43d"]
 ---
 # mb-5-mgmt-f-075 — Fair-use limits
 

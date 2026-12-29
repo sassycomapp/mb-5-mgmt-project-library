@@ -2,6 +2,8 @@
 title: "mgmt-r2-bucket"
 updated: "2026-12-24"
 doc-id: "mb-380752c6"
+type: record
+aliases: ["mb-380752c6"]
 ---
 # Mybizz's own R2 bucket for Mgmt
 

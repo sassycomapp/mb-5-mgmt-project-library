@@ -2,6 +2,9 @@
 title: "mb-5-mgmt-f-072-specification"
 updated: "2026-12-28"
 doc-id: "mb-736735f1"
+type: feature
+tags: ["hosting", "security"]
+aliases: ["mb-736735f1"]
 ---
 # mb-5-mgmt-f-072 — Specification
 

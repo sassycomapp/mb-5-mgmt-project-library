@@ -2,6 +2,8 @@
 title: "enter-pdlf"
 updated: "2026-12-26"
 doc-id: "mb-0984b78b"
+type: record
+aliases: ["mb-0984b78b"]
 ---
 # Mgmt enters PDLF
 

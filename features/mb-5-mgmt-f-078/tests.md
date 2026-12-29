@@ -2,6 +2,9 @@
 title: "mb-5-mgmt-f-078-tests"
 updated: "2026-12-28"
 doc-id: "mb-f68ffb91"
+type: test
+tags: ["messages", "testing"]
+aliases: ["mb-f68ffb91"]
 ---
 # mb-5-mgmt-f-078 — Acceptance tests
 

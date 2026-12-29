@@ -2,6 +2,9 @@
 title: "mb-5-mgmt-f-076-readme"
 updated: "2026-12-28"
 doc-id: "mb-4a69424e"
+type: feature
+tags: ["payments", "business"]
+aliases: ["mb-4a69424e"]
 ---
 # mb-5-mgmt-f-076 — Subscription billing and referrals by Paddle
 

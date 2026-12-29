@@ -2,6 +2,9 @@
 title: "mb-5-mgmt-f-077-specification"
 updated: "2026-12-28"
 doc-id: "mb-22025c32"
+type: feature
+tags: ["messages"]
+aliases: ["mb-22025c32"]
 ---
 # mb-5-mgmt-f-077 — Specification
 

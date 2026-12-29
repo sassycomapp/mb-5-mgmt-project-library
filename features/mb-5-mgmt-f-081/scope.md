@@ -2,6 +2,9 @@
 title: "mb-5-mgmt-f-081-scope"
 updated: "2026-12-28"
 doc-id: "mb-8343167c"
+type: feature
+tags: ["business", "outside services"]
+aliases: ["mb-8343167c"]
 ---
 # mb-5-mgmt-f-081 — Scope
 

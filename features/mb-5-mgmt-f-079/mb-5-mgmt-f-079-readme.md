@@ -2,6 +2,9 @@
 title: "mb-5-mgmt-f-079-readme"
 updated: "2026-12-28"
 doc-id: "mb-eb26fe3c"
+type: feature
+tags: ["AI and voice", "outside services"]
+aliases: ["mb-eb26fe3c"]
 ---
 # mb-5-mgmt-f-079 — AI and voice gateway
 

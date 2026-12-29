@@ -2,6 +2,9 @@
 title: "mb-5-mgmt-f-071-specification"
 updated: "2026-12-28"
 doc-id: "mb-cc89ed2c"
+type: feature
+tags: ["hosting", "access and roles"]
+aliases: ["mb-cc89ed2c"]
 ---
 # mb-5-mgmt-f-071 — Specification
 

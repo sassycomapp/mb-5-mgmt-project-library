@@ -2,6 +2,9 @@
 title: "mb-5-mgmt-f-074-tests"
 updated: "2026-12-28"
 doc-id: "mb-02d05293"
+type: test
+tags: ["hosting", "testing"]
+aliases: ["mb-02d05293"]
 ---
 # mb-5-mgmt-f-074 — Tests
 

@@ -2,6 +2,9 @@
 title: "mb-5-mgmt-f-076-scope"
 updated: "2026-12-28"
 doc-id: "mb-81538e2f"
+type: feature
+tags: ["payments", "business"]
+aliases: ["mb-81538e2f"]
 ---
 # mb-5-mgmt-f-076 — Scope
 

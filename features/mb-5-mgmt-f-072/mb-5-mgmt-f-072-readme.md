@@ -2,6 +2,9 @@
 title: "mb-5-mgmt-f-072-readme"
 updated: "2026-12-28"
 doc-id: "mb-6f96f7f0"
+type: feature
+tags: ["hosting", "security"]
+aliases: ["mb-6f96f7f0"]
 ---
 # mb-5-mgmt-f-072 — Readme
 

@@ -2,6 +2,9 @@
 title: "mb-5-mgmt-f-070-schema"
 updated: "2026-12-28"
 doc-id: "mb-613e17ef"
+type: feature
+tags: ["database", "business"]
+aliases: ["mb-613e17ef"]
 ---
 # mb-5-mgmt-f-070 — Schema
 

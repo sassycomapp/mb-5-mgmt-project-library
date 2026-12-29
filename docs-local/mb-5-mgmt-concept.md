@@ -2,6 +2,9 @@
 title: "mb-5-mgmt-concept"
 updated: "2026-12-28"
 doc-id: "mb-63d17505"
+type: project
+tags: ["business", "hosting"]
+aliases: ["mb-63d17505"]
 ---
 # Mybizz Management App (Mgmt) — Concept
 

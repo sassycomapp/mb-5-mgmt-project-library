@@ -2,6 +2,9 @@
 title: "mb-5-mgmt-f-080-scope"
 updated: "2026-12-28"
 doc-id: "mb-69b29d91"
+type: feature
+tags: ["security", "messages"]
+aliases: ["mb-69b29d91"]
 ---
 # mb-5-mgmt-f-080 — Scope
 
